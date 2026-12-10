@@ -1,0 +1,183 @@
+/* ===== 프로그램 상세 페이지 공통 (2026-12-10) =====
+   seojunghwa.com /programs/ 아래 4개 페이지가 함께 사용합니다.
+   기본 팔레트·헤더·푸터·버튼은 assets/css/style.css 를 그대로 이어받습니다. */
+
+.crumb{padding:18px 0 0;font-size:12.5px;line-height:1.6;color:#7b8496}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;list-style:none}
+.crumb li{display:flex;align-items:center;gap:6px;min-width:0}
+.crumb li+li::before{content:"›";color:#c3c9d4;font-weight:700}
+.crumb a{color:#55617a;font-weight:600}
+.crumb a:hover,.crumb a:focus-visible{color:#a77a25}
+.crumb [aria-current="page"]{color:#14284b;font-weight:800}
+
+/* ---------- 히어로 ---------- */
+.phero{position:relative;overflow:hidden;background:linear-gradient(122deg,#0d1e3d 0%,#14284b 48%,#1c3d68 100%);color:#fff}
+.phero::before{content:"";position:absolute;top:-160px;right:-120px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#d4a84333,transparent 68%)}
+.phero::after{content:"";position:absolute;left:-140px;bottom:-190px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#d4a8431f,transparent 70%)}
+.phero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center;padding:52px 0 60px}
+.phero .eyebrow{color:#e8bf62;margin-bottom:16px}
+.phero h1{margin:0 0 18px;font-size:clamp(29px,3.1vw,43px);line-height:1.34;letter-spacing:-1.9px;color:#fff;word-break:keep-all}
+.phero-lede{margin:0 0 26px;font-size:16px;line-height:1.88;color:#dbe4f1;word-break:keep-all}
+.phero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 26px;padding:0}
+.phero-facts>div{min-width:0;padding:13px 14px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff10}
+.phero-facts dt{margin:0 0 5px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#f2c86a}
+.phero-facts dd{margin:0;font-size:13px;line-height:1.58;color:#eef3fa;word-break:keep-all}
+.phero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.phero-actions .button{padding:14px 20px}
+.phero-actions .button.gold{background:#d4a843;border-color:#d4a843;color:#14284b!important}
+.phero-actions .button.gold:hover{background:#e8bf62;border-color:#e8bf62}
+.phero-actions .button.ghost{border-color:#ffffff5c;color:#fff;background:transparent}
+.phero-actions .button.ghost:hover{border-color:#f2c86a;color:#f2c86a}
+.phero-photo{position:relative;margin:0;border:1px solid #ffffff2e;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px #04101f52;background:#0a1930}
+.phero-photo img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.phero-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 13px;font-size:11.5px;line-height:1.55;color:#fff;letter-spacing:-.1px;background:linear-gradient(transparent,#08182ecc)}
+
+/* ---------- 공통 섹션 ---------- */
+.psec{padding:76px 0;scroll-margin-top:92px}
+.psec.muted{background:var(--cream)}
+.psec.tint{background:#eef2f8}
+.psec-h{max-width:790px;margin:0 0 32px}
+.psec-h h2{margin:0 0 12px;font-size:clamp(24px,2.5vw,33px);line-height:1.38;letter-spacing:-1.2px;color:var(--navy);word-break:keep-all}
+.psec-h p{margin:0;font-size:15px;line-height:1.88;color:#596374;word-break:keep-all}
+.psec-h .eyebrow{margin-bottom:14px}
+.pnote{margin:26px 0 0;padding:16px 20px;border-left:3px solid #d4a843;border-radius:0 10px 10px 0;background:#fbf7ee;font-size:13.5px;line-height:1.8;color:#5a5140;word-break:keep-all}
+.pnote b{color:#8a6420}
+
+/* ---------- 이런 기관에 적합합니다 ---------- */
+.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fit-card{padding:24px 22px 22px;border:1px solid #e7e0d2;border-radius:15px;background:#fff;box-shadow:0 8px 24px #14284b08}
+.fit-card .fi{display:grid;place-items:center;width:40px;height:40px;margin-bottom:14px;border-radius:12px;background:#fbf3df;border:1px solid #eddbb2;font-size:19px;line-height:1}
+.fit-card h3{margin:0 0 8px;font-size:17.5px;line-height:1.45;letter-spacing:-.6px;color:var(--navy);word-break:keep-all}
+.fit-card p{margin:0;font-size:13.5px;line-height:1.78;color:#55617a;word-break:keep-all}
+
+/* ---------- 교육 내용 ---------- */
+.cur-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cur-card{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:21px 22px;border:1px solid #e9e3d6;border-radius:15px;background:#fff}
+.cur-card .cn{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#14284b;color:#f2c86a;font-size:14px;font-weight:800;letter-spacing:.3px}
+.cur-card h3{margin:2px 0 7px;font-size:16.5px;line-height:1.45;letter-spacing:-.5px;color:var(--navy);word-break:keep-all}
+.cur-card p{margin:0;font-size:13.5px;line-height:1.75;color:#55617a;word-break:keep-all}
+
+/* ---------- 교육 내용 · 3개 축(트랙) ---------- */
+.track-list{display:grid;gap:14px}
+.track{display:grid;grid-template-columns:66px 1fr;gap:18px;padding:24px 26px;border:1px solid #e7e0d2;border-radius:16px;background:#fff;box-shadow:0 8px 24px #14284b08}
+.track-no{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fbf3df;border:1px solid #e6d3a8;color:#a77a25;font-size:22px;font-weight:800;letter-spacing:.5px}
+.track-main h3{margin:0 0 6px;font-size:19px;line-height:1.45;letter-spacing:-.7px;color:var(--navy);word-break:keep-all}
+.track-main>p{margin:0 0 12px;font-size:14px;line-height:1.8;color:#55617a;word-break:keep-all}
+.track-points{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.track-points li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.72;color:#3f4b5e;word-break:keep-all}
+.track-points li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#c99531}
+.track-points b{color:var(--navy);font-weight:800}
+.track-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.track-tags li{padding:4px 10px;border:1px solid #ecdcb6;border-radius:99px;background:#fbf4e3;font-size:11.5px;font-weight:700;color:#8a6b2b}
+
+/* ---------- 운영 방식 표 ---------- */
+.op-wrap{overflow-x:auto;border:1px solid #e7e0d2;border-radius:15px;background:#fff;box-shadow:0 8px 24px #14284b080}
+table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px}
+.op-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.op-table thead th{padding:14px 16px;background:#f7f3ea;border-bottom:1px solid #ece5d5;color:#8a6420;font-size:12.5px;font-weight:800;letter-spacing:.3px;text-align:left;white-space:nowrap}
+.op-table tbody th{padding:16px;border-bottom:1px solid #f0ebe0;color:var(--navy);font-size:14px;font-weight:800;text-align:left;white-space:nowrap;vertical-align:top}
+.op-table tbody td{padding:16px;border-bottom:1px solid #f0ebe0;color:#4c586c;line-height:1.72;vertical-align:top;word-break:keep-all}
+.op-table tbody tr:last-child th,.op-table tbody tr:last-child td{border-bottom:0}
+.op-table tbody tr:hover{background:#fdfbf6}
+
+/* ---------- 기대 효과 ---------- */
+.effect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px;margin:0;padding:0;list-style:none}
+.effect-grid li{position:relative;padding:14px 18px 14px 44px;border:1px solid #e9e3d6;border-radius:12px;background:#fff;font-size:14.5px;line-height:1.7;color:#3f4b5e;word-break:keep-all}
+.effect-grid li::before{content:"✓";position:absolute;left:16px;top:13px;color:#b28228;font-weight:800;font-size:15px}
+.effect-grid li b{display:block;color:var(--navy);font-size:15px;letter-spacing:-.3px}
+
+/* ---------- 강사 소개 ---------- */
+.teacher{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.teacher-photo{margin:0;border-radius:16px;overflow:hidden;border:1px solid #e6dcc6;background:#fff;box-shadow:0 12px 34px #14284b10}
+.teacher-photo img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 22%}
+.teacher-body h3{margin:0 0 4px;font-size:22px;letter-spacing:-.8px;color:var(--navy)}
+.teacher-role{margin:0 0 14px;font-size:13px;font-weight:800;color:#a77a25;letter-spacing:.2px}
+.teacher-body p{margin:0 0 16px;font-size:14.5px;line-height:1.85;color:#4c586c;word-break:keep-all}
+.cred-list{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.cred-list li{padding:6px 12px;border:1px solid #ddc9a0;border-radius:99px;background:#fbf7ee;font-size:12.5px;font-weight:700;color:#8a6420}
+
+/* ---------- 실제 출강 사례 ---------- */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case-card{display:flex;flex-direction:column;border:1px solid #e7e0d2;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px #14284b0a}
+.case-photo{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#14284b}
+.case-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s ease}
+.case-card:hover .case-photo img{transform:scale(1.03)}
+.case-photo.noimg{display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#1f4472)}
+.case-photo.noimg span{font-size:38px;line-height:1}
+.case-body{display:flex;flex:1;flex-direction:column;padding:20px 22px 22px}
+.case-date{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.3px;color:#a77a25}
+.case-inst{margin:0 0 6px;font-size:13px;font-weight:800;color:#14284b}
+.case-body h3{margin:0 0 12px;font-size:18.5px;line-height:1.5;letter-spacing:-.6px;color:var(--navy);word-break:keep-all}
+.case-meta{display:grid;gap:6px;margin:0 0 12px}
+.case-meta>div{display:grid;grid-template-columns:58px 1fr;gap:9px}
+.case-meta dt{margin:0;font-size:11.5px;font-weight:800;color:#a77a25;line-height:1.65}
+.case-meta dd{margin:0;font-size:13px;line-height:1.65;color:#4c586c;word-break:keep-all}
+.case-note{margin:0 0 14px;padding:11px 13px;border-left:3px solid #d4a843;border-radius:0 8px 8px 0;background:#fbf7ee;font-size:12.5px;line-height:1.75;color:#5a5140;word-break:keep-all}
+.case-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#14284b}
+.case-link:hover,.case-link:focus-visible{color:#a77a25}
+
+/* ---------- 인포그래픽 ---------- */
+.figure-block{margin:0;max-width:900px}
+.figure-block a{display:block;border:1px solid #e7e0d2;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 34px #14284b0d}
+.figure-block img{width:100%;height:auto}
+.figure-block figcaption{margin-top:12px;font-size:12.5px;line-height:1.7;color:#6b7280;text-align:center}
+
+/* ---------- 강의 의뢰 밴드 ---------- */
+.cta-band{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;padding:36px 38px;border-radius:20px;background:linear-gradient(120deg,#0d1e3d,#1b3a63);color:#fff;box-shadow:0 18px 44px #14284b26}
+.cta-band h2{margin:0 0 8px;font-size:clamp(21px,2.2vw,27px);letter-spacing:-1px;color:#fff;line-height:1.4;word-break:keep-all}
+.cta-band p{margin:0;font-size:13.8px;line-height:1.8;color:#cdd8e8;word-break:keep-all}
+.cta-band .cta-actions{display:flex;flex-direction:column;gap:9px;min-width:236px}
+.cta-band .button{width:100%;padding:15px 18px;font-size:14px}
+.cta-band .button.gold{background:#d4a843;border-color:#d4a843;color:#14284b!important}
+.cta-band .cta-call{display:block;text-align:center;font-size:13px;color:#f2c86a;font-weight:800}
+.cta-band .cta-call:hover{color:#fff}
+.cta-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cta-contact a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #ffffff33;border-radius:99px;font-size:12.5px;font-weight:700;color:#eaf0f8}
+.cta-contact a:hover,.cta-contact a:focus-visible{border-color:#f2c86a;color:#f2c86a}
+
+/* ---------- 다른 프로그램 보기 ---------- */
+.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.other-card{display:block;padding:22px 22px 20px;border:1px solid #e7e0d2;border-radius:15px;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.other-card:hover,.other-card:focus-visible{transform:translateY(-3px);border-color:#e0cda2;box-shadow:0 16px 34px #14284b14}
+.other-card .oc-no{display:block;margin-bottom:8px;font-size:11.5px;font-weight:800;letter-spacing:1px;color:#a77a25}
+.other-card h3{margin:0 0 7px;font-size:17.5px;letter-spacing:-.6px;color:var(--navy)}
+.other-card p{margin:0 0 12px;font-size:13px;line-height:1.7;color:#596374;word-break:keep-all}
+.other-card b{font-size:13.5px;font-weight:800;color:#14284b}
+.other-card b span{color:#b28228}
+
+/* ---------- 반응형 ---------- */
+@media(max-width:980px){
+  .phero-grid{grid-template-columns:1fr;gap:30px;padding:42px 0 46px}
+  .phero-photo{order:-1;max-width:560px}
+  .fit-grid,.other-grid{grid-template-columns:1fr 1fr}
+  .teacher{grid-template-columns:210px 1fr;gap:26px}
+  .cta-band{grid-template-columns:1fr;padding:30px 26px}
+  .cta-band .cta-actions{flex-direction:row;flex-wrap:wrap;min-width:0}
+  .cta-band .button{width:auto;flex:1 1 190px}
+}
+@media(max-width:760px){
+  .cur-grid,.case-grid,.effect-grid,.fit-grid,.other-grid{grid-template-columns:1fr}
+  .track{grid-template-columns:52px 1fr;gap:14px;padding:20px 18px}
+  .track-no{width:52px;height:52px;font-size:17px}
+  .phero-facts{grid-template-columns:1fr 1fr}
+  .teacher{grid-template-columns:1fr;gap:20px}
+  .teacher-photo{max-width:210px}
+  .op-table tbody th{white-space:normal}
+}
+@media(max-width:600px){
+  .crumb{font-size:11.5px;padding-top:14px}
+  .psec{padding:58px 0;scroll-margin-top:78px}
+  .phero-grid{padding:32px 0 40px}
+  .phero h1{letter-spacing:-1.4px}
+  .phero-lede{font-size:15px}
+  .phero-facts>div{padding:11px 12px}
+  .phero-facts dd{font-size:12.5px}
+  .phero-photo img{aspect-ratio:16/11}
+  .phero-actions .button{flex:1 1 100%}
+  .psec-h p{font-size:14.5px}
+  .fit-card,.cur-card{padding:19px 18px}
+  .case-body{padding:18px 18px 20px}
+  .cta-band{padding:26px 20px;border-radius:16px}
+  .cta-band .button{flex:1 1 100%}
+  .effect-grid li{font-size:13.8px}
+}
