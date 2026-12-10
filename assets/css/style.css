@@ -460,3 +460,48 @@ body.is-modal-open{overflow:hidden}
   .faq-foot{display:block;padding:19px 18px}
   .faq-foot .button{width:100%;justify-content:center;margin-top:14px;min-height:50px}
 }
+
+/* ===== 직함·소속 · 강의 의뢰 절차 (2026-12-10) ===== */
+.roles{background:#fff}
+.roles-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:55px;align-items:center}
+.roles-intro p{font-size:16px;line-height:1.9;color:#596374;margin:0;word-break:keep-all}
+.role-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.role-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fbf8f2;border:1px solid #e7e0d2;border-left:4px solid #c99531;border-radius:12px;padding:19px 24px;box-shadow:0 8px 22px #14284b08}
+.role-list .rl-org{font-size:15px;font-weight:750;color:#14284b;letter-spacing:-.3px;word-break:keep-all}
+.role-list strong{flex:none;font-size:20px;font-weight:800;color:#8a6420;letter-spacing:-.5px;word-break:keep-all}
+.role-list li.is-main{background:#14284b;border-color:#14284b;border-left-color:#d4a843;box-shadow:0 14px 30px #14284b1f}
+.role-list li.is-main .rl-org{color:#fff}
+.role-list li.is-main strong{color:#f2c86a}
+.process{background:#fff}
+.process-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.process-head h2{margin:0}
+.process-head p{max-width:330px;margin:0;font-size:15px;line-height:1.8;color:#596374;word-break:keep-all}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:38px}
+.process-step{background:#fbf8f2;border:1px solid #e7dfcd;border-radius:14px;padding:24px 20px 22px;box-shadow:0 10px 26px #14284b08;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.process-step:hover{transform:translateY(-3px);box-shadow:0 16px 34px #14284b14;border-color:#e0cda2}
+.process-step .ps-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#14284b;color:#f2c86a;font-size:14px;font-weight:800;letter-spacing:.5px}
+.process-step h3{font-size:17px;color:#14284b;margin:14px 0 8px;letter-spacing:-.6px;line-height:1.45;word-break:keep-all}
+.process-step p{margin:0;font-size:13.5px;line-height:1.8;color:#4c5869;word-break:keep-all}
+.process-foot{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-top:24px;padding:18px 24px;border-radius:12px;background:#fbf8f2;border:1px dashed #dcc9a0}
+.process-foot p{margin:0;font-size:14px;line-height:1.7;color:#5b4a2a;word-break:keep-all}
+.process-foot p b{color:#8a6420}
+.process-foot .button{flex:none}
+@media(max-width:1100px){.process-steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .roles-grid{grid-template-columns:1fr;gap:26px}
+  .roles-intro p{font-size:15px}
+  .process-head{display:block}
+  .process-head p{margin-top:14px;max-width:520px;font-size:14px}
+  .process-steps{grid-template-columns:1fr 1fr;margin-top:26px}
+  .process-foot{display:block;padding:17px 18px}
+  .process-foot .button{width:100%;justify-content:center;margin-top:14px;min-height:50px}
+}
+@media(max-width:600px){
+  .role-list li{padding:16px 18px}
+  .role-list .rl-org{font-size:14px}
+  .role-list strong{font-size:18px}
+  .process-steps{grid-template-columns:1fr;gap:11px}
+  .process-step{padding:20px 18px}
+  .process-step h3{font-size:16px;margin:11px 0 6px}
+  .process-step p{font-size:13.5px}
+}
