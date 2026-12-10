@@ -14,7 +14,7 @@
 .phero{position:relative;overflow:hidden;background:linear-gradient(122deg,#0d1e3d 0%,#14284b 48%,#1c3d68 100%);color:#fff}
 .phero::before{content:"";position:absolute;top:-160px;right:-120px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#d4a84333,transparent 68%)}
 .phero::after{content:"";position:absolute;left:-140px;bottom:-190px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#d4a8431f,transparent 70%)}
-.phero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center;padding:52px 0 60px}
+.phero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center;padding-top:52px;padding-bottom:60px}
 .phero .eyebrow{color:#e8bf62;margin-bottom:16px}
 .phero h1{margin:0 0 18px;font-size:clamp(29px,3.1vw,43px);line-height:1.34;letter-spacing:-1.9px;color:#fff;word-break:keep-all}
 .phero-lede{margin:0 0 26px;font-size:16px;line-height:1.88;color:#dbe4f1;word-break:keep-all}
@@ -130,6 +130,7 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
 .cta-band .button{width:100%;padding:15px 18px;font-size:14px}
 .cta-band .button.gold{background:#d4a843;border-color:#d4a843;color:#14284b!important}
 .cta-band .cta-call{display:block;text-align:center;font-size:13px;color:#f2c86a;font-weight:800}
+.cta-band small{display:block;text-align:center;font-size:11.5px;line-height:1.6;color:#a9b7cb}
 .cta-band .cta-call:hover{color:#fff}
 .cta-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .cta-contact a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #ffffff33;border-radius:99px;font-size:12.5px;font-weight:700;color:#eaf0f8}
@@ -147,7 +148,7 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
 
 /* ---------- 반응형 ---------- */
 @media(max-width:980px){
-  .phero-grid{grid-template-columns:1fr;gap:30px;padding:42px 0 46px}
+  .phero-grid{grid-template-columns:1fr;gap:30px;padding-top:42px;padding-bottom:46px}
   .phero-photo{order:-1;max-width:560px}
   .fit-grid,.other-grid{grid-template-columns:1fr 1fr}
   .teacher{grid-template-columns:210px 1fr;gap:26px}
@@ -157,6 +158,7 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
 }
 @media(max-width:760px){
   .cur-grid,.case-grid,.effect-grid,.fit-grid,.other-grid{grid-template-columns:1fr}
+  .phero-photo{order:2;max-width:100%}
   .track{grid-template-columns:52px 1fr;gap:14px;padding:20px 18px}
   .track-no{width:52px;height:52px;font-size:17px}
   .phero-facts{grid-template-columns:1fr 1fr}
@@ -167,7 +169,7 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
 @media(max-width:600px){
   .crumb{font-size:11.5px;padding-top:14px}
   .psec{padding:58px 0;scroll-margin-top:78px}
-  .phero-grid{padding:32px 0 40px}
+  .phero-grid{padding-top:32px;padding-bottom:40px}
   .phero h1{letter-spacing:-1.4px}
   .phero-lede{font-size:15px}
   .phero-facts>div{padding:11px 12px}
