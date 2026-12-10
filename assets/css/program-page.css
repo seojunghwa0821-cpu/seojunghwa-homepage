@@ -75,10 +75,12 @@
 table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px}
 .op-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .op-table thead th{padding:14px 16px;background:#f7f3ea;border-bottom:1px solid #ece5d5;color:#8a6420;font-size:12.5px;font-weight:800;letter-spacing:.3px;text-align:left;white-space:nowrap}
-.op-table tbody th{padding:16px;border-bottom:1px solid #f0ebe0;color:var(--navy);font-size:14px;font-weight:800;text-align:left;white-space:nowrap;vertical-align:top}
+table.op-table tbody th{padding:16px;border-bottom:1px solid #f0ebe0;color:var(--navy);font-size:14px;font-weight:800;text-align:left;white-space:nowrap;vertical-align:top}
 .op-table tbody td{padding:16px;border-bottom:1px solid #f0ebe0;color:#4c586c;line-height:1.72;vertical-align:top;word-break:keep-all}
 .op-table tbody tr:last-child th,.op-table tbody tr:last-child td{border-bottom:0}
 .op-table tbody tr:hover{background:#fdfbf6}
+
+table.op-table tbody td:nth-child(2){white-space:nowrap}
 
 /* ---------- 기대 효과 ---------- */
 .effect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px;margin:0;padding:0;list-style:none}
@@ -102,8 +104,9 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
 .case-photo{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#14284b}
 .case-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s ease}
 .case-card:hover .case-photo img{transform:scale(1.03)}
-.case-photo.noimg{display:grid;place-items:center;background:linear-gradient(135deg,#14284b,#1f4472)}
-.case-photo.noimg span{font-size:38px;line-height:1}
+.case-photo.noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle at 72% 18%,#1f4472,#132646 72%)}
+.case-photo.noimg span{display:grid;place-items:center;width:64px;height:64px;border:1px solid #ffffff26;border-radius:50%;background:#ffffff10;font-size:29px;line-height:1}
+.case-photo.noimg em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.5px;color:#93a7c5}
 .case-body{display:flex;flex:1;flex-direction:column;padding:20px 22px 22px}
 .case-date{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.3px;color:#a77a25}
 .case-inst{margin:0 0 6px;font-size:13px;font-weight:800;color:#14284b}
@@ -162,6 +165,7 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
   .track{grid-template-columns:52px 1fr;gap:14px;padding:20px 18px}
   .track-no{width:52px;height:52px;font-size:17px}
   .phero-facts{grid-template-columns:1fr 1fr}
+  .phero-facts>div:last-child:nth-child(odd){grid-column:1/-1}
   .teacher{grid-template-columns:1fr;gap:20px}
   .teacher-photo{max-width:210px}
   .op-table tbody th{white-space:normal}
@@ -182,4 +186,21 @@ table.op-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14p
   .cta-band{padding:26px 20px;border-radius:16px}
   .cta-band .button{flex:1 1 100%}
   .effect-grid li{font-size:13.8px}
+  .track{grid-template-columns:1fr;gap:10px;padding:20px 18px}
+  .track-no{width:46px;height:46px;font-size:15px;margin-bottom:2px}
+  .track-main h3{font-size:18px}
+}
+
+/* 모바일: 운영 방식 표를 카드형으로 펼침 */
+@media(max-width:760px){
+  .op-wrap{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+  table.op-table{min-width:0;font-size:13.5px;display:block}
+  .op-table thead{display:none}
+  .op-table tbody,.op-table tr,.op-table th,.op-table td{display:block;width:auto}
+  .op-table tbody tr{margin-bottom:12px;padding:16px 18px;border:1px solid #e7e0d2;border-radius:14px;background:#fff;box-shadow:0 6px 18px #14284b08}
+  .op-table tbody tr:hover{background:#fff}
+  .op-table tbody th{padding:0 0 10px;border-bottom:1px solid #f0ebe0;margin-bottom:10px;font-size:15.5px;color:var(--navy)}
+  .op-table tbody td{padding:0 0 10px;border-bottom:0;white-space:normal!important}
+  .op-table tbody td:last-child{padding-bottom:0}
+  .op-table tbody td::before{content:attr(data-label);display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#a77a25}
 }
