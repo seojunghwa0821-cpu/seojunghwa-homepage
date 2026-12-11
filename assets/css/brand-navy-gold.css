@@ -644,7 +644,7 @@ footer .footer-privacy,body.home footer .footer-privacy{font-size:12.5px}
   .curr-tab{min-height:78px;padding:13px 13px;gap:10px}
   .curr-tab .ct-no{width:33px;height:33px;font-size:13.5px}
   .curr-tab .ct-name{font-size:16px;line-height:1.35}
-  .curr-tab .ct-cat{font-size:12.5px;letter-spacing:.7px}
+  body.home .curr-tab .ct-cat{font-size:12.5px;letter-spacing:.7px}
   body.home .curr-panel{padding:22px 18px 20px}
   body.home .curr-phead .cp-kicker{font-size:12.5px;letter-spacing:1.2px}
   body.home .curr-phead h3{font-size:23px}
