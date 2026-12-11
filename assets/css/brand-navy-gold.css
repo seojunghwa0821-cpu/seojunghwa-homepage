@@ -849,3 +849,6 @@ body.home .field-cta .button:hover{background:linear-gradient(135deg,#F0DDB3 0%,
   .ccta-title{font-size:17px;line-height:1.5}
   .case-cta .button.gold{width:100%;flex:1 1 100%;justify-content:center;font-size:16px;min-height:52px;padding:15px 18px;text-align:center}
 }
+
+/* 20-f. 인사말 밴드 · 단어 단위 줄바꿈 (모바일에서 '빛나/게'처럼 끊기지 않게) */
+.quote-band p,.quote-band small{word-break:keep-all}
