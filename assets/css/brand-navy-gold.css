@@ -615,9 +615,9 @@ footer .footer-privacy,body.home footer .footer-privacy{font-size:12.5px}
   body.home .cards .program-card,body.home .cards article{padding:24px 20px}
   body.home .cards .program-card>span,body.home .cards article>span{font-size:12px}
   body.home .cards h3{font-size:21px;margin:14px 0 10px}
-  body.home .cards p{font-size:16px;line-height:1.75}
+  body.home .cards p{font-size:16px;line-height:1.75;word-break:keep-all}
   body.home .card-meta{margin-top:16px;padding-top:14px;gap:9px}
-  body.home .card-meta .meta-line{grid-template-columns:70px 1fr;gap:10px;font-size:15px;line-height:1.7}
+  body.home .card-meta .meta-line{grid-template-columns:70px 1fr;gap:10px;font-size:15px;line-height:1.7;word-break:keep-all}
   body.home .card-meta b{font-size:13px}
   body.home .card-hint{font-size:14.5px!important;margin-top:15px!important;padding-top:12px}
   body.home .card-hint .hint-arrow{width:28px;height:28px;font-size:14px!important}
@@ -710,7 +710,7 @@ footer .footer-privacy,body.home footer .footer-privacy{font-size:12.5px}
   /* 무료 배움 콘텐츠 */
   body.home .free-card{padding:24px 20px}
   body.home .free-card h3{font-size:21px}
-  body.home .free-card p{font-size:16px;line-height:1.75}
+  body.home .free-card p{font-size:16px;line-height:1.75;word-break:keep-all}
   body.home .free-card .fc-tags em{font-size:13.5px;padding:5px 11px}
   body.home .free-card .fc-go{font-size:16px}
 
