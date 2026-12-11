@@ -783,3 +783,69 @@ footer .footer-privacy,body.home footer .footer-privacy{font-size:12.5px}
   body.program-page .op-table tbody th{font-size:17px}
   body.program-page .op-table tbody td::before{font-size:12.5px}
 }
+
+/* =====================================================================
+   20. 대표 철학 한 줄 · 회기 표기 · 기관 의뢰 버튼 (2026-12-11)
+   - 연구소 소개 리드 문장(대표 한 줄 철학)
+   - 프로그램 카드·강의안 회기 표기 강조
+   - 강의 현장 하단 / 프로그램 상세 사례 하단 '기관 교육 의뢰하기'
+   ===================================================================== */
+
+/* 20-a. 연구소 소개 · 대표 한 줄 철학 */
+body.home .about-grid .about-lead{
+  position:relative;margin:0 0 20px;padding:2px 0 2px 18px;
+  border-left:3px solid #C8A464;color:#0B1D3A;
+  font-size:17px;line-height:1.85;font-weight:700;letter-spacing:-.5px;word-break:keep-all;
+}
+
+/* 20-b. 프로그램 카드 · 회기 표기 */
+body.home .card-meta .meta-session{align-items:baseline}
+body.home .card-meta .meta-session .ms-value{color:#8A5F14;font-weight:800;letter-spacing:-.2px}
+
+/* 20-c. 강의 현장 하단 · 기관 교육 의뢰 */
+.field-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  margin-top:38px;padding:26px 30px;border:1px solid #E7DECC;border-left:3px solid #C8A464;
+  border-radius:16px;background:#FCF8F0;
+}
+.field-cta-copy{flex:1 1 340px;min-width:0}
+.fcta-title{margin:0 0 7px;color:#0B1D3A;font-size:17.5px;font-weight:800;letter-spacing:-.5px;line-height:1.45;word-break:keep-all}
+.fcta-sub{margin:0;color:#5A6375;font-size:13.5px;line-height:1.8;word-break:keep-all}
+.field-cta-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+body.home .field-cta .button{flex:none;background:linear-gradient(135deg,#E6CE9C 0%,#C8A464 100%);border:1px solid #DFC692;color:#1E1708!important;box-shadow:0 12px 26px rgba(200,164,100,.22);font-size:15px;padding:15px 26px}
+body.home .field-cta .button:hover{background:linear-gradient(135deg,#F0DDB3 0%,#D4B478 100%);box-shadow:0 16px 34px rgba(200,164,100,.32)}
+.field-cta-call{font-size:13.5px;font-weight:800;color:#0B1D3A;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#D8C29A;white-space:nowrap}
+.field-cta-call:hover,.field-cta-call:focus-visible{color:#8A6A2E}
+
+/* 20-d. 프로그램 상세 · 사례 하단 기관 교육 의뢰 */
+.case-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-top:30px;padding:24px 26px;border:1px solid #e7e0d2;border-left:3px solid #C8A464;
+  border-radius:16px;background:#fbf7ee;
+}
+.case-cta-copy{flex:1 1 320px;min-width:0}
+.ccta-title{margin:0 0 6px;color:#14284b;font-size:16.5px;font-weight:800;letter-spacing:-.5px;line-height:1.45;word-break:keep-all}
+.case-cta-copy span{display:block;color:#55617a;font-size:13.5px;line-height:1.8;word-break:keep-all}
+.case-cta .button.gold{
+  flex:none;border-radius:999px;background:#C8A464;border:1px solid #C8A464;color:#14284b!important;
+  font-size:14.5px;font-weight:800;padding:14px 22px;box-shadow:0 10px 22px rgba(200,164,100,.22);
+}
+.case-cta .button.gold:hover,.case-cta .button.gold:focus-visible{background:#E4CB9A;border-color:#E4CB9A}
+
+/* 20-e. 반응형 */
+@media(min-width:601px) and (max-width:900px){
+  body.home .about-grid .about-lead{font-size:17px;line-height:1.8}
+  .fcta-sub,.case-cta-copy span{font-size:14.5px}
+}
+@media(max-width:600px){
+  body.home .about-grid .about-lead{font-size:16.5px;line-height:1.8;padding-left:15px;margin-bottom:18px}
+  body.home .card-meta .meta-session .ms-value{font-size:15px}
+  .field-cta,.case-cta{padding:22px 20px;gap:18px;margin-top:28px;border-radius:14px}
+  .fcta-title{font-size:17.5px;line-height:1.5}
+  .fcta-sub,.case-cta-copy span{font-size:15px;line-height:1.75}
+  .field-cta-actions{width:100%;gap:12px}
+  body.home .field-cta .button{width:100%;flex:1 1 100%;justify-content:center;font-size:16px;min-height:52px;padding:15px 18px}
+  .field-cta-call{font-size:15px;text-align:center;width:100%}
+  .ccta-title{font-size:17px;line-height:1.5}
+  .case-cta .button.gold{width:100%;flex:1 1 100%;justify-content:center;font-size:16px;min-height:52px;padding:15px 18px;text-align:center}
+}
