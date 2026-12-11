@@ -852,7 +852,7 @@ body.home .field-cta .button:hover{background:linear-gradient(135deg,#F0DDB3 0%,
 
 /* 20-f. 인사말 밴드 · 단어 단위 줄바꿈 (모바일에서 '빛나/게'처럼 끊기지 않게) */
 .quote-band p,.quote-band small{word-break:keep-all}
-=======
+
 /* ---------- 21. 저서 · 전자책 출간 (2026-12-11) ---------- */
 body.home .book{background:#FFFDF8}
 body.home .book .eyebrow{font-size:12px;letter-spacing:.18em}
