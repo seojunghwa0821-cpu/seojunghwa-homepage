@@ -459,10 +459,10 @@ body.home .guide-eyebrow{color:#A9843F}
 
 /* ---------- 17-b. 모바일 문의 도우미 축소 ---------- */
 @media(max-width:600px){
-  body.home .guide-toggle{padding:4px;gap:0;min-height:0;border-radius:999px}
-  body.home .guide-toggle-avatar{width:50px;height:50px}
-  body.home .guide-toggle-label{display:none}
-  body.home .guide-panel{bottom:70px}
+  .guide-toggle{padding:4px;gap:0;min-height:0;border-radius:999px}
+  .guide-toggle-avatar{width:50px;height:50px}
+  .guide-toggle-label{display:none}
+  .guide-panel{bottom:70px}
 }
 
 /* ---------- 18. 모션 최소화 ---------- */
