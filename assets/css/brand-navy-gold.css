@@ -104,6 +104,9 @@ body.home .hero-foot span{margin:0 10px;color:rgba(228,203,154,.55)}
   body.home .hero-grid{gap:30px;padding-top:56px;padding-bottom:34px}
   .hero-pillars{grid-template-columns:repeat(2,1fr);padding-bottom:40px}
 }
+@media(min-width:601px) and (max-width:900px){
+  .hero-portrait{width:min(330px,44vw)}
+}
 @media(max-width:820px){
   body.home .hero-grid{grid-template-columns:1fr;gap:8px;padding-top:30px;padding-bottom:6px}
   body.home .hero-copy{order:1;padding:0}
