@@ -784,7 +784,7 @@ footer .footer-privacy,body.home footer .footer-privacy{font-size:12.5px}
   body.program-page .op-table tbody td::before{font-size:12.5px}
 }
 
-/* =====================================================================
+/* ==============================================================
    20. 대표 철학 한 줄 · 회기 표기 · 기관 의뢰 버튼 (2026-12-11)
    - 연구소 소개 리드 문장(대표 한 줄 철학)
    - 프로그램 카드·강의안 회기 표기 강조
@@ -852,3 +852,54 @@ body.home .field-cta .button:hover{background:linear-gradient(135deg,#F0DDB3 0%,
 
 /* 20-f. 인사말 밴드 · 단어 단위 줄바꿈 (모바일에서 '빛나/게'처럼 끊기지 않게) */
 .quote-band p,.quote-band small{word-break:keep-all}
+=======
+/* ---------- 21. 저서 · 전자책 출간 (2026-12-11) ---------- */
+body.home .book{background:#FFFDF8}
+body.home .book .eyebrow{font-size:12px;letter-spacing:.18em}
+body.home .book-grid{display:grid;grid-template-columns:344px 1fr;gap:60px;align-items:start}
+body.home .book-cover{position:relative;margin:6px 0 0;width:100%;max-width:344px;justify-self:center}
+body.home .book-cover img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 28px 56px rgba(11,29,58,.24)}
+body.home .book-cover::after{content:"";position:absolute;inset:-15px;border:1px solid rgba(200,164,100,.45);border-radius:10px;pointer-events:none}
+body.home .book-cover figcaption{margin:22px 0 0;font-size:13px;line-height:1.6;color:#8A6E42;text-align:center;letter-spacing:-.2px}
+body.home .book-title{margin:0 0 10px;font-size:21px;line-height:1.5;font-weight:800;letter-spacing:-.7px;color:#0B1D3A;word-break:keep-all}
+body.home .book-sub{margin:0 0 24px;font-size:14.5px;line-height:1.75;color:#6A7386;word-break:keep-all}
+body.home .book-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:0 0 24px;border-top:1px solid #EFE7D7;border-bottom:1px solid #EFE7D7}
+body.home .book-meta>div{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #F4EDE1}
+body.home .book-meta>div:nth-last-child(-n+2){border-bottom:0}
+body.home .book-meta dt{flex:none;min-width:44px;font-size:13px;font-weight:800;color:#A9843F;letter-spacing:-.2px}
+body.home .book-meta dd{margin:0;font-size:14px;line-height:1.6;color:#3E4A5E;font-weight:600}
+body.home .book-desc{margin:0;font-size:16px;line-height:1.95;color:#44506A;word-break:keep-all}
+body.home .book-desc+.book-desc{margin-top:14px}
+body.home .book-desc strong{color:#0B1D3A;font-weight:800}
+body.home .book-quote{margin:28px 0 0;padding:24px 26px 26px;border:1px solid #EBDCC0;border-left:3px solid #C8A464;border-radius:12px;background:#FCF8F0}
+body.home .book-quote .bq-kicker{display:block;margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#A9843F}
+body.home .book-quote p{margin:0 0 12px;font-size:16.5px;line-height:1.95;color:#41506A;word-break:keep-all}
+body.home .book-quote p:last-child{margin-bottom:0}
+body.home .book-quote p.bq-em{color:#0B1D3A;font-weight:700}
+body.home .book-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+body.home .book-status{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid #EBD9B5;border-radius:999px;background:#FBF3E2;font-size:13px;font-weight:700;line-height:1.5;color:#8A6A2E;word-break:keep-all}
+body.home .book-status i{flex:none;width:7px;height:7px;border-radius:50%;background:#C8A464;box-shadow:0 0 0 3px rgba(200,164,100,.18)}
+body.home .book-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:999px;background:#0B1D3A;border:1px solid #0B1D3A;color:#F4E9D3!important;font-size:14px;font-weight:800;letter-spacing:-.2px;box-shadow:0 12px 26px rgba(11,29,58,.18)}
+body.home .book-cta:hover,body.home .book-cta:focus-visible{background:#132B52;border-color:#132B52;box-shadow:0 16px 32px rgba(11,29,58,.26)}
+body.home .book-cta span{color:#E4CB9A}
+@media(max-width:1000px){
+  body.home .book-grid{grid-template-columns:300px 1fr;gap:42px}
+}
+@media(max-width:900px){
+  body.home .book-grid{grid-template-columns:1fr;gap:34px}
+  body.home .book-cover{margin:0 auto}
+  body.home .book-cover{max-width:262px}
+  body.home .book-cover::after{inset:-11px}
+  body.home .book .eyebrow{font-size:11.5px}
+}
+@media(max-width:600px){
+  body.home .book-title{font-size:19px}
+  body.home .book-sub{font-size:14px}
+  body.home .book-meta{grid-template-columns:1fr;gap:0}
+  body.home .book-meta>div:nth-last-child(2){border-bottom:1px solid #F4EDE1}
+  body.home .book-desc{font-size:16px;line-height:1.9}
+  body.home .book-quote{padding:20px 20px 22px}
+  body.home .book-quote p{font-size:16px;line-height:1.9}
+  body.home .book-actions{gap:12px}
+  body.home .book-cta{width:100%}
+}
