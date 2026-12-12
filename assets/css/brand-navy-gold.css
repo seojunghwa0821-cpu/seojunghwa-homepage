@@ -1426,3 +1426,523 @@ body.program-page .faq-q{font-size:14px}
   .nav nav a{font-size:16.5px}
   .nav nav a.nav-cta{font-size:16px;padding:9px 18px}
 }
+
+/* =====================================================================
+   24. 글씨 한 단계 더 확대 (2026-12-12 · 2차)
+   정화 님 확인: 폴드 펼친 화면(약 884px)에서 서울시 평생학습포털과 나란히 보면
+   여전히 작고 답답하다. 히어로는 폴드·태블릿에서 한 단(세로)으로 펴서 제목이
+   화면 폭을 다 쓰게 하고, 모든 화면에서 본문 19~21px·카드 설명 17~18px·라벨 14~15px
+   이상으로 올립니다. 작은 글씨(11~14px)는 남기지 않습니다.
+   ===================================================================== */
+
+/* ---------- 24-a. 공통 · 헤더 · 섹션 머리 (데스크톱 기준) ---------- */
+body.home{font-size:19.5px;line-height:1.8}
+body.home .container{max-width:1260px;padding:0 32px}
+.nav{height:92px}
+.brand strong{font-size:22px;letter-spacing:-.7px}
+.brand small{font-size:12px;letter-spacing:1.1px;margin-top:4px}
+.nav nav a{font-size:17px}
+.nav nav a.nav-cta{font-size:16.5px;padding:12px 21px}
+body.home .eyebrow{font-size:15px;letter-spacing:.15em;margin-bottom:22px}
+body.home .section{padding:108px 0;scroll-margin-top:104px}
+body.home .section h2{font-size:clamp(34px,3vw,43px);line-height:1.36;margin-bottom:28px}
+body.home .section p{line-height:1.85}
+body.home .button{font-size:18px;padding:17px 30px}
+
+/* ---------- 24-b. 히어로 (데스크톱) ---------- */
+body.home .hero-grid{grid-template-columns:1.04fr .96fr;gap:52px;padding-top:80px;padding-bottom:52px}
+body.home .hero .eyebrow{font-size:15px;letter-spacing:.18em;margin-bottom:26px}
+body.home .hero h1{font-size:clamp(48px,4.2vw,60px);line-height:1.29;letter-spacing:-2.2px;margin-bottom:30px}
+body.home .hero-desc{font-size:21.5px;line-height:1.85;margin-bottom:38px;color:rgba(243,236,223,.84)}
+body.home .hero-actions{gap:14px}
+body.home .hero-actions .button{font-size:18.5px;padding:18px 32px}
+body.home .hero-foot{font-size:16px;line-height:1.72;margin-top:32px;color:rgba(243,236,223,.8)}
+body.home .hero-foot span{color:rgba(228,203,154,.7)}
+.hero-portrait{width:min(446px,100%)}
+.hero-pillars{gap:18px;padding-top:38px;padding-bottom:60px}
+.hero-pillars a{padding:24px 24px 26px;gap:10px}
+.hero-pillars a::after{font-size:15px;top:20px;right:22px}
+.hp-no{font-size:14px;letter-spacing:.18em}
+.hero-pillars b{font-size:20px;line-height:1.4}
+.hero-pillars small{font-size:16.5px;line-height:1.6;color:rgba(243,236,223,.72)}
+
+/* ---------- 24-c. 본문 각 섹션 (데스크톱) ---------- */
+body.home .section-heading p,
+body.home .program-heading-side p,
+body.home .curr-heading>p,
+body.home .field-heading>p,
+body.home .proposal .section-heading p,
+body.home .faq-heading p,
+body.home .roles-intro p{font-size:19px;line-height:1.8}
+body.home .about-grid>div>p{font-size:19.5px;line-height:1.9}
+body.home .about-grid .about-lead{font-size:20.5px;line-height:1.85}
+body.home .pill-row span{font-size:15px;padding:9px 17px}
+body.home .about-points b{font-size:14.5px}
+body.home .about-points strong{font-size:19px}
+body.home .about-points small{font-size:17px;line-height:1.7}
+body.home .career-eyebrow,.career-eyebrow{font-size:14.5px}
+body.home .career-head h3{font-size:25px}
+body.home .career-item h4{font-size:17px}
+body.home .career-item li{font-size:17px;line-height:1.75}
+body.home .char-chip-text{font-size:14.5px}
+.quote-band p{font-size:26px;line-height:1.5}
+.quote-band small{font-size:16px}
+body.home .cards .program-card>span,body.home .cards article>span{font-size:14px;letter-spacing:.15em}
+body.home .cards h3{font-size:24.5px;line-height:1.4;margin:18px 0 13px}
+body.home .cards p{font-size:18px;line-height:1.75}
+body.home .card-meta{margin-top:22px;padding-top:18px}
+body.home .card-meta .meta-line{grid-template-columns:92px 1fr;gap:13px;font-size:16.5px;line-height:1.72}
+body.home .card-meta b{font-size:15px}
+body.home .card-meta .meta-session .ms-value{font-size:16.5px}
+body.home .card-hint{font-size:17px!important;margin-top:18px}
+body.home .card-hint .hint-arrow{width:28px;height:28px;font-size:16px!important}
+body.home .proposal-types b{font-size:19px;line-height:1.45}
+body.home .proposal-types small{font-size:17px;line-height:1.7}
+body.home .proposal-flow h3{font-size:22px}
+body.home .proposal .process-step .ps-no{width:36px;height:36px;font-size:16px}
+body.home .proposal .process-step h4{font-size:18.5px}
+body.home .proposal .process-step p{font-size:17px;line-height:1.72}
+body.home .proposal-call{font-size:17px}
+body.home .proposal-plan{font-size:16px}
+body.home .program-plan-jump{font-size:16px;padding:12px 19px}
+body.home .curr-tab .ct-no{font-size:14.5px}
+body.home .curr-tab .ct-name{font-size:19px}
+body.home .curr-tab .ct-cat{font-size:14.5px}
+body.home .curr-phead .cp-kicker{font-size:14.5px}
+body.home .curr-phead h3{font-size:27px}
+body.home .curr-phead .cp-main>p:last-child{font-size:19px;line-height:1.85}
+body.home .curr-chips span{font-size:16px;padding:7px 15px}
+body.home .curr-block h4{font-size:20px}
+body.home .curr-block h4 em{font-size:14.5px}
+body.home .curr-block .cb-sub{font-size:18px;line-height:1.8}
+body.home .curr-step b{font-size:19px}
+body.home .curr-step p{font-size:17px;line-height:1.72}
+body.home .curr-step .cs-time{font-size:14.5px}
+body.home .curr-table th{font-size:17px}
+body.home .curr-table td{font-size:18px;line-height:1.7}
+body.home .curr-table td::before{font-size:14.5px}
+body.home .curr-table .ct-week{font-size:17px}
+body.home .curr-table .ct-topic{font-size:18px}
+body.home .curr-effects li{font-size:17px;line-height:1.7}
+body.home .curr-pnote,body.home .curr-note{font-size:18px;line-height:1.8}
+body.home .curr-pnote b,body.home .curr-note b{font-size:14.5px}
+body.home .curr-call{font-size:17px}
+body.home .hero-reel-badge{font-size:14.5px}
+body.home .hero-reel-badge span{font-size:11.5px}
+body.home .hero-reel-link{font-size:14.5px}
+body.home .hero-reel-slide figcaption{font-size:18px;line-height:1.6}
+body.home .field-date{font-size:16px}
+body.home .field-tag{font-size:16px}
+body.home .field-inst{font-size:17px}
+body.home .field-body h3{font-size:23px}
+body.home .field-meta dt{font-size:15px}
+body.home .field-meta dd{font-size:18px;line-height:1.7}
+body.home .field-note{font-size:17.5px;line-height:1.78}
+body.home .field-note b{font-size:14.5px}
+body.home .field-link{font-size:18px}
+.field-cta-call{font-size:16px}
+.fcta-title{font-size:19px}
+.fcta-sub{font-size:17px;line-height:1.8}
+body.home .role-facts span{font-size:16px}
+body.home .role-list .rl-org{font-size:18px}
+body.home .role-list strong{font-size:20px}
+body.home .notice-kicker{font-size:14.5px}
+body.home .notice-box h3{font-size:21px}
+body.home .notice-box p{font-size:18px;line-height:1.8}
+.cb-title{font-size:24px}
+.connect-links span{font-size:14px}
+.connect-links strong{font-size:19px}
+body.home .free-card h3{font-size:25px}
+body.home .free-card p{font-size:18px;line-height:1.75}
+body.home .free-card .fc-tags em{font-size:15px}
+body.home .free-card .fc-go{font-size:18px}
+body.home .faq-item summary{font-size:20px;line-height:1.6}
+body.home .faq-q{font-size:14.5px}
+body.home .faq-a p{font-size:19px;line-height:1.85}
+body.home .faq-foot p{font-size:18.5px}
+body.home .contact>div>div>p,body.home .contact-grid>div>p{font-size:19.5px;line-height:1.85}
+body.home .contact-panel h3{font-size:26px}
+body.home .contact-panel>p{font-size:16.5px}
+body.home .form-kicker{font-size:14.5px}
+body.home .form-cta h4{font-size:22px}
+body.home .form-cta p{font-size:17px;line-height:1.7}
+body.home .form-button{font-size:19px;min-height:60px}
+body.home .form-cta small{font-size:15px!important}
+body.home .contact-method strong{font-size:19px}
+body.home .contact-method small{font-size:17px;line-height:1.5}
+body.home .contact-note{font-size:16.5px!important;line-height:1.7!important}
+body.home .contact-info-title{font-size:14.5px}
+.contact-info-grid b{font-size:18px}
+.contact-info-grid small{font-size:16px;line-height:1.6}
+body.home .book-title{font-size:27px;line-height:1.42}
+body.home .book-sub{font-size:18.5px;line-height:1.7}
+body.home .book-meta dt{font-size:16px;min-width:56px}
+body.home .book-meta dd{font-size:18px}
+body.home .book-desc{font-size:19.5px;line-height:1.9}
+body.home .book-quote p{font-size:19px;line-height:1.9}
+body.home .book-quote .bq-kicker{font-size:14.5px}
+body.home .book-status{font-size:16.5px}
+body.home .book-cover figcaption{font-size:16px}
+body.home .book-buy{font-size:18px;padding:18px 32px}
+body.home .book-cta{font-size:17px}
+footer strong{font-size:21px}
+body.home footer p,body.home footer small{font-size:16px;line-height:1.8}
+body.home footer .footer-privacy{font-size:15px;line-height:1.75}
+body.home .footer-links,body.home .footer-links a{font-size:16px}
+body.home .guide-toggle-label{font-size:15px}
+body.home .guide-eyebrow{font-size:14px}
+body.home .guide-intro strong{font-size:18px}
+body.home .guide-intro p{font-size:16.5px;line-height:1.65}
+body.home .guide-link{font-size:17.5px;min-height:54px}
+body.home .guide-note{font-size:15.5px}
+body.home .program-modal-title{font-size:25px}
+
+/* ---------- 24-d. 폴드 펼침 · 태블릿 (601~1024px) ----------
+   히어로를 한 단으로 펴서 제목·설명이 화면 폭 전체를 쓰게 합니다. */
+@media(min-width:761px) and (max-width:1024px){
+  body.home .container{padding:0 30px}
+  .nav{height:88px}
+  .brand strong{font-size:20px}
+  .brand small{display:none}
+  body.home .hero-grid{grid-template-columns:1.34fr .66fr;gap:34px;padding-top:58px;padding-bottom:30px;align-items:center}
+  body.home .hero-visual-col{order:0;margin:0}
+  .hero-portrait{width:min(300px,33vw)}
+  body.home .hero-copy{order:0;padding:0}
+  body.home .hero .eyebrow{font-size:14.5px;letter-spacing:.14em;margin-bottom:20px}
+  body.home .hero h1{font-size:clamp(42px,5.4vw,54px);line-height:1.29;letter-spacing:-2.2px;margin-bottom:26px}
+  body.home .hero-desc{font-size:21.5px;line-height:1.8;margin-bottom:32px;color:rgba(243,236,223,.88)}
+  body.home .hero-desc br{display:none}
+  body.home .hero-actions{gap:12px}
+  body.home .hero-actions .button{font-size:18px;padding:17px 30px}
+  body.home .hero-foot{font-size:16px;line-height:1.7;margin-top:28px;color:rgba(243,236,223,.82)}
+  body.home .hero-foot .hf-tail{display:inline}
+  .hero-pillars{grid-template-columns:repeat(2,1fr);gap:16px;padding-top:34px;padding-bottom:52px}
+  .hero-pillars a{padding:22px 22px 24px;gap:9px}
+  .hp-no{font-size:14px}
+  .hero-pillars b{font-size:20px}
+  .hero-pillars small{font-size:16px}
+  body.home .section{padding:96px 0}
+  body.home .section h2{font-size:clamp(32px,4.2vw,40px);line-height:1.38}
+  body.home .eyebrow{font-size:14.5px}
+  body.home .section-heading p,
+  body.home .program-heading-side p,
+  body.home .curr-heading>p,
+  body.home .field-heading>p,
+  body.home .proposal .section-heading p,
+  body.home .faq-heading p,
+  body.home .roles-intro p{font-size:18.5px;line-height:1.8}
+  body.home .about-grid>div>p{font-size:19px}
+  body.home .about-grid .about-lead{font-size:19.5px}
+  body.home .cards p{font-size:17.5px}
+  body.home .cards h3{font-size:23px}
+  body.home .card-meta .meta-line{font-size:16px}
+  body.home .card-meta .meta-session .ms-value{font-size:16px}
+  body.home .proposal-types b{font-size:18px}
+  body.home .proposal-types small{font-size:16.5px}
+  body.home .proposal .process-step p{font-size:16.5px}
+  body.home .curr-tab .ct-name{font-size:18px}
+  body.home .curr-step p{font-size:16.5px}
+  body.home .curr-table td{font-size:17px}
+  body.home .field-body h3{font-size:22px}
+  body.home .field-meta dd{font-size:17.5px}
+  body.home .role-list .rl-org{font-size:17.5px}
+  body.home .notice-box p{font-size:17.5px}
+  body.home .faq-item summary{font-size:19px}
+  body.home .faq-a p{font-size:18px}
+  body.home .contact-grid>div>p,body.home .contact>div>div>p{font-size:18.5px}
+  body.home .contact-method strong{font-size:18px}
+  body.home .contact-method small{font-size:16.5px}
+  body.home .book-desc{font-size:19px}
+  body.home .book-quote p{font-size:18.5px}
+  body.home .free-card p{font-size:17.5px}
+  body.home footer p,body.home footer small{font-size:15.5px}
+}
+
+/* ---------- 24-d2. 작은 태블릿 (601~760px) · 히어로 한 단 ---------- */
+@media(min-width:601px) and (max-width:760px){
+  body.home .container{padding:0 28px}
+  body.home .hero-grid{grid-template-columns:1fr;gap:0;padding-top:40px;padding-bottom:8px}
+  body.home .hero-visual-col{order:0;margin:0 auto 22px}
+  .hero-portrait{width:min(244px,42vw)}
+  body.home .hero-copy{order:1;padding:0}
+  body.home .hero .eyebrow{font-size:14.5px;letter-spacing:.12em;margin-bottom:18px}
+  body.home .hero h1{font-size:clamp(36px,6.4vw,46px);line-height:1.32;letter-spacing:-1.9px;margin-bottom:24px}
+  body.home .hero-desc{font-size:20.5px;line-height:1.8;margin-bottom:30px;color:rgba(243,236,223,.88)}
+  body.home .hero-desc br{display:none}
+  body.home .hero-actions{gap:12px}
+  body.home .hero-actions .button{font-size:17.5px;padding:17px 26px;flex:0 1 auto;width:auto;min-height:0}
+  body.home .hero-foot{font-size:16px;line-height:1.7;margin-top:26px;color:rgba(243,236,223,.82)}
+  .hero-pillars{grid-template-columns:repeat(2,1fr);gap:14px;padding-top:30px;padding-bottom:46px}
+  .hero-pillars a{padding:20px 20px 22px}
+  .hero-pillars b{font-size:19px}
+  .hero-pillars small{font-size:16px}
+  body.home .section h2{font-size:32px;line-height:1.38}
+  body.home .section{padding:74px 0}
+  body.home .eyebrow{font-size:14.5px}
+}
+
+/* ---------- 24-e. 모바일 (≤600px) ---------- */
+@media(max-width:600px){
+  body.home .container{padding:0 22px}
+  .nav{height:80px}
+  .brand strong{font-size:19px}
+  body.home .hero-grid{grid-template-columns:1fr;gap:6px;padding-top:34px}
+  .hero-visual-col{margin:0 auto 20px}
+  .hero-portrait{width:min(256px,66vw)}
+  body.home .hero .eyebrow{font-size:14px;letter-spacing:.05em;margin-bottom:18px}
+  body.home .hero h1{font-size:clamp(32px,8.6vw,40px);line-height:1.4;letter-spacing:-1.5px;margin-bottom:22px}
+  body.home .hero-desc{font-size:19px;line-height:1.78;margin-bottom:28px}
+  body.home .hero-actions{gap:11px}
+  body.home .hero-actions .button{font-size:18px;padding:17px 18px;min-height:56px}
+  body.home .hero-foot{font-size:15.5px;line-height:1.7;color:rgba(243,236,223,.85)}
+  .hero-pillars{gap:14px;padding-top:28px;padding-bottom:40px}
+  .hero-pillars a{padding:18px 16px 20px}
+  .hp-no{font-size:14px}
+  .hero-pillars b{font-size:18.5px}
+  .hero-pillars small{font-size:15.5px;line-height:1.6;color:rgba(243,236,223,.78)}
+  body.home .eyebrow{font-size:14px;letter-spacing:.05em}
+  body.home .section{padding:64px 0}
+  body.home .section h2{font-size:32px;line-height:1.38}
+  body.home .section-heading p,
+  body.home .program-heading-side p,
+  body.home .curr-heading>p,
+  body.home .field-heading>p,
+  body.home .proposal .section-heading p,
+  body.home .faq-heading p,
+  body.home .roles-intro p,
+  body.home .hero-reel-slide figcaption{font-size:18px;line-height:1.8}
+  body.home .about-grid>div>p{font-size:18px}
+  body.home .about-grid .about-lead{font-size:18.5px}
+  body.home .about-points b{font-size:14.5px}
+  body.home .about-points strong{font-size:19px}
+  body.home .about-points small{font-size:17px}
+  body.home .career-item li{font-size:17px;line-height:1.8}
+  body.home .career-item h4{font-size:17px}
+  body.home .career-head h3{font-size:23px}
+  body.home .career-eyebrow{font-size:14px}
+  body.home .char-chip-text{font-size:14.5px}
+  .quote-band p{font-size:21px}
+  .quote-band small{font-size:15.5px}
+  body.home .cards h3{font-size:23px}
+  body.home .cards p{font-size:17.5px}
+  body.home .cards .program-card>span,body.home .cards article>span{font-size:14px}
+  body.home .card-meta .meta-line{grid-template-columns:88px 1fr;font-size:16px}
+  body.home .card-meta b{font-size:15px}
+  body.home .card-meta .meta-session .ms-value{font-size:16px}
+  body.home .card-hint{font-size:16.5px!important}
+  body.home .proposal-types b{font-size:18.5px}
+  body.home .proposal-types small{font-size:17px}
+  body.home .proposal .process-step h4{font-size:18px}
+  body.home .proposal .process-step p{font-size:17px}
+  body.home .curr-tab .ct-name{font-size:18px}
+  body.home .curr-tab .ct-cat{font-size:14px}
+  body.home .curr-tab .ct-no{font-size:14.5px}
+  body.home .curr-phead h3{font-size:24px}
+  body.home .curr-phead .cp-kicker{font-size:14px}
+  body.home .curr-phead .cp-main>p:last-child{font-size:18px}
+  body.home .curr-chips span{font-size:15.5px}
+  body.home .curr-step b{font-size:18.5px}
+  body.home .curr-step p{font-size:17px}
+  body.home .curr-table td{font-size:17px}
+  body.home .curr-effects li{font-size:16.5px}
+  body.home .curr-pnote,body.home .curr-note{font-size:17px}
+  body.home .field-body h3{font-size:21px}
+  body.home .field-meta dd{font-size:17px}
+  body.home .field-note{font-size:17px}
+  body.home .field-link{font-size:17.5px}
+  body.home .field-inst{font-size:16.5px}
+  body.home .role-list .rl-org{font-size:17px}
+  body.home .role-list strong{font-size:19px}
+  body.home .notice-box h3{font-size:20px}
+  body.home .notice-box p{font-size:17.5px}
+  body.home .free-card h3{font-size:23px}
+  body.home .free-card p{font-size:17.5px}
+  body.home .free-card .fc-go{font-size:17.5px}
+  body.home .free-card .fc-tags em{font-size:15px}
+  body.home .faq-item summary{font-size:19px}
+  body.home .faq-a p{font-size:18px}
+  body.home .faq-q{font-size:14px}
+  body.home .faq-foot p{font-size:17.5px}
+  body.home .contact-grid>div>p,body.home .contact>div>div>p{font-size:18px}
+  body.home .contact-panel h3{font-size:24px}
+  body.home .contact-panel>p{font-size:16px}
+  body.home .form-cta h4{font-size:21px}
+  body.home .form-cta p{font-size:16.5px}
+  body.home .form-cta small{font-size:15px!important}
+  body.home .form-button{font-size:18px;min-height:56px}
+  body.home .form-kicker{font-size:14px}
+  body.home .contact-method strong{font-size:18px}
+  body.home .contact-method small{font-size:16.5px}
+  body.home .contact-note{font-size:16px!important}
+  body.home .contact-info-title{font-size:14px}
+  .contact-info-grid b{font-size:17.5px}
+  .contact-info-grid small{font-size:16px}
+  body.home .book-title{font-size:23px}
+  body.home .book-sub{font-size:17.5px}
+  body.home .book-desc{font-size:18.5px}
+  body.home .book-quote p{font-size:18.5px}
+  body.home .book-meta dd{font-size:17.5px}
+  body.home .book-meta dt{font-size:16px}
+  body.home .book-status{font-size:16px}
+  body.home .book-buy{font-size:18px}
+  body.home .book-cta{font-size:17px}
+  body.home .book-cover figcaption{font-size:15.5px}
+  body.home .hero-reel-badge{font-size:14px}
+  body.home .hero-reel-badge span{font-size:11.5px}
+  body.home .hero-reel-link{font-size:14px}
+  .cb-title{font-size:20px}
+  .connect-links strong{font-size:18px}
+  .connect-links span{font-size:14px}
+  .fcta-title{font-size:18.5px}
+  .fcta-sub{font-size:16.5px}
+  .field-cta-call{font-size:16px}
+  footer strong{font-size:20px}
+  body.home footer p,body.home footer small{font-size:15.5px}
+  body.home footer .footer-privacy{font-size:14.5px}
+  body.home .footer-links,body.home .footer-links a{font-size:15.5px}
+  body.home .guide-toggle-label{font-size:15px}
+  body.home .guide-link{font-size:17px}
+  body.home .guide-intro p{font-size:16px}
+  body.home .program-modal-title{font-size:21px}
+}
+
+/* ---------- 24-f. 프로그램 상세 페이지(/programs/*) 같은 기준 ---------- */
+body.program-page .crumb{font-size:16px}
+body.program-page .eyebrow{font-size:15px}
+body.program-page .phero h1{font-size:clamp(36px,3.6vw,50px);line-height:1.28}
+body.program-page .phero-lede{font-size:20px;line-height:1.85}
+body.program-page .phero-facts dt{font-size:15px}
+body.program-page .phero-facts dd{font-size:18px;line-height:1.65}
+body.program-page .phero-actions .button{font-size:18px;padding:17px 28px}
+body.program-page .phero-photo figcaption{font-size:15px}
+body.program-page .psec-h h2{font-size:clamp(30px,2.9vw,39px);line-height:1.38}
+body.program-page .psec-h p{font-size:19px;line-height:1.8}
+body.program-page .pnote{font-size:17.5px;line-height:1.75}
+body.program-page .fit-card .fi{font-size:23px}
+body.program-page .fit-card h3{font-size:21px}
+
+body.program-page .fit-card p,body.program-page .cur-card p,
+body.program-page .case-body p,body.program-page .effect-grid li{font-size:18px;line-height:1.78}
+body.program-page .cur-card .cn{font-size:17px}
+body.program-page .cur-card h3{font-size:20px}
+body.program-page .track-main h3{font-size:23px}
+body.program-page .track-main>p{font-size:18px;line-height:1.8}
+body.program-page .track-points li{font-size:17.5px;line-height:1.75}
+body.program-page .track-tags li{font-size:15px;padding:6px 13px}
+body.program-page table.op-table{font-size:18px}
+body.program-page .op-table thead th{font-size:16px}
+body.program-page .op-table tbody th{font-size:19px}
+body.program-page .op-table tbody td{font-size:18px;line-height:1.7}
+body.program-page .op-table tbody td::before{font-size:15px}
+body.program-page .effect-grid li b{font-size:18.5px}
+body.program-page .teacher-body h3{font-size:25px}
+body.program-page .teacher-role{font-size:16px}
+body.program-page .teacher-body p{font-size:18px;line-height:1.8}
+body.program-page .cred-list li{font-size:16px;padding:8px 15px}
+body.program-page .case-date{font-size:15px}
+body.program-page .case-inst{font-size:17px}
+body.program-page .case-body h3{font-size:22px}
+body.program-page .case-meta dt{font-size:15px}
+body.program-page .case-meta dd{font-size:17.5px;line-height:1.65}
+body.program-page .case-note{font-size:16.5px;line-height:1.75}
+body.program-page .case-link{font-size:17.5px}
+body.program-page .figure-block figcaption{font-size:16px;line-height:1.7}
+body.program-page .cta-band h2{font-size:clamp(26px,2.4vw,32px);line-height:1.38}
+body.program-page .cta-band p{font-size:18px;line-height:1.75}
+body.program-page .cta-band .button{font-size:18px;padding:17px 26px}
+body.program-page .cta-band .cta-call{font-size:16.5px}
+body.program-page .cta-band small{font-size:15px}
+body.program-page .cta-contact a{font-size:16px;padding:10px 16px}
+body.program-page .other-card h3{font-size:21px}
+body.program-page .other-card p{font-size:17px;line-height:1.7}
+body.program-page .other-card b{font-size:17px}
+body.program-page footer strong{font-size:21px}
+body.program-page footer p,body.program-page footer small{font-size:16px;line-height:1.8}
+body.program-page .footer-links,body.program-page .footer-links a{font-size:16px}
+body.program-page footer .footer-privacy{font-size:15px}
+body.program-page .faq-item summary{font-size:20px}
+body.program-page .faq-a p{font-size:19px}
+body.program-page .faq-q{font-size:14.5px}
+body.program-page .case-cta-copy span{font-size:17px;line-height:1.8}
+body.program-page .ccta-title{font-size:18.5px}
+
+/* 폴드·태블릿 · 프로그램 상세 */
+@media(min-width:601px) and (max-width:1024px){
+  body.program-page .phero h1{font-size:clamp(33px,4.2vw,42px)}
+  body.program-page .phero-lede{font-size:19px}
+  body.program-page .psec-h p{font-size:18.5px}
+  body.program-page .fit-card p,body.program-page .cur-card p,
+  body.program-page .case-body p,body.program-page .effect-grid li{font-size:17.5px}
+  body.program-page .track-main>p,body.program-page .track-points li,
+  body.program-page .teacher-body p,body.program-page .op-table tbody td{font-size:17.5px}
+  body.program-page .case-cta-copy span{font-size:16.5px}
+}
+
+/* 모바일 · 프로그램 상세 */
+@media(max-width:600px){
+  body.program-page .crumb{font-size:15px}
+  body.program-page .eyebrow{font-size:14px}
+  body.program-page .phero h1{font-size:clamp(32px,8vw,38px);line-height:1.36}
+  body.program-page .phero-lede{font-size:18.5px;line-height:1.8}
+  body.program-page .phero-facts dt{font-size:15px}
+  body.program-page .phero-facts dd{font-size:17.5px;line-height:1.6}
+  body.program-page .phero-actions .button{font-size:17.5px;min-height:54px}
+  body.program-page .psec-h h2{font-size:29px}
+  body.program-page .psec-h p{font-size:18px}
+  body.program-page .fit-card p,body.program-page .cur-card p,
+  body.program-page .case-body p,body.program-page .effect-grid li{font-size:17.5px;line-height:1.75}
+  body.program-page .track-main h3{font-size:21px}
+  body.program-page .track-main>p,body.program-page .track-points li{font-size:17px;line-height:1.75}
+  body.program-page table.op-table{font-size:17px}
+  body.program-page .op-table tbody th{font-size:18px}
+  body.program-page .op-table tbody td{font-size:17px}
+  body.program-page .teacher-body h3{font-size:23px}
+  body.program-page .teacher-body p{font-size:17.5px}
+  body.program-page .case-body h3{font-size:20px}
+  body.program-page .case-meta dd{font-size:17px}
+  body.program-page .case-cta-copy span{font-size:16.5px}
+  body.program-page .ccta-title{font-size:18px}
+  body.program-page .cta-band h2{font-size:24px}
+  body.program-page .cta-band p{font-size:17.5px}
+  body.program-page .other-card h3{font-size:20px}
+  body.program-page .other-card p{font-size:16.5px}
+  body.program-page footer strong{font-size:20px}
+  body.program-page footer p,body.program-page footer small{font-size:15.5px}
+  body.program-page .footer-links,body.program-page .footer-links a{font-size:15.5px}
+  body.program-page footer .footer-privacy{font-size:14.5px}
+  body.program-page .faq-item summary{font-size:19px}
+  body.program-page .faq-a p{font-size:18px}
+}
+
+/* ---------- 24-g. 12/19 모집 띠배너 · 글씨 조금 더 크게 ---------- */
+.ai-banner-txt{font-size:15px}
+.ai-banner-btn{font-size:13.5px;padding:7px 15px}
+@media(max-width:600px){
+  .ai-banner-txt{font-size:14px}
+  .ai-banner-btn{font-size:13px;padding:7px 12px}
+}
+
+/* ---------- 24-h. 큰 글씨에 맞춘 단어 단위 줄바꿈 (중간에서 끊기지 않게) ---------- */
+body.home .cards p,
+body.home .card-meta .meta-line,
+body.home .career-item li,
+body.home .about-points small,
+body.home .proposal-types small,
+body.home .process-step p,
+body.home .free-card p,
+body.home .contact-info-grid b,
+body.home .contact-info-grid small,
+body.home .contact-method small,
+body.home .notice-box p,
+body.home .field-note,
+body.home .faq-a p,
+body.home .role-list .rl-org,
+body.home .book-desc,
+body.home .book-quote p{word-break:keep-all}
+
+/* ---------- 24-i. 영문 병기 라벨 · 아주 작은 화면 보정 ---------- */
+body.home .hero .eyebrow .eyebrow-en{font-size:12px;letter-spacing:.16em}
+@media(max-width:600px){
+  .ai-banner-txt{font-size:13.5px}
+  .ai-banner-btn{font-size:12.5px;padding:6px 11px}
+}
