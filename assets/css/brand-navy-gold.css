@@ -1949,3 +1949,15 @@ body.home .hero .eyebrow .eyebrow-en{font-size:12px;letter-spacing:.16em}
 
 /* ---------- 24-j. 히어로 신뢰 줄 · 직함이 단어 중간에서 끊기지 않게 ---------- */
 body.home .hero-foot .hf-tail{white-space:nowrap}
+
+/* ---------- 24-k. 히어로 신뢰 줄 · 이름과 직함을 한 줄에 묶어 두 줄로 정리 ----------
+   큰 글씨에서 '서정화 / 대표'처럼 이름이 끊기지 않게 이름부터 새 줄로 시작합니다. */
+.hero-foot .hf-br{display:none}
+@media(min-width:601px){
+  body.home .hero-foot .hf-br{display:inline}
+  body.home .hero-foot>span.hf-name{color:#F3E8CE;font-weight:700;letter-spacing:-.2px;margin-left:0}
+  body.home .hero-foot>span:not(.hf-tail):not(.hf-name){display:none}
+}
+@media(max-width:600px){
+  body.home .hero-foot>span.hf-name{display:inline;margin:0;color:inherit;font-weight:inherit;letter-spacing:0}
+}
