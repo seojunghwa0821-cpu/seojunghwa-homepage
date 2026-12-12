@@ -2138,3 +2138,11 @@ body.home .about-grid>div>p.eyebrow{color:#A9843F}
   body.home .hero h1{font-size:35px}
   .brand strong{font-size:17px;letter-spacing:-1.1px}
 }
+
+/* ---------- 25-h. 데스크톱(≥1025px) · 대표 이름 강조와 영문 라벨 크기 통일 ---------- */
+@media(min-width:1025px){
+  body.home .hero-foot>span.hf-name{font-size:18px;font-weight:800;color:#F7E7BE;letter-spacing:-.2px}
+  body.home .eyebrow{font-size:16px}
+  body.home .about-grid>div>p.eyebrow{font-size:16px}
+  body.home .hero .eyebrow{font-size:16px}
+}
