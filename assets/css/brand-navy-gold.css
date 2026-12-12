@@ -2146,3 +2146,7 @@ body.home .about-grid>div>p.eyebrow{color:#A9843F}
   body.home .about-grid>div>p.eyebrow{font-size:16px}
   body.home .hero .eyebrow{font-size:16px}
 }
+
+/* ---------- 25-i. 소속·직함 줄도 흐리지 않게 (읽기 대비 상향) ---------- */
+body.home .hero-foot>span.hf-tail{color:rgba(243,236,223,.92)}
+@media(max-width:600px){body.home .hero-foot span{color:rgba(243,236,223,.85)}}
