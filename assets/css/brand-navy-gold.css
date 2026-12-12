@@ -1609,7 +1609,7 @@ body.home .program-modal-title{font-size:25px}
   .hero-portrait{width:min(300px,33vw)}
   body.home .hero-copy{order:0;padding:0}
   body.home .hero .eyebrow{font-size:14.5px;letter-spacing:.14em;margin-bottom:20px}
-  body.home .hero h1{font-size:clamp(42px,5.4vw,54px);line-height:1.29;letter-spacing:-2.2px;margin-bottom:26px}
+  body.home .hero h1{font-size:clamp(44px,5.4vw,52px);line-height:1.29;letter-spacing:-2.2px;margin-bottom:26px}
   body.home .hero-desc{font-size:21.5px;line-height:1.8;margin-bottom:32px;color:rgba(243,236,223,.88)}
   body.home .hero-desc br{display:none}
   body.home .hero-actions{gap:12px}
@@ -1666,7 +1666,7 @@ body.home .program-modal-title{font-size:25px}
   .hero-portrait{width:min(244px,42vw)}
   body.home .hero-copy{order:1;padding:0}
   body.home .hero .eyebrow{font-size:14.5px;letter-spacing:.12em;margin-bottom:18px}
-  body.home .hero h1{font-size:clamp(36px,6.4vw,46px);line-height:1.32;letter-spacing:-1.9px;margin-bottom:24px}
+  body.home .hero h1{font-size:clamp(40px,6.4vw,46px);line-height:1.32;letter-spacing:-1.9px;margin-bottom:24px}
   body.home .hero-desc{font-size:20.5px;line-height:1.8;margin-bottom:30px;color:rgba(243,236,223,.88)}
   body.home .hero-desc br{display:none}
   body.home .hero-actions{gap:12px}
