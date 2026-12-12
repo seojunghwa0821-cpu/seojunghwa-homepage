@@ -1404,7 +1404,7 @@ body.program-page .faq-q{font-size:14px}
 /* ---------- 23. 강사 칼럼 메뉴 추가에 맞춘 내비 폭 정리 ----------
    7개 메뉴(연구소 소개·교육 프로그램·기관 교육 제안·강의 현장·강사 칼럼·강사·협력 네트워크·교육 문의)가
    두 줄로 접히거나 가로로 넘치지 않도록 구간별 간격·글자 크기를 맞춥니다. */
-@media(min-width:901px) and (max-width:1049px){
+@media(min-width:901px) and (max-width:1199px){
   .nav{height:84px}
   .menu-toggle{display:block}
   .nav nav{display:none;position:absolute;top:84px;left:0;right:0;background:#FFFDF8;border-bottom:1px solid #EDE4D3;padding:16px 22px 22px;box-shadow:0 18px 30px rgba(11,29,58,.12);flex-direction:column;align-items:stretch;gap:4px}
@@ -1413,7 +1413,7 @@ body.program-page .faq-q{font-size:14px}
   .nav nav a::after{display:none}
   .nav nav a.nav-cta{margin:12px 0 0;text-align:center;padding:13px 18px;border-radius:10px;font-size:16px}
 }
-@media(min-width:1050px){
+@media(min-width:1200px){
   .nav{gap:16px}
   .nav nav{gap:10px}
   .nav nav a{font-size:15.5px}
@@ -2150,3 +2150,103 @@ body.home .about-grid>div>p.eyebrow{color:#A9843F}
 /* ---------- 25-i. 소속·직함 줄도 흐리지 않게 (읽기 대비 상향) ---------- */
 body.home .hero-foot>span.hf-tail{color:rgba(243,236,223,.92)}
 @media(max-width:600px){body.home .hero-foot span{color:rgba(243,236,223,.85)}}
+
+/* =====================================================================
+   26. 2026-12-12 · 메인 '강사의 시선 · 강사 칼럼' 섹션 + '저서 소개' 메뉴 폭 정리
+   - #field(강의 현장)와 #book(저서 소개) 사이에 칼럼 미리보기 카드 1개를 넣습니다.
+   - 딥 네이비 · 샴페인 골드 · 크림 화이트 톤의 에디토리얼 카드.
+   ===================================================================== */
+
+/* ---------- 26-a. 섹션 · 머리 ---------- */
+body.home .col-teaser{background:#FFFDF8}
+body.home .col-teaser .eyebrow{color:#A9843F}
+.ctz-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:24px 56px;align-items:end;margin:0 0 34px}
+.ctz-head h2{margin:0}
+.ctz-accent{color:#A9843F}
+.ctz-lead{margin:0;font-size:17.5px;line-height:1.85;color:#5C6678;word-break:keep-all}
+
+/* ---------- 26-b. 에디토리얼 카드 ---------- */
+.ctz-card{position:relative;display:grid;grid-template-columns:236px minmax(0,1fr);background:#FCF8F0;border:1px solid #E7DECC;border-radius:18px;box-shadow:0 18px 44px rgba(11,29,58,.06);overflow:hidden}
+.ctz-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#E4CB9A,#C8A464);pointer-events:none}
+.ctz-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:34px 28px 32px 32px;border-right:1px solid #EFE7D7;background:linear-gradient(180deg,#FBF7EF 0%,rgba(252,248,240,0) 82%)}
+.ctz-no{font-size:38px;font-weight:800;line-height:1;letter-spacing:-1.5px;color:#E0C591}
+.ctz-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #EBD9B5;border-radius:999px;background:#FBF3E2;color:#8A6A2E;font-size:14px;font-weight:800;letter-spacing:-.2px;word-break:keep-all}
+.ctz-date,.ctz-time{font-size:14px;line-height:1.5;font-weight:700;color:#7E8798;letter-spacing:-.1px}
+.ctz-who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid #EFE7D7;width:100%}
+.ctz-who img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #E4D3B0;box-shadow:0 4px 12px rgba(11,29,58,.1)}
+.ctz-who em{display:block;font-style:normal;font-size:12px;line-height:1.4;font-weight:800;letter-spacing:.12em;color:#A9843F}
+.ctz-who strong{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:#0B1D3A;letter-spacing:-.3px;word-break:keep-all}
+.ctz-body{padding:32px 34px 34px}
+.ctz-title{margin:0;font-size:27px;line-height:1.4;font-weight:800;letter-spacing:-1.1px;color:#0B1D3A;word-break:keep-all}
+.ctz-title a{color:inherit}
+.ctz-title a:hover,.ctz-title a:focus-visible{color:#A9843F}
+.ctz-sub{margin:10px 0 0;font-size:16.5px;line-height:1.7;font-weight:700;color:#8A6E42;letter-spacing:-.3px;word-break:keep-all}
+.ctz-excerpt{margin:16px 0 0;font-size:17.5px;line-height:1.9;color:#44506A;word-break:keep-all}
+.ctz-links{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid #EFE7D7}
+.ctz-read{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:999px;background:#0B1D3A;border:1px solid #0B1D3A;color:#F4E9D3!important;font-size:16px;font-weight:800;letter-spacing:-.2px;box-shadow:0 12px 26px rgba(11,29,58,.16)}
+.ctz-read:hover,.ctz-read:focus-visible{background:#132B52;border-color:#132B52;box-shadow:0 16px 32px rgba(11,29,58,.24)}
+.ctz-read span{color:#E4CB9A}
+.ctz-all{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#0B1D3A;letter-spacing:-.2px}
+.ctz-all:hover,.ctz-all:focus-visible{color:#A9843F}
+.ctz-all span{color:#B08F52}
+
+/* ---------- 26-c. 폴드 펼침 · 태블릿 (761~1024px) ---------- */
+@media(min-width:761px) and (max-width:1024px){
+  .ctz-head{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+  .ctz-lead{font-size:18px}
+  .ctz-card{grid-template-columns:196px minmax(0,1fr)}
+  .ctz-meta{padding:28px 22px 26px 26px}
+  .ctz-no{font-size:32px}
+  .ctz-body{padding:26px 26px 28px}
+  .ctz-title{font-size:25px}
+  .ctz-sub{font-size:16.5px}
+  .ctz-excerpt{font-size:18px;line-height:1.85}
+}
+
+/* ---------- 26-d. 작은 태블릿·모바일 세로 (~760px) ---------- */
+@media(max-width:1024px){
+  .ctz-who{display:none}
+}
+@media(max-width:760px){
+  .ctz-head{grid-template-columns:1fr;gap:12px;margin-bottom:22px}
+  .ctz-lead{font-size:18px;line-height:1.8}
+  .ctz-card{grid-template-columns:minmax(0,1fr);border-radius:14px}
+  .ctz-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:18px 20px 16px;border-right:0;border-bottom:1px solid #EFE7D7;background:#FBF7EF}
+  .ctz-no{font-size:26px;letter-spacing:-1px}
+  .ctz-tag{font-size:13.5px;padding:6px 12px}
+  .ctz-date,.ctz-time{font-size:13.5px}
+  .ctz-body{padding:20px 20px 24px}
+  .ctz-title{font-size:23px;line-height:1.42;letter-spacing:-.9px}
+  .ctz-sub{font-size:16.5px;line-height:1.65}
+  .ctz-excerpt{margin-top:14px;font-size:18.5px;line-height:1.78}
+  .ctz-links{gap:12px;margin-top:20px;padding-top:16px}
+  .ctz-read{flex:1 1 100%;font-size:17.5px;min-height:54px;padding:15px 22px}
+  .ctz-all{font-size:16.5px}
+}
+
+/* ---------- 26-e. 저서 소개 메뉴 추가에 맞춘 내비 폭 재정리 ----------
+   8개 항목(연구소 소개·교육 프로그램·기관 교육 제안·강의 현장·강사 칼럼·
+   저서 소개·강사·협력 네트워크·교육 문의)이 1280px PC에서 두 줄로 접히거나
+   오른쪽으로 넘치지 않도록 간격·글자 크기·브랜드 폭을 함께 조정합니다. */
+@media(min-width:1050px) and (max-width:1399px){
+  .brand small{display:none}
+  .brand strong{font-size:20px;white-space:nowrap}
+}
+@media(min-width:1200px) and (max-width:1240px){
+  .nav{gap:16px}
+  .nav nav{gap:10px}
+  .nav nav a{font-size:16px}
+  .nav nav a.nav-cta{font-size:15px;padding:9px 14px;margin-left:0}
+}
+@media(min-width:1241px){
+  .nav{gap:18px}
+  .nav nav{gap:12px}
+  .nav nav a{font-size:16.5px}
+  .nav nav a.nav-cta{font-size:15.5px;padding:10px 16px;margin-left:0}
+}
+@media(min-width:1400px){
+  .brand small{font-size:10.5px;letter-spacing:.9px}
+  .nav nav{gap:10px}
+  .nav nav a{font-size:16px}
+  .nav nav a.nav-cta{font-size:15px;padding:9px 15px;margin-left:0}
+}
