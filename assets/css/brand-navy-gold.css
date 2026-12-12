@@ -1946,3 +1946,6 @@ body.home .hero .eyebrow .eyebrow-en{font-size:12px;letter-spacing:.16em}
   .ai-banner-txt{font-size:13.5px}
   .ai-banner-btn{font-size:12.5px;padding:6px 11px}
 }
+
+/* ---------- 24-j. 히어로 신뢰 줄 · 직함이 단어 중간에서 끊기지 않게 ---------- */
+body.home .hero-foot .hf-tail{white-space:nowrap}
