@@ -61,11 +61,22 @@ run()})();
     const no=card.dataset.program||'01';
     const name=card.dataset.title||(card.querySelector('h3')?card.querySelector('h3').textContent:'').trim();
     const cat=card.dataset.category||'';
+    /* 카드에 현장 사진이 지정되어 있으면 그 사진을, 없으면 기존 인포그래픽을 보여 줍니다. */
+    const photo=card.dataset.modalImg||'';
+    const imgSrc=photo||('/assets/images/info-'+no+'.webp');
+    const imgAlt=card.dataset.modalAlt||(name+' 수업 흐름과 기대 효과를 정리한 인포그래픽');
+    const zoomLabel=card.dataset.modalZoomLabel||'인포그래픽 원본 크게 보기';
     kicker.textContent='PROGRAM '+no+(cat?' / '+cat:'');
     title.textContent=name;
-    img.src='/assets/images/info-'+no+'.webp';
-    img.alt=name+' 수업 흐름과 기대 효과를 정리한 인포그래픽';
-    if(zoom) zoom.href='/assets/images/info-'+no+'.webp';
+    img.width=photo&&card.dataset.modalW?Number(card.dataset.modalW):960;
+    img.height=photo&&card.dataset.modalH?Number(card.dataset.modalH):1140;
+    img.alt=imgAlt;
+    img.src=imgSrc;
+    if(zoom){
+      zoom.href=imgSrc;
+      zoom.innerHTML=zoomLabel+' <span aria-hidden="true">↗</span>';
+    }
+    if(closeBtn) closeBtn.setAttribute('aria-label',(photo?'현장 사진':'인포그래픽')+' 팝업 닫기');
     if(planLink) planLink.dataset.planProgram=no;
     if(body){body.scrollTop=0;}
     opener=card;
