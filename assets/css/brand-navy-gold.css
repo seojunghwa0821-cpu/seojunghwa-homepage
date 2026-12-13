@@ -2622,6 +2622,29 @@ body.home .hero-column-btn:active{
   border-color:rgba(217,182,117,.55);
 }
 
+/* 같은 언어를 쓰는 다크 네이비 위 다른 네모 박스에도 같은 빛을 입힙니다. */
+.connect-links a{
+  background:
+    radial-gradient(135% 115% at 0% 0%,rgba(228,203,154,.12) 0%,rgba(228,203,154,0) 52%),
+    linear-gradient(145deg,rgba(28,52,92,.72) 0%,rgba(12,27,52,.85) 55%,rgba(8,19,38,.92) 100%);
+  border-color:rgba(217,182,117,.26);
+  box-shadow:inset 0 1px 0 rgba(255,245,220,.14),0 8px 20px rgba(4,10,22,.24);
+}
+.connect-links a:hover{
+  background:
+    radial-gradient(135% 115% at 0% 0%,rgba(240,222,183,.18) 0%,rgba(240,222,183,0) 55%),
+    linear-gradient(145deg,rgba(41,72,121,.80) 0%,rgba(17,36,67,.89) 55%,rgba(10,24,47,.94) 100%);
+  border-color:rgba(228,203,154,.6);
+  box-shadow:inset 0 1px 0 rgba(255,247,228,.22),0 12px 24px rgba(4,10,22,.3);
+}
+body.program-page .phero-facts>div{
+  background:
+    radial-gradient(140% 120% at 0% 0%,rgba(228,203,154,.10) 0%,rgba(228,203,154,0) 55%),
+    linear-gradient(145deg,rgba(28,52,92,.60) 0%,rgba(12,27,52,.74) 60%,rgba(8,19,38,.84) 100%);
+  border-color:rgba(217,182,117,.22);
+  box-shadow:inset 0 1px 0 rgba(255,245,220,.12);
+}
+
 /* ---------- 32-b. 밝은 섹션의 네모 카드 박스 ---------- */
 body.home .cards .program-card,
 body.home .cards article,
