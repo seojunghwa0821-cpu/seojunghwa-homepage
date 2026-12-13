@@ -2393,80 +2393,196 @@ body.home .faq-foot{margin-top:30px}
   body.home .fcard:hover{box-shadow:0 16px 34px rgba(23,40,70,.09)}
 }
 
-/* ---------- 31. 입체(3D) 버튼 (2026-12-13) ----------
-   위쪽 1.5px 하이라이트 + 아래쪽 도톰한 받침 + 바닥 그림자로 눌리는 감을 줍니다.
-   hover 는 살짝 떠오르고, active 는 받침이 줄어들며 2px 내려앉습니다. */
+/* ---------- 31. 입체(3D) 버튼 · 그라데이션 베벨 (2026-12-13b) ----------
+   평면처럼 보이던 문제를 풀기 위해 세 겹으로 쌓았습니다.
+   (1) 위에서 빛을 받아 아래로 깊어지는 세로 그라데이션 바탕
+   (2) 위쪽 2px 유리 하이라이트 + 아래쪽 안쪽 음영(inset)
+   (3) 버튼 아래 도톰한 금속 받침(0 5px 0) + 바닥 그림자
+   hover 는 받침째 떠오르고, active 는 받침이 줄며 3px 내려앉습니다.
+   골드 = 샴페인 메탈릭, 네이비 = 은은한 골드 림을 두른 딥 네이비. */
+
+/* 31-a. 골드 버튼군 -------------------------------------------------- */
 body.home .button.gold,
 body.home .field-cta .button,
+body.home .curr-actions .button.primary,
 .case-cta .button.gold,
-body.home .curr-actions .button.primary{
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),0 4px 0 #9A783A,0 12px 22px -8px rgba(120,88,30,.45);
-  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease;
+body.program-page .phero-actions .button.gold,
+body.program-page .cta-band .button.gold{
+  background-image:linear-gradient(180deg,#F5E3BB 0%,#DFBD7A 48%,#B99047 100%);
+  background-repeat:no-repeat;
+  border:1px solid rgba(255,245,220,.75);
+  color:#0B1A33!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.65),
+    inset 0 -2px 4px rgba(130,92,28,.25),
+    0 5px 0 #8A682D,
+    0 10px 22px rgba(7,21,42,.30);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease,border-color .25s ease;
 }
 body.home .button.gold:hover,
 body.home .button.gold:focus-visible,
 body.home .field-cta .button:hover,
 body.home .field-cta .button:focus-visible,
+body.home .curr-actions .button.primary:hover,
+body.home .curr-actions .button.primary:focus-visible,
 .case-cta .button.gold:hover,
 .case-cta .button.gold:focus-visible,
-body.home .curr-actions .button.primary:hover,
-body.home .curr-actions .button.primary:focus-visible{
-  transform:translateY(-1px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 5px 0 #9A783A,0 18px 28px -10px rgba(120,88,30,.5);
+body.program-page .phero-actions .button.gold:hover,
+body.program-page .phero-actions .button.gold:focus-visible,
+body.program-page .cta-band .button.gold:hover,
+body.program-page .cta-band .button.gold:focus-visible{
+  transform:translateY(-2px);
+  background-image:linear-gradient(180deg,#FDF1D6 0%,#EBCB90 48%,#C69E55 100%);
+  border-color:rgba(255,250,235,.9);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.8),
+    inset 0 -2px 4px rgba(130,92,28,.22),
+    0 7px 0 #8A682D,
+    0 16px 28px rgba(7,21,42,.34);
 }
 body.home .button.gold:active,
 body.home .field-cta .button:active,
+body.home .curr-actions .button.primary:active,
 .case-cta .button.gold:active,
-body.home .curr-actions .button.primary:active{
-  transform:translateY(2px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 2px 0 #9A783A,0 6px 12px -6px rgba(120,88,30,.45);
+body.program-page .phero-actions .button.gold:active,
+body.program-page .cta-band .button.gold:active{
+  transform:translateY(3px);
+  background-image:linear-gradient(180deg,#EFD9AC 0%,#D6B072 48%,#AE8540 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(120,84,24,.30),
+    inset 0 -1px 0 rgba(255,255,255,.35),
+    0 2px 0 #8A682D,
+    0 4px 10px rgba(7,21,42,.28);
 }
 
+/* 31-b. 네이비 버튼군 ------------------------------------------------- */
 body.home .button.primary,
 body.home .proposal-actions .button.primary,
-body.home .faq-foot .button.primary{
-  background:linear-gradient(180deg,#162F58 0%,#0B1D3A 64%);
-  border-color:#0B1D3A;
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 4px 0 #030B17,0 12px 22px -10px rgba(5,15,33,.55);
-  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease;
+body.home .faq-foot .button.primary,
+body.program-page .faq-foot .button.primary{
+  background-image:linear-gradient(180deg,#213C66 0%,#102546 52%,#061124 100%);
+  background-repeat:no-repeat;
+  border:1px solid rgba(217,182,117,.42);
+  color:#F4E9D3!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.26),
+    inset 0 -2px 4px rgba(0,0,0,.35),
+    0 5px 0 #020813,
+    0 10px 20px rgba(7,21,42,.26);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease,border-color .25s ease;
 }
 body.home .button.primary:hover,
 body.home .button.primary:focus-visible,
 body.home .proposal-actions .button.primary:hover,
 body.home .proposal-actions .button.primary:focus-visible,
 body.home .faq-foot .button.primary:hover,
-body.home .faq-foot .button.primary:focus-visible{
-  transform:translateY(-1px);
-  background:linear-gradient(180deg,#1C3A6B 0%,#0F2547 64%);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),0 5px 0 #030B17,0 18px 26px -12px rgba(5,15,33,.6);
+body.home .faq-foot .button.primary:focus-visible,
+body.program-page .faq-foot .button.primary:hover,
+body.program-page .faq-foot .button.primary:focus-visible{
+  transform:translateY(-2px);
+  background-image:linear-gradient(180deg,#2A4A7A 0%,#15305A 52%,#08182F 100%);
+  border-color:rgba(228,203,154,.6);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.32),
+    inset 0 -2px 4px rgba(0,0,0,.32),
+    0 7px 0 #020813,
+    0 16px 26px rgba(7,21,42,.32);
 }
 body.home .button.primary:active,
 body.home .proposal-actions .button.primary:active,
-body.home .faq-foot .button.primary:active{
-  transform:translateY(2px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 2px 0 #030B17,0 6px 12px -8px rgba(5,15,33,.55);
+body.home .faq-foot .button.primary:active,
+body.program-page .faq-foot .button.primary:active{
+  transform:translateY(3px);
+  background-image:linear-gradient(180deg,#1B3358 0%,#0D2044 52%,#050F20 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.42),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    0 2px 0 #020813,
+    0 4px 10px rgba(7,21,42,.26);
 }
 
+/* 31-c. 헤더 '교육 문의' 알약 버튼 ------------------------------------ */
+.nav nav a.nav-cta{
+  background-image:linear-gradient(180deg,#213C66 0%,#102546 52%,#061124 100%);
+  background-color:#0B1D3A;
+  border:1px solid rgba(217,182,117,.55);
+  color:#F5EADA!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.26),
+    inset 0 -2px 3px rgba(0,0,0,.34),
+    0 3px 0 #020813,
+    0 8px 16px rgba(7,21,42,.28);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,color .25s ease,border-color .25s ease;
+}
+.nav nav a.nav-cta:hover,
+.nav nav a.nav-cta:focus-visible{
+  transform:translateY(-1px);
+  background-image:linear-gradient(180deg,#2A4A7A 0%,#15305A 52%,#08182F 100%);
+  background-color:#15305A;
+  border-color:rgba(228,203,154,.8);
+  color:#FFF8EA!important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.34),
+    inset 0 -2px 3px rgba(0,0,0,.3),
+    0 5px 0 #020813,
+    0 12px 20px rgba(7,21,42,.32);
+}
+.nav nav a.nav-cta:active{
+  transform:translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.4),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    0 1px 0 #020813,
+    0 4px 9px rgba(7,21,42,.26);
+}
+
+/* 31-d. 히어로 '강사의 시선 · 강사 칼럼' 버튼 ------------------------- */
 body.home .hero-column-btn{
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),0 4px 0 rgba(200,164,100,.45),0 12px 24px rgba(4,12,26,.42);
-  transition:transform .16s ease,box-shadow .16s ease,background-color .25s ease,border-color .25s ease;
+  background-image:linear-gradient(180deg,rgba(28,53,91,.92) 0%,rgba(11,27,52,.96) 100%);
+  border:1px solid rgba(228,203,154,.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.22),
+    inset 0 -2px 5px rgba(0,0,0,.32),
+    0 4px 0 rgba(180,142,72,.55),
+    0 8px 18px rgba(4,12,26,.35);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,border-color .25s ease;
 }
 body.home .hero-column-btn:hover,
 body.home .hero-column-btn:focus-visible{
   transform:translateY(-2px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 6px 0 rgba(200,164,100,.55),0 18px 30px rgba(4,12,26,.45),0 0 24px rgba(228,203,154,.22);
+  background-image:linear-gradient(180deg,rgba(38,66,110,.95) 0%,rgba(16,36,68,.97) 100%);
+  border-color:rgba(240,222,183,.95);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.3),
+    inset 0 -2px 5px rgba(0,0,0,.3),
+    0 6px 0 rgba(196,158,94,.65),
+    0 16px 26px rgba(4,12,26,.42),
+    0 0 22px rgba(228,203,154,.22);
 }
 body.home .hero-column-btn:active{
-  transform:translateY(2px);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 2px 0 rgba(200,164,100,.4),0 6px 12px rgba(4,12,26,.4);
+  transform:translateY(3px);
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.4),
+    inset 0 -1px 0 rgba(255,255,255,.14),
+    0 2px 0 rgba(180,142,72,.5),
+    0 5px 10px rgba(4,12,26,.35);
 }
+
+/* 31-e. 모션 최소화 설정에서는 눌림 이동만 끕니다(색·입체는 유지). */
 @media(prefers-reduced-motion:reduce){
   body.home .button.gold:hover,body.home .button.gold:active,
   body.home .button.primary:hover,body.home .button.primary:active,
   body.home .field-cta .button:hover,body.home .field-cta .button:active,
-  .case-cta .button.gold:hover,.case-cta .button.gold:active,
   body.home .curr-actions .button.primary:hover,body.home .curr-actions .button.primary:active,
   body.home .proposal-actions .button.primary:hover,body.home .proposal-actions .button.primary:active,
   body.home .faq-foot .button.primary:hover,body.home .faq-foot .button.primary:active,
+  .case-cta .button.gold:hover,.case-cta .button.gold:active,
+  body.program-page .phero-actions .button.gold:hover,body.program-page .phero-actions .button.gold:active,
+  body.program-page .cta-band .button.gold:hover,body.program-page .cta-band .button.gold:active,
+  body.program-page .faq-foot .button.primary:hover,body.program-page .faq-foot .button.primary:active,
+  .nav nav a.nav-cta:hover,.nav nav a.nav-cta:active,
   body.home .hero-column-btn:hover,body.home .hero-column-btn:active{transform:none}
 }
