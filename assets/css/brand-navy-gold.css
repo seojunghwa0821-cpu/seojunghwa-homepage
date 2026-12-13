@@ -2315,3 +2315,158 @@ body.home .hero-actions .button.gold::after{
 @media(prefers-reduced-motion:reduce){
   body.home .hero-actions .button.gold::after{animation:none;content:none}
 }
+
+/* ---------- 29. 인사말 밴드 · 미소해바라기 캐릭터 메달리온 (2026-12-13) ----------
+   얇은 해바라기 선화 대신, 노란 자켓 캐릭터를 크림·골드 원형 프레임에 담아
+   어두운 네이비 밴드 위에서도 얼굴이 화사하게 보이도록 했습니다. */
+body.home .qb-avatar{
+  flex:none;width:96px;height:96px;border-radius:50%;padding:4px;
+  background:radial-gradient(circle at 32% 24%,#FFFBF0 0%,#F7E9C9 46%,#E0BE80 100%);
+  box-shadow:0 0 0 1px rgba(255,251,240,.55),0 0 0 3px rgba(226,194,134,.55),0 12px 26px rgba(3,10,22,.42),0 0 30px rgba(230,205,155,.3);
+}
+body.home .qb-avatar img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 38%;
+  background:#FFFBF0;
+}
+@media(max-width:600px){
+  body.home .qb-inner{flex-direction:column;gap:14px;text-align:center}
+  body.home .qb-avatar{width:88px;height:88px;padding:3px}
+}
+
+/* ---------- 30. FAQ · 펼쳐진 카드형 Q&A (2026-12-13) ----------
+   접이식(details) 대신 다섯 문항을 모두 펼쳐 두고, 문항마다 손그림 캐릭터를
+   붙였습니다. 답변은 밝은 파스텔 박스에 첫 줄 굵은 결론 + 읽기 편한 본문. */
+body.home .faq-cards{display:grid;gap:16px;max-width:980px;margin:34px auto 0}
+body.home .faq-heading p{max-width:440px;word-break:keep-all}
+body.home .fcard{
+  position:relative;background:#fff;border:1px solid #EAE1CE;border-radius:18px;
+  padding:20px 16px 18px;box-shadow:0 10px 24px rgba(23,40,70,.05);
+}
+body.home .fcard-top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num char" "q char";align-items:start;gap:0 12px}
+body.home .fcard-num{grid-area:num;display:block;font-size:17.5px;font-weight:900;color:#B08A3E;line-height:1;letter-spacing:.2px}
+body.home .fcard-top h3{grid-area:q;margin:7px 0 0;font-size:18.5px;font-weight:800;color:#0B1D3A;line-height:1.5;letter-spacing:-.5px;word-break:keep-all}
+body.home .fcard-char{grid-area:char;flex:none;width:68px;height:68px;margin:-2px -2px 0 0}
+body.home .fcard-a{margin-top:14px;padding:15px 15px 16px;background:#F2F6FB;border:1px solid #E1EAF6;border-radius:14px}
+body.home .fcard-a p{margin:0;font-size:18px;line-height:1.8;color:#48546B;letter-spacing:-.2px;word-break:keep-all}
+body.home .fcard-a .fcard-lead{margin:0 0 6px;font-size:18.5px;font-weight:800;color:#0B1D3A;line-height:1.5;letter-spacing:-.4px}
+body.home .faq-foot{margin-top:30px}
+
+@media(min-width:601px){
+  body.home .faq-cards{gap:16px;margin-top:38px}
+  body.home .fcard{padding:26px 26px 22px;border-radius:22px}
+  body.home .fcard-num{font-size:19px}
+  body.home .fcard-top h3{font-size:20.5px;margin-top:9px}
+  body.home .fcard-char{width:84px;height:84px}
+  body.home .fcard-a{margin-top:17px;padding:19px 21px 20px;border-radius:16px}
+  body.home .fcard-a p{font-size:19px}
+  body.home .fcard-a .fcard-lead{font-size:21px}
+}
+@media(min-width:901px){
+  body.home .faq-cards{gap:18px;margin-top:42px}
+  body.home .fcard{padding:28px 30px 24px}
+  body.home .fcard-num{font-size:20px}
+  body.home .fcard-top h3{font-size:22px;margin-top:10px}
+  body.home .fcard-char{width:92px;height:92px}
+  body.home .fcard-a{margin-top:18px;padding:20px 24px 22px}
+  body.home .fcard-a p{font-size:19.5px;line-height:1.85}
+  body.home .fcard-a .fcard-lead{font-size:21px;margin-bottom:8px}
+}
+@media(min-width:1280px){
+  body.home .faq-cards{max-width:920px}
+  body.home .fcard-top h3{font-size:23px}
+  body.home .fcard-a p{font-size:20.5px}
+  body.home .fcard-a .fcard-lead{font-size:22px}
+}
+@media(min-width:1600px){
+  body.home .faq-cards{max-width:980px}
+  body.home .fcard-top h3{font-size:24.5px}
+  body.home .fcard-a p{font-size:21.5px}
+  body.home .fcard-a .fcard-lead{font-size:23px}
+}
+@media(max-width:600px){
+  body.home .fcard-top{display:block}
+  body.home .fcard-top::after{content:"";display:block;clear:both}
+  body.home .fcard-char{float:right;width:68px;height:68px;margin:-2px 0 6px 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.home .fcard{transition:box-shadow .3s ease}
+  body.home .fcard:hover{box-shadow:0 16px 34px rgba(23,40,70,.09)}
+}
+
+/* ---------- 31. 입체(3D) 버튼 (2026-12-13) ----------
+   위쪽 1.5px 하이라이트 + 아래쪽 도톰한 받침 + 바닥 그림자로 눌리는 감을 줍니다.
+   hover 는 살짝 떠오르고, active 는 받침이 줄어들며 2px 내려앉습니다. */
+body.home .button.gold,
+body.home .field-cta .button,
+.case-cta .button.gold,
+body.home .curr-actions .button.primary{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),0 4px 0 #9A783A,0 12px 22px -8px rgba(120,88,30,.45);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease;
+}
+body.home .button.gold:hover,
+body.home .button.gold:focus-visible,
+body.home .field-cta .button:hover,
+body.home .field-cta .button:focus-visible,
+.case-cta .button.gold:hover,
+.case-cta .button.gold:focus-visible,
+body.home .curr-actions .button.primary:hover,
+body.home .curr-actions .button.primary:focus-visible{
+  transform:translateY(-1px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 5px 0 #9A783A,0 18px 28px -10px rgba(120,88,30,.5);
+}
+body.home .button.gold:active,
+body.home .field-cta .button:active,
+.case-cta .button.gold:active,
+body.home .curr-actions .button.primary:active{
+  transform:translateY(2px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 2px 0 #9A783A,0 6px 12px -6px rgba(120,88,30,.45);
+}
+
+body.home .button.primary,
+body.home .proposal-actions .button.primary,
+body.home .faq-foot .button.primary{
+  background:linear-gradient(180deg,#162F58 0%,#0B1D3A 64%);
+  border-color:#0B1D3A;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 4px 0 #030B17,0 12px 22px -10px rgba(5,15,33,.55);
+  transition:transform .16s ease,box-shadow .16s ease,background .25s ease,background-color .25s ease;
+}
+body.home .button.primary:hover,
+body.home .button.primary:focus-visible,
+body.home .proposal-actions .button.primary:hover,
+body.home .proposal-actions .button.primary:focus-visible,
+body.home .faq-foot .button.primary:hover,
+body.home .faq-foot .button.primary:focus-visible{
+  transform:translateY(-1px);
+  background:linear-gradient(180deg,#1C3A6B 0%,#0F2547 64%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),0 5px 0 #030B17,0 18px 26px -12px rgba(5,15,33,.6);
+}
+body.home .button.primary:active,
+body.home .proposal-actions .button.primary:active,
+body.home .faq-foot .button.primary:active{
+  transform:translateY(2px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 2px 0 #030B17,0 6px 12px -8px rgba(5,15,33,.55);
+}
+
+body.home .hero-column-btn{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),0 4px 0 rgba(200,164,100,.45),0 12px 24px rgba(4,12,26,.42);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .25s ease,border-color .25s ease;
+}
+body.home .hero-column-btn:hover,
+body.home .hero-column-btn:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 6px 0 rgba(200,164,100,.55),0 18px 30px rgba(4,12,26,.45),0 0 24px rgba(228,203,154,.22);
+}
+body.home .hero-column-btn:active{
+  transform:translateY(2px);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 2px 0 rgba(200,164,100,.4),0 6px 12px rgba(4,12,26,.4);
+}
+@media(prefers-reduced-motion:reduce){
+  body.home .button.gold:hover,body.home .button.gold:active,
+  body.home .button.primary:hover,body.home .button.primary:active,
+  body.home .field-cta .button:hover,body.home .field-cta .button:active,
+  .case-cta .button.gold:hover,.case-cta .button.gold:active,
+  body.home .curr-actions .button.primary:hover,body.home .curr-actions .button.primary:active,
+  body.home .proposal-actions .button.primary:hover,body.home .proposal-actions .button.primary:active,
+  body.home .faq-foot .button.primary:hover,body.home .faq-foot .button.primary:active,
+  body.home .hero-column-btn:hover,body.home .hero-column-btn:active{transform:none}
+}
