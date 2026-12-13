@@ -410,3 +410,26 @@ body.column-page footer{margin-top:76px}
   .header,footer,.col-next-band,.col-back-link{display:none}
   body.column-page{background:#fff}
 }
+
+/* ---------- 9. 카드 박스 은은한 종이빛 그라데이션 (2026-12-13) ---------- */
+.col-card{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FDFBF6 65%,#F8F3E6 100%);
+  border-color:#EADFC8;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.90),
+    var(--col-shadow);
+}
+.col-card:hover{
+  border-color:#E3D2AF;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 16px 40px rgba(120,96,52,.10);
+}
+.col-next-card{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FDFBF6 70%,#F9F4E9 100%);
+  border-color:#EADFC8;
+}
+.col-next-card:hover{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FFFCF4 60%,#FBF4E4 100%);
+  border-color:#E3D2AF;
+}

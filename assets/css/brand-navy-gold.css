@@ -2586,3 +2586,66 @@ body.home .hero-column-btn:active{
   .nav nav a.nav-cta:hover,.nav nav a.nav-cta:active,
   body.home .hero-column-btn:hover,body.home .hero-column-btn:active{transform:none}
 }
+
+/* =====================================================================
+   32. 네모 박스 은은한 고급 그라데이션 (2026-12-13)
+   · 히어로 01~04 : 다크 네이비 위 글래스-메탈릭 그라데이션 + 골드 상단 림
+   · 밝은 섹션 카드 : 크림 종이빛 그라데이션 + 은은한 골드 림 + 얕은 입체 그림자
+   (글씨 크기·색·대비는 그대로 두고 배경과 테두리, 그림자만 다듬습니다.)
+   ===================================================================== */
+
+/* ---------- 32-a. 첫 화면 01~04 네모 박스 (다크 네이비 위) ---------- */
+.hero-pillars a{
+  background:linear-gradient(145deg,rgba(28,52,92,.72) 0%,rgba(12,27,52,.85) 55%,rgba(8,19,38,.92) 100%);
+  border-color:rgba(217,182,117,.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,220,.16),
+    0 8px 20px rgba(4,10,22,.28);
+  transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.hero-pillars a:hover{
+  background:linear-gradient(145deg,rgba(41,72,121,.80) 0%,rgba(17,36,67,.89) 55%,rgba(10,24,47,.94) 100%);
+  border-color:rgba(217,182,117,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,247,228,.26),
+    0 12px 26px rgba(4,10,22,.34),
+    0 0 18px rgba(217,182,117,.10);
+}
+.hero-pillars a:focus-visible{
+  background:linear-gradient(145deg,rgba(41,72,121,.80) 0%,rgba(17,36,67,.89) 55%,rgba(10,24,47,.94) 100%);
+  border-color:rgba(217,182,117,.55);
+}
+
+/* ---------- 32-b. 밝은 섹션의 네모 카드 박스 ---------- */
+body.home .cards .program-card,
+body.home .cards article,
+body.home .faq-item,
+body.home .field-card,
+body.program-page .fit-card,
+body.program-page .cur-card,
+body.program-page .track,
+body.program-page .other-card{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FDFBF6 65%,#F8F3E6 100%);
+  border-color:#EADFC8;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.90),
+    0 10px 26px rgba(11,29,58,.05);
+}
+
+/* 호버·포커스에서는 카드가 살짝 떠오르며 크림 빛이 한 겹 더 흐릅니다. */
+body.home .cards .program-card:hover,
+body.home .cards article:hover{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FFFDF8 55%,#FBF5E7 100%);
+  border-color:#D8C29A;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 22px 48px rgba(11,29,58,.11);
+}
+body.program-page .other-card:hover,
+body.program-page .other-card:focus-visible{
+  background:linear-gradient(160deg,#FFFFFF 0%,#FFFDF8 58%,#F9F4E8 100%);
+  border-color:#DCC79A;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 16px 34px rgba(20,40,75,.09);
+}
