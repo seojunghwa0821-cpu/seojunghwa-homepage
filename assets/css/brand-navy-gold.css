@@ -3090,9 +3090,8 @@ body.home #play .play-wed{
 }
 body.home #play .play-wed:hover,body.home #play .play-wed:focus-visible{transform:translateY(-3px);border-color:#E4CB9A;box-shadow:0 18px 38px rgba(11,29,58,.09)}
 body.home #play .play-wed:focus-visible{outline:3px solid #C8A464;outline-offset:3px}
-body.home #play .pw-art{display:grid;place-items:center;height:200px;border-radius:18px;
-  background:radial-gradient(80% 90% at 50% 40%,#FFFFFF 0%,#FBF4EA 55%,#F5E9DA 100%)}
-body.home #play .pw-art img{display:block;width:78%;max-width:230px;height:auto}
+body.home #play .pw-art{display:grid;place-items:center}
+body.home #play .pw-art img{display:block;width:100%;max-width:300px;height:auto}
 body.home #play .pw-text{min-width:0;display:block;font-size:18px;line-height:1.65;color:#5d6675;word-break:keep-all}
 body.home #play .pw-new{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:3px;color:#B08A45}
 body.home #play .pw-new::before{content:"";width:28px;height:1px;background:#C8A464}
@@ -3103,14 +3102,14 @@ body.home #play .play-wed:hover .pw-btn{background:#1e3762}
 body.home #play .pw-btn b{font-size:20px;line-height:1;color:#E4CB9A}
 @media(max-width:1024px){
   body.home #play .play-wed{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:16px 28px 16px 16px}
-  body.home #play .pw-art{grid-row:span 2;height:100%;min-height:200px}
+  body.home #play .pw-art{grid-row:span 2}
   body.home #play .pw-btn{justify-self:start}
   body.home #play .pw-text strong{font-size:26px}
 }
 @media(max-width:640px){
   body.home #play .play-wed{grid-template-columns:1fr;gap:0;padding:12px 12px 22px;text-align:center}
-  body.home #play .pw-art{grid-row:auto;height:170px;min-height:0;margin-bottom:20px}
-  body.home #play .pw-art img{width:64%}
+  body.home #play .pw-art{grid-row:auto;margin-bottom:14px}
+  body.home #play .pw-art img{max-width:270px}
   body.home #play .pw-text{padding:0 8px;font-size:17px}
   body.home #play .pw-new{justify-content:center}
   body.home #play .pw-text strong{font-size:25px}
