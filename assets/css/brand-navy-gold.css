@@ -3097,9 +3097,38 @@ body.home #play .pw-new{display:inline-flex;align-items:center;gap:10px;font-siz
 body.home #play .pw-new::before{content:"";width:28px;height:1px;background:#C8A464}
 body.home #play .pw-text strong{display:block;font-size:30px;font-weight:800;letter-spacing:-1.1px;color:#0B1D3A;line-height:1.35;margin:10px 0 10px}
 body.home #play .pw-text strong em{font-style:normal;color:#B08A45;white-space:nowrap}
-body.home #play .pw-btn{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:999px;background:#0B1D3A;color:#fff;font-size:18px;font-weight:800;white-space:nowrap;transition:background .2s ease}
-body.home #play .play-wed:hover .pw-btn{background:#1e3762}
-body.home #play .pw-btn b{font-size:20px;line-height:1;color:#E4CB9A}
+body.home #play .pw-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:15px 32px 16px;border-radius:999px;
+  color:#fff;font-size:18.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,#3A5E95 0%,#1E3B6A 45%,#0E2347 100%);
+  border:1px solid rgba(8,20,42,.6);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.32),
+    inset 0 -3px 2px rgba(0,0,0,.22),
+    0 7px 0 #071430,
+    0 14px 22px rgba(11,29,58,.32);
+  margin-bottom:7px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+body.home #play .play-wed:hover .pw-btn,
+body.home #play .play-wed:focus-visible .pw-btn{
+  transform:translateY(-2px);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.38),
+    inset 0 -3px 2px rgba(0,0,0,.22),
+    0 9px 0 #071430,
+    0 18px 26px rgba(11,29,58,.36);
+}
+body.home #play .play-wed:active .pw-btn{
+  transform:translateY(4px);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.28),
+    inset 0 -2px 2px rgba(0,0,0,.25),
+    0 3px 0 #071430,
+    0 7px 12px rgba(11,29,58,.28);
+}
+body.home #play .pw-btn b{font-size:21px;line-height:1;color:#F1D79C;transform:translateY(-1px)}
 @media(max-width:1024px){
   body.home #play .play-wed{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:16px 28px 16px 16px}
   body.home #play .pw-art{grid-row:span 2}
