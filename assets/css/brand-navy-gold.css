@@ -3046,3 +3046,34 @@ body.home .inq-consent,
 body.home .inq-status,
 body.home .inq-foot,
 body.home .contact-panel>p{word-break:keep-all}
+
+/* =====================================================================
+   33. 상단 메뉴 정예화 : 핵심 5개 + 교육 문의 버튼 (2026-12-14)
+   · 메뉴를 8개 → 5개(연구소 소개·교육 프로그램·강의 현장·강사 칼럼·저서 소개)
+     + '교육 문의' 버튼으로 줄였습니다.
+   · 항목 수가 줄어든 만큼 데스크톱에서는 항목 사이 여백을 22~26px로 넓혀
+     두 줄로 접히거나 겹치지 않으면서 시원하게 보이도록 맞춥니다.
+   · 1199px 이하(폴드 펼침·태블릿·휴대폰)는 지금처럼 햄버거 메뉴로 펼치며,
+     다섯 항목과 '교육 문의' 버튼이 한 줄씩 깔끔하게 쌓입니다.
+   ===================================================================== */
+@media(min-width:1200px){
+  .nav{gap:30px}
+  .nav nav{gap:24px}
+  .nav nav a{font-size:16.5px}
+  .nav nav a.nav-cta{font-size:15.5px;padding:11px 18px;margin-left:8px}
+}
+@media(min-width:1200px) and (max-width:1399px){
+  /* 브랜드 이름이 한 줄로 길게 서는 구간 : 여백 22px로 살짝만 줄여 폭을 지킵니다. */
+  .nav nav{gap:22px}
+}
+@media(min-width:1400px){
+  .nav nav{gap:26px}
+  .nav nav a{font-size:16.5px}
+  .nav nav a.nav-cta{font-size:16px;padding:11px 19px;margin-left:8px}
+}
+
+/* 33-b. 아주 좁은 휴대폰(381~419px)에서 브랜드 이름 끝 글자가 잘리지 않도록
+   (390px 화면에서 '연구소' 마지막 글자가 ☰ 버튼 쪽에서 조금 잘리던 문제) */
+@media(min-width:381px) and (max-width:419px){
+  .brand strong{font-size:19px}
+}
