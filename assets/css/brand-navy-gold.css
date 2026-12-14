@@ -3078,25 +3078,39 @@ body.home .contact-panel>p{word-break:keep-all}
   .brand strong{font-size:19px}
 }
 
-/* ── 무료 배움: AI 웨딩사진 배너 ── */
+/* ── 무료 배움: AI 웨딩사진 배너 (따뜻한 입체 일러스트) ── */
 body.home #play .play-wed{
-  display:flex;align-items:center;gap:18px;margin-top:24px;padding:20px 26px;border-radius:22px;
-  background:linear-gradient(120deg,#fffdf8 0%,#fbf1dc 100%);border:1px solid #e7d3a8;
-  box-shadow:0 10px 26px rgba(20,40,75,.08);color:#14284b;text-decoration:none;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;align-items:center;gap:22px;
+  margin-top:24px;padding:14px 34px 14px 18px;border-radius:28px;
+  background:
+    radial-gradient(60% 120% at 12% 50%,rgba(255,226,196,.85) 0%,rgba(255,226,196,0) 70%),
+    radial-gradient(40% 90% at 100% 0%,rgba(255,214,222,.55) 0%,rgba(255,214,222,0) 70%),
+    linear-gradient(115deg,#fffaf2 0%,#fff3e4 55%,#fdecdc 100%);
+  border:1px solid #f1dcc0;
+  box-shadow:0 14px 32px rgba(181,122,58,.14);color:#14284b;text-decoration:none;
   transition:transform .18s ease,box-shadow .18s ease;
 }
-body.home #play .play-wed:hover,body.home #play .play-wed:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,40,75,.14)}
+body.home #play .play-wed:hover,body.home #play .play-wed:focus-visible{transform:translateY(-3px);box-shadow:0 20px 40px rgba(181,122,58,.2)}
 body.home #play .play-wed:focus-visible{outline:3px solid #C8A464;outline-offset:3px}
-body.home #play .pw-ico{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#14284b;font-size:40px;box-shadow:0 6px 16px rgba(20,40,75,.25)}
-body.home #play .pw-text{flex:1;min-width:0;display:block;font-size:16.5px;line-height:1.6;color:#4a5464}
-body.home #play .pw-text strong{display:block;font-size:23px;font-weight:900;letter-spacing:-.8px;color:#14284b;line-height:1.35;margin-bottom:3px}
-body.home #play .pw-new{display:inline-block;margin-bottom:4px;padding:2px 9px;border-radius:99px;background:#c8a464;color:#fff;font-size:12px;font-weight:900;letter-spacing:.5px}
-body.home #play .pw-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:13px 24px;border-radius:999px;background:#14284b;color:#fff;font-size:17px;font-weight:900;white-space:nowrap}
-body.home #play .pw-btn b{font-size:19px;line-height:1}
-@media(max-width:720px){
-  body.home #play .play-wed{flex-wrap:wrap;gap:12px;padding:18px 18px 20px}
-  body.home #play .pw-ico{width:56px;height:56px;font-size:30px}
-  body.home #play .pw-text{flex:1 1 calc(100% - 70px);font-size:15.5px}
-  body.home #play .pw-text strong{font-size:20px}
-  body.home #play .pw-btn{width:100%;justify-content:center;font-size:17px;padding:14px 20px}
+body.home #play .pw-art img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
+body.home #play .pw-text{min-width:0;display:block;font-size:18px;line-height:1.6;color:#5a4b3f}
+body.home #play .pw-text strong{display:block;font-size:30px;font-weight:900;letter-spacing:-1px;color:#14284b;line-height:1.3;margin:8px 0 6px}
+body.home #play .pw-text strong em{font-style:normal;color:#c27a2c;white-space:nowrap}
+body.home #play .pw-text{word-break:keep-all}
+body.home #play .pw-new{display:inline-block;padding:5px 14px;border-radius:99px;background:linear-gradient(180deg,#ffe7a6,#f3c65c);color:#5a3d0c;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 4px 10px rgba(212,160,60,.25)}
+body.home #play .pw-btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:999px;background:#14284b;color:#fff;font-size:18px;font-weight:900;white-space:nowrap;box-shadow:0 8px 18px rgba(20,40,75,.25);transition:background .15s ease,transform .15s ease}
+body.home #play .play-wed:hover .pw-btn{background:#1e3762}
+body.home #play .pw-btn b{font-size:20px;line-height:1}
+@media(max-width:1024px){
+  body.home #play .play-wed{grid-template-columns:minmax(0,200px) minmax(0,1fr);padding:14px 24px 22px 12px}
+  body.home #play .pw-btn{grid-column:2;justify-self:start}
+  body.home #play .pw-text strong{font-size:26px}
+}
+@media(max-width:640px){
+  body.home #play .play-wed{grid-template-columns:1fr;gap:6px;padding:8px 20px 24px;text-align:center}
+  body.home #play .pw-art img{max-width:240px}
+  body.home #play .pw-text{font-size:17px}
+  body.home #play .pw-text strong{font-size:24px}
+  body.home #play .pw-btn{grid-column:auto;justify-self:stretch;justify-content:center;margin-top:10px;font-size:18px}
 }
