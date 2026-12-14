@@ -2901,3 +2901,148 @@ body.home #curriculum .ps-link:hover{background:#FBF3E2;border-color:#C8A464;tra
   body.home #curriculum .ps-frame{border-radius:14px}
   body.home #curriculum .ps-link{width:100%;justify-content:center;font-size:17px;padding:14px 18px}
 }
+/* =====================================================================
+   28. 2026-12-14 · 사이트 내 강의 의뢰서(5칸) · 진행 절차 · 결재용 제안서 PDF 버튼
+   ===================================================================== */
+
+/* ---------- 28-c. 사이트 내 강의 의뢰서 ---------- */
+body.home .contact-panel .inq-card{
+  margin:18px 0 14px;padding:26px 26px 22px;
+  background:#FFFDF8;border:1px solid #E7DCC4;border-radius:18px;
+  box-shadow:0 20px 44px rgba(0,0,0,.26);
+  color:#1B2437;
+}
+body.home .inq{display:flex;flex-direction:column;gap:16px;margin:0}
+body.home .inq-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+body.home .inq-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+body.home .inq-label{font-size:15.5px;font-weight:800;color:#0B1D3A;letter-spacing:-.02em;line-height:1.4}
+body.home .inq-label i{color:#BE4A2F;font-style:normal;font-weight:900}
+body.home .inq-hint{font-style:normal;font-size:13.5px;font-weight:600;color:#8A94A6;letter-spacing:0}
+body.home .inq-opt{font-style:normal;font-size:13.5px;font-weight:600;color:#8A94A6}
+body.home .inq-input{
+  width:100%;padding:14px 16px;border:1.5px solid #DED3BA;border-radius:12px;
+  background:#fff;color:#17233A;font-family:inherit;font-size:17.5px;line-height:1.45;
+  -webkit-appearance:none;appearance:none;
+}
+body.home .inq-input::placeholder{color:#9AA3B4;font-weight:500;opacity:1}
+body.home .inq-input:focus{outline:none;border-color:#0B1D3A;box-shadow:0 0 0 4px rgba(200,164,100,.3)}
+body.home .inq-input.is-error{border-color:#BE4A2F;box-shadow:0 0 0 4px rgba(190,74,47,.16)}
+body.home .inq-textarea{resize:vertical;min-height:82px}
+body.home .inq-chips{display:flex;flex-wrap:wrap;gap:9px}
+body.home .inq-chip{
+  min-height:47px;padding:11px 18px;border:1.5px solid #DED3BA;border-radius:99px;
+  background:#fff;color:#22314F;font-family:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+body.home .inq-chip:hover{background:#FBF3E2;border-color:#C8A464}
+body.home .inq-chip[aria-pressed="true"]{
+  background:#0B1D3A;border-color:#0B1D3A;color:#FBF6EA;
+  box-shadow:inset 0 0 0 1px rgba(228,203,154,.45);
+}
+body.home .inq-chip.is-error{box-shadow:0 0 0 3px rgba(190,74,47,.22)}
+body.home .inq-chip:focus-visible{outline:3px solid #C8A464;outline-offset:2px}
+body.home .inq-consent{
+  display:flex;align-items:flex-start;gap:11px;
+  font-size:14.5px;line-height:1.62;color:#414B60;font-weight:600;cursor:pointer;
+}
+body.home .inq-consent input{
+  flex:none;width:22px;height:22px;margin:2px 0 0;border-radius:6px;border:1.5px solid #C9BEA6;
+  accent-color:#0B1D3A;cursor:pointer;
+}
+body.home .inq-consent span{flex:1 1 auto;min-width:0}
+body.home .inq-consent input.is-error{box-shadow:0 0 0 4px rgba(190,74,47,.18);border-color:#BE4A2F}
+body.home .inq-submit{
+  width:100%;min-height:62px;border-radius:14px;
+  border:1px solid rgba(255,245,220,.75);
+  background-image:linear-gradient(180deg,#F5E3BB 0%,#DFBD7A 48%,#B99047 100%);
+  color:#0B1A33;font-family:inherit;font-size:19px;font-weight:900;letter-spacing:-.03em;
+  cursor:pointer;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 4px rgba(130,92,28,.25),
+             0 5px 0 #8A682D,0 10px 22px rgba(7,21,42,.3);
+  transition:transform .16s ease,box-shadow .16s ease,background-image .25s ease;
+}
+body.home .inq-submit:hover{transform:translateY(-2px);background-image:linear-gradient(180deg,#FDF1D6 0%,#EBCB90 48%,#C69E55 100%)}
+body.home .inq-submit:active{
+  transform:translateY(3px);
+  box-shadow:inset 0 2px 5px rgba(120,84,24,.3),0 2px 0 #8A682D,0 4px 10px rgba(7,21,42,.28);
+}
+body.home .inq-submit:focus-visible{outline:3px solid #0B1D3A;outline-offset:3px}
+body.home .inq-status{margin:0;font-size:15px;font-weight:700;line-height:1.62;color:#0B1D3A}
+body.home .inq-status:empty{display:none}
+body.home .inq-status.is-ok{color:#1B6B3A}
+body.home .inq-status.is-warn{color:#A5371C}
+body.home .inq-status.is-ok a{color:#1B6B3A;text-decoration:underline;font-weight:800}
+body.home .inq-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+body.home .inq-alt-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:52px;padding:12px 10px;border:1.5px solid #DED3BA;border-radius:12px;
+  background:#fff;color:#0B1D3A;font-size:16px;font-weight:800;letter-spacing:-.02em;
+  text-align:center;
+}
+body.home .inq-alt-btn:hover,body.home .inq-alt-btn:focus-visible{background:#FBF3E2;border-color:#C8A464}
+body.home .inq-pdf-tag{
+  font-size:11px;font-weight:900;letter-spacing:.04em;color:#8A6A2E;
+  background:#F6E7C6;border-radius:5px;padding:2px 5px;line-height:1.2;
+}
+body.home .inq-foot{margin:0;font-size:14px;line-height:1.62;color:#6B7587}
+body.home .inq-foot a{color:#8A6A2E;font-weight:800;text-decoration:underline}
+
+@media(max-width:1024px){
+  body.home .contact-panel .inq-card{padding:22px 22px 20px}
+  body.home .inq-chip{font-size:15.5px;min-height:46px;padding:10px 16px}
+  body.home .inq-input{font-size:17px;padding:13px 15px}
+}
+@media(max-width:600px){
+  body.home .contact-panel .inq-card{padding:18px 16px 18px;border-radius:16px;margin:16px 0 12px}
+  body.home .inq{gap:15px}
+  body.home .inq-row{grid-template-columns:1fr;gap:15px}
+  body.home .inq-label{font-size:15px}
+  body.home .inq-input{font-size:18px}
+  body.home .inq-chips{gap:8px}
+  body.home .inq-chip{font-size:15px;padding:10px 15px;min-height:45px}
+  body.home .inq-consent{font-size:14px;line-height:1.6}
+  body.home .inq-submit{font-size:18px;min-height:58px}
+  body.home .inq-alt-btn{font-size:15.5px;min-height:50px;padding:11px 8px}
+  body.home .inq-foot{font-size:14px}
+}
+
+/* ---------- 28-e. 강의 의뢰서 폭 확보 : 폴드·태블릿은 한 단으로 ---------- */
+@media(max-width:1024px){
+  body.home .contact-grid{grid-template-columns:1fr;gap:24px}
+  body.home .contact-panel{max-width:none}
+}
+
+/* ---------- 28-f. 문의 섹션 왼쪽 · 진행 절차 ---------- */
+body.home .contact-flow{margin-top:28px;padding-top:24px;border-top:1px solid rgba(200,164,100,.3)}
+body.home .contact-flow-title{
+  margin:0 0 14px;font-size:15px;font-weight:800;letter-spacing:.03em;color:#D9BC85;
+}
+body.home .contact-flow ol{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+body.home .contact-flow li{
+  display:flex;align-items:center;gap:10px;padding:13px 15px;
+  border:1px solid rgba(200,164,100,.24);border-radius:12px;background:rgba(255,255,255,.05);
+}
+body.home .contact-flow b{font-size:13.5px;font-weight:900;color:#E4CB9A;letter-spacing:.02em}
+body.home .contact-flow span{font-size:16px;font-weight:700;color:#F3EAD9;line-height:1.4}
+@media(max-width:600px){
+  body.home .contact-flow{margin-top:22px;padding-top:20px}
+  body.home .contact-flow ol{grid-template-columns:1fr;gap:8px}
+  body.home .contact-flow li{padding:12px 14px}
+  body.home .contact-flow span{font-size:16.5px}
+}
+
+/* ---------- 28-g. 의뢰서 하단 버튼 · 좁은 화면에서 PDF 버튼 글자 유지 ---------- */
+body.home .inq-alt-pdf{background:#FBF3E2;border-color:#DCC79A}
+body.home .inq-alt-pdf:hover,body.home .inq-alt-pdf:focus-visible{background:#F6E9D2;border-color:#C8A464}
+@media(max-width:600px){
+  body.home .inq-pdf-tag{display:none}
+  body.home .inq-alt-btn{font-size:15.5px;letter-spacing:-.03em}
+}
+
+/* ---------- 28-i. 의뢰서 문안 줄바꿈을 단어 단위로 ---------- */
+body.home .inq-consent,
+body.home .inq-status,
+body.home .inq-foot,
+body.home .contact-panel>p{word-break:keep-all}
