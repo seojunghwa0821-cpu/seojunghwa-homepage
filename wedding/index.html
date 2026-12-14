@@ -205,6 +205,121 @@
     .maker{padding:18px 16px}
     .btn{padding:12px 18px;font-size:15.5px}
   }
+
+  /* ══════════ 2차: 첫 화면 감성 · 게임 화면 직관 · 완성 화면 감동 ══════════ */
+  body{font-size:19px}
+  .hero{text-align:left;padding:60px 0 120px}
+  .hero::before{left:auto;right:-160px;transform:none;top:-260px}
+  .hero::after{left:auto;right:-300px;transform:none;top:-380px}
+  .hero-grid{display:grid;gap:36px;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}}
+  .hero .eyebrow{font-size:14px;letter-spacing:3.5px}
+  .hero h1{font-size:clamp(42px,9vw,68px);line-height:1.2}
+  .hero .lede{margin:22px 0 0;max-width:none;font-size:clamp(21px,4.4vw,25px);line-height:1.6;color:#fff;font-family:var(--serif)}
+  .hero .story{margin:18px 0 0;max-width:520px;font-family:var(--sans);font-size:19px;line-height:1.75;color:#cfd8ea}
+  .hero-cta{margin-top:32px;min-height:70px;padding:16px 38px;font-size:21px;background:linear-gradient(180deg,#ffe9a8,#f3c650);color:#0b1a35;box-shadow:0 14px 34px rgba(243,198,80,.35)}
+  .hero-cta:hover,.hero-cta:focus-visible{transform:translateY(-2px);background:linear-gradient(180deg,#fff0c2,#f6cf68)}
+  .hero-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .hero-free{margin:14px 0 0;font-size:16px;color:#e4cb9a}
+  .hero-sample{position:relative;margin:0 auto;max-width:400px;width:100%}
+  .hero-sample svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+  .hero-sample figcaption{margin-top:16px;text-align:center;font-size:16px;color:#cfd8ea}
+  .sample-tag{position:absolute;top:-12px;left:-10px;z-index:2;background:#f3c650;color:#0b1a35;font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  @media(max-width:899px){.hero{text-align:center}.hero .story{margin-left:auto;margin-right:auto}.hero-sample{max-width:320px}}
+
+  .flow{margin-top:-70px}
+  @media(min-width:900px){.flow{grid-template-columns:1.25fr 1fr 1fr}}
+  .flow div{display:block;padding:26px 24px}
+  .flow .num{display:block;font-family:var(--sans);font-size:14px;font-weight:900;letter-spacing:2px;color:var(--gold-3);margin-bottom:6px}
+  .flow b{font-size:22px;margin-bottom:8px}
+  .flow p{font-size:17px;color:#4a5464}
+  .five{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .five li{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--navy)}
+  .five i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold-2);font-family:var(--serif);font-size:14px}
+  .sec-head p{font-size:19px}
+  .sec-head h2{font-size:clamp(30px,6vw,40px)}
+
+  /* 게임 화면: 선명하고 큰 버튼 */
+  .app{background:#fff;border-color:#d6e6f7}
+  .app::before{border-color:#e3eefa}
+  .stepno{font-size:16px;color:#1b6be0;letter-spacing:2px}
+  .dots i{height:8px;width:34px;background:#dfe8f3}
+  .dots i.on{background:#1b6be0}
+  .q{font-family:var(--sans);font-weight:900;font-size:clamp(27px,5.6vw,34px);color:#0b1d3a;letter-spacing:-1px}
+  .qsub{font-size:19px;color:#4a5464;margin-bottom:24px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .tile{background:#eaf4ff;border:2.5px solid #a9cdf2;border-radius:22px;padding:24px 14px 22px;gap:10px}
+  .tile:hover{border-color:#1b6be0;box-shadow:0 12px 24px rgba(27,107,224,.15)}
+  .tile .art{width:104px;height:104px;padding:10px;background:var(--c,#1b6be0);color:#fff;border:4px solid #fff;box-shadow:0 8px 18px rgba(11,29,58,.18)}
+  .tile .art svg.ico{stroke-width:3}
+  .tile .t{font-family:var(--sans);font-size:22px;font-weight:900;color:#0b1d3a}
+  .tile .d{font-size:17px;color:#3f4a5e}
+  .tile[aria-pressed="true"]{background:#ffe066;border-color:#f2b600;box-shadow:0 0 0 4px rgba(242,182,0,.3),0 12px 24px rgba(11,29,58,.12)}
+  .tile[aria-pressed="true"] .art{background:var(--c,#1b6be0);color:#fff;border-color:#fff}
+  .tile[aria-pressed="true"]::after{width:34px;height:34px;font-size:18px;background:#0b1d3a;top:12px;right:12px}
+  .tile .sw{max-width:170px;height:104px;border:4px solid #fff;box-shadow:0 8px 18px rgba(11,29,58,.15)}
+  .btn{min-height:64px;padding:14px 30px;font-size:19px;font-weight:900}
+  .btn-line{border-width:2px}
+  .app-nav .btn-navy{background:#1b6be0;border-color:#1b6be0}
+  .app-nav .btn-navy:hover{background:#1557b8}
+
+  /* 완성 화면: 다시 네이비·골드 */
+  .app.done{background:var(--navy);border-color:var(--navy)}
+  .app.done::before{border-color:rgba(228,203,154,.35)}
+  .app.done .stepno{color:var(--gold-2)}
+  .app.done .dots i.on{background:var(--gold)}
+  .app.done .q{font-family:var(--serif);color:#fff}
+  .app.done .qsub{color:#cfd8ea}
+  .ticket{background:#0b1a35;border:1px solid rgba(228,203,154,.3)}
+  .ticket dt{font-size:16px}
+  .ticket dd{font-size:19px}
+  .ticket dd.e button{font-size:16px;color:#f3c650}
+  .promptbox{background:var(--paper)}
+  .promptbox h3{font-size:24px}
+  .promptbox .sub{font-size:17px}
+  .pbody{font-size:17px;max-height:340px}
+  .note{font-size:15px}
+  .tab{min-height:56px;font-size:18px}
+  .howto{font-size:18px}
+  .to-card{font-size:17px}
+  .to-card b{font-size:19px}
+
+  /* 웨딩 카드: 네이비·골드 */
+  .maker{background:var(--navy);border-color:var(--navy);color:#fff;position:relative}
+  .maker::before{content:"";position:absolute;inset:8px;border:1px solid rgba(228,203,154,.35);border-radius:20px;pointer-events:none}
+  .maker>*{position:relative}
+  .field>label,.field>.lab{color:var(--gold-2);font-size:19px}
+  .field small{color:#b9c4da;font-size:15px}
+  .inp{font-size:19px;min-height:58px}
+  .upload{min-height:72px;font-size:19px;background:rgba(255,255,255,.06);color:#fff;border-color:var(--gold-2)}
+  .upload:hover{background:rgba(255,255,255,.12)}
+  .upload svg{color:var(--gold-2);width:30px;height:30px}
+  .private{font-size:16px}
+  .chip{min-height:52px;font-size:17px;background:rgba(255,255,255,.06);color:#fff;border-color:rgba(228,203,154,.45)}
+  .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0b1a35}
+  .theme{min-height:58px;font-size:17px}
+  .theme-navy{background:#0b1a35;border-color:rgba(228,203,154,.5)}
+  .preview .hint{color:#b9c4da;font-size:15px}
+  .save-row .btn-navy{background:#fff;color:var(--navy);border-color:#fff}
+  .save-row .btn-gold{background:linear-gradient(180deg,#ffe9a8,#f3c650);border-color:#f3c650;color:#0b1a35}
+  .safe{font-size:17px}
+  .safe b{font-size:20px}
+  .org-mini p{font-size:16px}
+  .org-mini p b{font-size:19px}
+  .foot-links a{font-size:17px;min-height:56px}
+  @media(max-width:560px){
+    body{font-size:18px}
+    .hero{padding:40px 0 100px}
+    .hero-cta{width:100%;justify-content:center;font-size:20px;padding:16px 20px}
+    .tiles{grid-template-columns:1fr 1fr;gap:10px}
+    .tile{padding:18px 8px 16px}
+    .tile .art{width:88px;height:88px;padding:8px}
+    .tile .t{font-size:20px}
+    .tile .d{font-size:15.5px}
+    .tile .sw{height:84px}
+    .btn{padding:14px 20px;font-size:18px}
+    .app-nav .btn{flex:1}
+  }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none}.tile,.hero-cta{transition:none}}
 </style>
 </head>
@@ -222,21 +337,71 @@
 
 <main id="main">
   <section class="hero">
-    <div class="wrap">
-      <svg class="orn ico" viewBox="0 0 150 22" aria-hidden="true"><path d="M2 11h52M96 11h52"/><path d="M75 3c-5 0-8 3.5-8 8s3 8 8 8 8-3.5 8-8-3-8-8-8z"/><path d="M60 11l7-4M60 11l7 4M90 11l-7-4M90 11l-7 4"/></svg>
-      <p class="eyebrow">REMEMBRANCE WEDDING</p>
-      <h1>다시 쓰는 그날,<br/><em>AI 웨딩사진</em></h1>
-      <p class="lede">내 얼굴은 그대로, 옷만 웨딩드레스 · 턱시도 · 전통혼례복으로.<br/>다섯 가지만 고르면 AI가 사진을 만들 수 있는 주문서가 완성됩니다.</p>
-      <p class="story">형편이 어려워서, 일하느라 바빠서<br/>미처 올리지 못한 결혼식이 있으신가요.<br/>늦었지만 괜찮습니다. 오늘, 그날을 다시 써 보세요.</p>
-      <a class="hero-cta" href="#app">웨딩사진 만들기 시작 <span aria-hidden="true">›</span></a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">REMEMBER YOUR BEAUTIFUL DAY</p>
+        <h1>다시 쓰는 그날,<br/><em>AI 웨딩사진</em></h1>
+        <p class="lede">오늘의 내 얼굴로,<br/>꿈꾸던 웨딩드레스를 입어 보세요.</p>
+        <p class="story">형편이 어려워서, 일하느라 바빠서 미처 올리지 못한 결혼식.<br/>늦었지만 괜찮습니다. 오늘, 그날을 다시 써 보세요.</p>
+        <a class="hero-cta" href="#app">웨딩사진 만들기 시작하기 <span aria-hidden="true">›</span></a>
+        <p class="hero-free">무료 · 회원가입 없음 · 사진은 휴대폰 밖으로 나가지 않아요</p>
+      </div>
+      <figure class="hero-sample">
+        <span class="sample-tag">완성 예시</span>
+        <svg viewBox="0 0 400 520" role="img" aria-label="아치 액자 속 웨딩드레스를 입은 신부와 턱시도를 입은 신랑이 나란히 선 웨딩 카드 예시 그림">
+          <defs>
+            <linearGradient id="hs-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecdc"/><stop offset="1" stop-color="#ead6bb"/></linearGradient>
+            <radialGradient id="hs-glow" cx=".5" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <clipPath id="hs-arch"><path d="M80 400V170a120 120 0 0 1 240 0v230z"/></clipPath>
+          </defs>
+          <rect x="0" y="0" width="400" height="520" rx="18" fill="#fbf7ef"/>
+          <rect x="14" y="14" width="372" height="492" rx="8" fill="none" stroke="#c8a464" stroke-width="2"/>
+          <rect x="22" y="22" width="356" height="476" rx="6" fill="none" stroke="#c8a464" stroke-width=".8"/>
+          <text x="200" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="4" fill="#a8843f">OUR WEDDING DAY</text>
+          <g clip-path="url(#hs-arch)">
+            <rect x="80" y="50" width="240" height="350" fill="url(#hs-bg)"/>
+            <rect x="80" y="50" width="240" height="350" fill="url(#hs-glow)"/>
+            <g fill="none" stroke="#c8a464" stroke-width="1.2" opacity=".55"><path d="M96 400V190a104 104 0 0 1 208 0v210"/></g>
+            <g fill="#e9b7b0" opacity=".85"><circle cx="104" cy="150" r="6"/><circle cx="118" cy="128" r="5"/><circle cx="296" cy="150" r="6"/><circle cx="282" cy="128" r="5"/><circle cx="200" cy="72" r="6"/></g>
+            <!-- 신랑 -->
+            <path d="M224 400l5-120c6-14 46-14 52 0l5 120z" fill="#14284b"/>
+            <path d="M246 268l10 36 10-36" fill="#fff"/>
+            <path d="M249 272l7 4-7 4zM263 272l-7 4 7 4z" fill="#14284b"/>
+            <path d="M256 304v96" stroke="#0b1a35" stroke-width="1.5"/>
+            <circle cx="234" cy="300" r="5" fill="#e9b7b0"/>
+            <circle cx="256" cy="238" r="21" fill="#f1d2bf"/>
+            <path d="M235 236c0-16 10-23 21-23s21 7 21 23c-6-8-15-11-21-11s-15 3-21 11z" fill="#3a3f4b"/>
+            <!-- 신부 -->
+            <path d="M128 222c-26 40-34 110-30 178h56" fill="#fff" opacity=".75"/>
+            <path d="M120 400l18-118c8-12 32-12 40 0l22 118z" fill="#fff" stroke="#e7dcc4"/>
+            <path d="M138 300c10 6 30 6 40 0" fill="none" stroke="#e7dcc4"/>
+            <circle cx="158" cy="242" r="21" fill="#f1d2bf"/>
+            <path d="M136 244c-2-20 10-30 22-30s24 10 22 30c-4-10-12-15-22-15s-18 5-22 15z" fill="#5a4a44"/>
+            <circle cx="147" cy="216" r="4" fill="#fff" stroke="#e7dcc4"/><circle cx="169" cy="216" r="4" fill="#fff" stroke="#e7dcc4"/>
+            <g><circle cx="190" cy="318" r="9" fill="#f2a7a0"/><circle cx="200" cy="312" r="8" fill="#f7d1a0"/><circle cx="199" cy="325" r="8" fill="#f6c1c6"/></g>
+            <path d="M152 256q6 5 12 0M250 252q6 5 12 0" fill="none" stroke="#b07a62" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <path d="M80 400V170a120 120 0 0 1 240 0v230z" fill="none" stroke="#c8a464" stroke-width="2.5"/>
+          <path d="M68 404V170a132 132 0 0 1 264 0v234" fill="none" stroke="#c8a464" stroke-width=".8"/>
+          <text x="200" y="440" text-anchor="middle" font-family="'Gowun Batang',serif" font-weight="700" font-size="24" fill="#14284b">김순자 ♥ 박영수</text>
+          <path d="M150 455h36M214 455h36" stroke="#c8a464"/><circle cx="200" cy="455" r="3" fill="none" stroke="#c8a464"/>
+          <text x="200" y="478" text-anchor="middle" font-family="'Gowun Batang',serif" font-size="15" fill="#a8843f">늦었지만, 가장 아름다운 날</text>
+          <text x="200" y="496" text-anchor="middle" font-family="'Gowun Batang',serif" font-size="11" fill="#6b7280">2026. 12. 14.</text>
+        </svg>
+        <figcaption>AI로 만든 웨딩사진을 넣으면 이런 카드가 완성돼요</figcaption>
+      </figure>
     </div>
   </section>
 
   <div class="wrap">
     <div class="flow" aria-label="진행 순서">
-      <div><span class="num">01</span><p><b>다섯 가지 고르기</b>옷, 배경, 사진 느낌을 차례로 고르면 AI 주문서가 완성돼요.</p></div>
-      <div><span class="num">02</span><p><b>AI 앱에서 사진 받기</b>제미나이 · 챗GPT에 내 사진과 주문서를 함께 보내요.</p></div>
-      <div><span class="num">03</span><p><b>웨딩 카드로 간직하기</b>완성한 사진에 이름과 날짜를 넣어 카드로 저장해요.</p></div>
+      <div class="flow-1">
+        <span class="num">STEP 01</span>
+        <b>나만의 웨딩사진 고르기</b>
+        <ol class="five"><li><i>01</i>사진 속 주인공</li><li><i>02</i>웨딩 의상</li><li><i>03</i>배경 장소</li><li><i>04</i>사진 분위기</li><li><i>05</i>나이 설정</li></ol>
+      </div>
+      <div><span class="num">STEP 02</span><b>AI 사진 만들기</b><p>완성된 문장을 제미나이 · 챗GPT에 전달하고 웨딩사진을 받아요.</p></div>
+      <div><span class="num">STEP 03</span><b>나만의 웨딩카드 만들기</b><p>완성된 사진에 이름과 날짜를 넣어 소중한 추억으로 간직해요.</p></div>
     </div>
 
     <div class="sec-head" id="app">
@@ -343,7 +508,7 @@
     couple:'<circle cx="26" cy="38" r="11"/><circle cx="38" cy="38" r="11"/><path d="M35 22l3-5 3 5-3 3.5z"/><path d="M38 14v-3M33 16l-2-2M43 16l2-2"/>',
     gown:'<path d="M28 10h8l-1 9 5 4-4 5 10 27H18l10-27-4-5 5-4z"/><path d="M26 28h12"/><path d="M24 46c3 2 6 2 8 0s5-2 8 0"/>',
     tux:'<path d="M16 55l4-30 8-6h8l8 6 4 30z"/><path d="M28 19l4 16 4-16"/><path d="M29 22l3 1.5-3 1.5zM35 22l-3 1.5 3 1.5z"/><path d="M32 35v20"/><circle cx="32" cy="42" r=".8"/><circle cx="32" cy="48" r=".8"/>',
-    lantern:'<path d="M32 6v8"/><path d="M24 14h16"/><path d="M21 18h22v26H21z"/><path d="M21 26h22M21 36h22"/><path d="M24 44h16l-2 4H26z"/><path d="M32 48v10M29 58h6"/>',
+    lantern:'<text x="32" y="47" text-anchor="middle" font-size="40" font-weight="700" fill="currentColor" stroke="none" font-family="serif">囍</text>',
     hanbok:'<path d="M14 25l12-9h12l12 9-4 10-6-3v23H24V32l-6 3z"/><path d="M26 16l6 12 6-12"/><path d="M32 28l-5 15M32 28l6 13"/>',
     chapel:'<path d="M10 55h44"/><path d="M16 55V31a16 16 0 0 1 32 0v24"/><path d="M24 55V35a8 8 0 0 1 16 0v20"/><path d="M32 8v7M29 11h6"/>',
     hanok:'<path d="M6 30c10 0 16-9 26-9s16 9 26 9"/><path d="M24 21l2-4h12l2 4"/><path d="M13 31v4h38v-4"/><path d="M18 35v18M46 35v18M28 39h8v14h-8z"/><path d="M10 54h44"/>',
@@ -358,28 +523,28 @@
   /* ══════════ 단계 정의 ══════════ */
   var STEPS = [
     { key:'who', q:'누구의 사진을 만들까요?', sub:'혼자 사진도, 부부 사진도 만들 수 있어요.', opts:[
-      { v:'bride', icon:'bride', t:'신부 사진', d:'나 혼자 · 드레스' },
-      { v:'groom', icon:'groom', t:'신랑 사진', d:'나 혼자 · 예복' },
-      { v:'couple', icon:'couple', t:'부부 사진', d:'두 사람 함께' } ] },
+      { c:'#ef6f8c', v:'bride', icon:'bride', t:'신부 사진', d:'나 혼자 · 드레스' },
+      { c:'#1b6be0', v:'groom', icon:'groom', t:'신랑 사진', d:'나 혼자 · 예복' },
+      { c:'#f08c00', v:'couple', icon:'couple', t:'부부 사진', d:'두 사람 함께' } ] },
     { key:'outfit', q:'어떤 옷을 입어 볼까요?', sub:'그날 입고 싶었던 옷을 골라 보세요.', opts:function(s){
       var w = s.who || 'bride';
       return [
-        { v:'western', icon: w==='groom' ? 'tux' : 'gown', t: w==='bride' ? '웨딩드레스' : w==='groom' ? '턱시도' : '드레스 · 턱시도', d:'서양식 예식' },
-        { v:'traditional', icon:'lantern', t:'전통혼례복', d: w==='bride' ? '원삼 · 족두리' : w==='groom' ? '사모관대' : '원삼 · 사모관대' },
-        { v:'hanbok', icon:'hanbok', t:'고운 한복', d:'단아한 우리 옷' } ]; } },
+        { c:'#ef6f8c', v:'western', icon: w==='groom' ? 'tux' : 'gown', t: w==='bride' ? '웨딩드레스' : w==='groom' ? '턱시도' : '드레스 · 턱시도', d:'서양식 예식' },
+        { c:'#d9452b', v:'traditional', icon:'lantern', t:'전통혼례복', d: w==='bride' ? '원삼 · 족두리' : w==='groom' ? '사모관대' : '원삼 · 사모관대' },
+        { c:'#1f9d63', v:'hanbok', icon:'hanbok', t:'고운 한복', d:'단아한 우리 옷' } ]; } },
     { key:'place', q:'어디에서 찍은 사진일까요?', sub:'배경을 골라 주세요.', opts:[
-      { v:'chapel', icon:'chapel', t:'예식장', d:'빛이 드는 예배당' },
-      { v:'hall', icon:'hanok', t:'전통 혼례청', d:'한옥 마당 · 청사초롱' },
-      { v:'garden', icon:'garden', t:'꽃길 정원', d:'꽃 아치 아래' },
-      { v:'sea', icon:'sea', t:'노을 바닷가', d:'잔잔한 저녁 바다' },
-      { v:'studio', icon:'studio', t:'사진관', d:'깔끔한 배경' } ] },
+      { c:'#7c5cd6', v:'chapel', icon:'chapel', t:'예식장', d:'빛이 드는 예배당' },
+      { c:'#b45309', v:'hall', icon:'hanok', t:'전통 혼례청', d:'한옥 마당 · 청사초롱' },
+      { c:'#e0607e', v:'garden', icon:'garden', t:'꽃길 정원', d:'꽃 아치 아래' },
+      { c:'#0891b2', v:'sea', icon:'sea', t:'노을 바닷가', d:'잔잔한 저녁 바다' },
+      { c:'#475569', v:'studio', icon:'studio', t:'사진관', d:'깔끔한 배경' } ] },
     { key:'mood', q:'사진은 어떤 느낌이 좋을까요?', sub:'같은 사진도 느낌에 따라 달라져요.', opts:[
       { v:'modern', sw:'sw-modern', t:'요즘 스튜디오', d:'밝고 화사하게' },
       { v:'vintage', sw:'sw-vintage', t:'그 시절 흑백', d:'1970년대 사진관처럼' },
       { v:'paint', sw:'sw-paint', t:'수채화 그림', d:'따뜻한 그림처럼' } ] },
     { key:'age', q:'얼굴 나이는 어떻게 할까요?', sub:'어느 쪽이든 같은 사람으로 알아볼 수 있게 만들어요.', opts:[
-      { v:'now', icon:'rose', t:'지금 모습 그대로', d:'주름도 품위 있게' },
-      { v:'young', icon:'bud', t:'그 시절 모습으로', d:'결혼할 무렵처럼 젊게' } ] }
+      { c:'#d9452b', v:'now', icon:'rose', t:'지금 모습 그대로', d:'주름도 품위 있게' },
+      { c:'#1f9d63', v:'young', icon:'bud', t:'그 시절 모습으로', d:'결혼할 무렵처럼 젊게' } ] }
   ];
   var LABEL = { who:'누구', outfit:'옷', place:'배경', mood:'느낌', age:'나이' };
 
@@ -417,12 +582,12 @@
     optsOf(cur).forEach(function(o){
       var on = state[s.key] === o.v;
       h += '<button type="button" class="tile" data-v="' + o.v + '" aria-pressed="' + on + '">';
-      h += o.sw ? '<span class="sw ' + o.sw + '" aria-hidden="true"></span>' : '<span class="art">' + svg(o.icon) + '</span>';
+      h += o.sw ? '<span class="sw ' + o.sw + '" aria-hidden="true"></span>' : '<span class="art" style="--c:' + o.c + '">' + svg(o.icon) + '</span>';
       h += '<span class="t">' + o.t + '</span><span class="d">' + o.d + '</span></button>';
     });
     h += '</div><div class="app-nav">';
     h += '<button type="button" class="btn btn-line" data-nav="prev"' + (cur === 0 ? ' disabled' : '') + '>‹ 이전</button>';
-    h += '<button type="button" class="btn btn-navy" data-nav="next"' + (state[s.key] ? '' : ' disabled') + '>' + (cur === STEPS.length-1 ? '주문서 보기' : '다음') + ' ›</button>';
+    h += '<button type="button" class="btn btn-navy" data-nav="next"' + (state[s.key] ? '' : ' disabled') + '>' + (cur === STEPS.length-1 ? '완성하기' : '다음') + ' ›</button>';
     h += '</div></div>';
     box.innerHTML = h;
   }
@@ -455,7 +620,7 @@
   function renderResult(){
     var h = '<div class="fade">';
     h += '<div class="app-top"><span class="stepno">COMPLETE</span>' + dots(STEPS.length) + '</div>';
-    h += '<h3 class="q">주문서가 완성됐어요</h3><p class="qsub">이제 AI 앱에 내 사진과 이 주문서를 함께 보내면 됩니다.</p>';
+    h += '<h3 class="q">나만의 웨딩사진 주문서가 완성됐어요</h3><p class="qsub">이제 AI 앱에 내 사진과 이 주문서를 함께 보내면 됩니다.</p>';
     h += '<div class="order"><div class="ticket"><h3>My Wedding Order</h3><p class="sub">나의 웨딩사진 주문서</p><dl>';
     STEPS.forEach(function(s, i){
       h += '<dt>' + LABEL[s.key] + '</dt><dd>' + labelOf(s.key) + '</dd><dd class="e"><button type="button" data-edit="' + i + '">바꾸기</button></dd>';
@@ -473,7 +638,8 @@
     syncNames();
   }
 
-  function render(){ if(cur >= STEPS.length) renderResult(); else renderStep(); }
+  var shell = box.parentNode;
+  function render(){ shell.classList.toggle('done', cur >= STEPS.length); if(cur >= STEPS.length) renderResult(); else renderStep(); }
   function scrollApp(){ var r = box.getBoundingClientRect(); if(r.top < 60 || r.top > window.innerHeight * .5) document.getElementById('app').scrollIntoView({behavior:'smooth'}); }
 
   var advTimer = null;
