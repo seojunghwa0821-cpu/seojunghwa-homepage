@@ -3078,25 +3078,69 @@ body.home .contact-panel>p{word-break:keep-all}
   .brand strong{font-size:19px}
 }
 
-/* ── 무료 배움: AI 웨딩사진 배너 ── */
+/* ── 무료 배움: AI 웨딩사진 배너 (절제된 화이트 · 골드) ── */
 body.home #play .play-wed{
-  display:flex;align-items:center;gap:18px;margin-top:24px;padding:20px 26px;border-radius:22px;
-  background:linear-gradient(120deg,#fffdf8 0%,#fbf1dc 100%);border:1px solid #e7d3a8;
-  box-shadow:0 10px 26px rgba(20,40,75,.08);color:#14284b;text-decoration:none;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:300px minmax(0,1fr) auto;align-items:center;gap:40px;
+  margin-top:24px;padding:16px 44px 16px 16px;border-radius:26px;
+  background:#FFFFFF;border:1px solid #EFE3CB;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 12px 30px rgba(11,29,58,.055);
+  color:#14284b;text-decoration:none;
+  transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease;
+}
+body.home #play .play-wed:hover,body.home #play .play-wed:focus-visible{transform:translateY(-3px);border-color:#E4CB9A;box-shadow:0 18px 38px rgba(11,29,58,.09)}
+body.home #play .play-wed:focus-visible{outline:3px solid #C8A464;outline-offset:3px}
+body.home #play .pw-art{display:grid;place-items:center}
+body.home #play .pw-art img{display:block;width:100%;max-width:300px;height:auto}
+body.home #play .pw-text{min-width:0;display:block;font-size:18px;line-height:1.65;color:#5d6675;word-break:keep-all}
+body.home #play .pw-new{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:3px;color:#B08A45}
+body.home #play .pw-new::before{content:"";width:28px;height:1px;background:#C8A464}
+body.home #play .pw-text strong{display:block;font-size:30px;font-weight:800;letter-spacing:-1.1px;color:#0B1D3A;line-height:1.35;margin:10px 0 10px}
+body.home #play .pw-text strong em{font-style:normal;color:#B08A45;white-space:nowrap}
+body.home #play .pw-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:15px 32px 16px;border-radius:999px;
+  color:#fff;font-size:18.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,#3A5E95 0%,#1E3B6A 45%,#0E2347 100%);
+  border:1px solid rgba(8,20,42,.6);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.32),
+    inset 0 -3px 2px rgba(0,0,0,.22),
+    0 7px 0 #071430,
+    0 14px 22px rgba(11,29,58,.32);
+  margin-bottom:7px;
   transition:transform .18s ease,box-shadow .18s ease;
 }
-body.home #play .play-wed:hover,body.home #play .play-wed:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,40,75,.14)}
-body.home #play .play-wed:focus-visible{outline:3px solid #C8A464;outline-offset:3px}
-body.home #play .pw-ico{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#14284b;font-size:40px;box-shadow:0 6px 16px rgba(20,40,75,.25)}
-body.home #play .pw-text{flex:1;min-width:0;display:block;font-size:16.5px;line-height:1.6;color:#4a5464}
-body.home #play .pw-text strong{display:block;font-size:23px;font-weight:900;letter-spacing:-.8px;color:#14284b;line-height:1.35;margin-bottom:3px}
-body.home #play .pw-new{display:inline-block;margin-bottom:4px;padding:2px 9px;border-radius:99px;background:#c8a464;color:#fff;font-size:12px;font-weight:900;letter-spacing:.5px}
-body.home #play .pw-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:13px 24px;border-radius:999px;background:#14284b;color:#fff;font-size:17px;font-weight:900;white-space:nowrap}
-body.home #play .pw-btn b{font-size:19px;line-height:1}
-@media(max-width:720px){
-  body.home #play .play-wed{flex-wrap:wrap;gap:12px;padding:18px 18px 20px}
-  body.home #play .pw-ico{width:56px;height:56px;font-size:30px}
-  body.home #play .pw-text{flex:1 1 calc(100% - 70px);font-size:15.5px}
-  body.home #play .pw-text strong{font-size:20px}
-  body.home #play .pw-btn{width:100%;justify-content:center;font-size:17px;padding:14px 20px}
+body.home #play .play-wed:hover .pw-btn,
+body.home #play .play-wed:focus-visible .pw-btn{
+  transform:translateY(-2px);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.38),
+    inset 0 -3px 2px rgba(0,0,0,.22),
+    0 9px 0 #071430,
+    0 18px 26px rgba(11,29,58,.36);
+}
+body.home #play .play-wed:active .pw-btn{
+  transform:translateY(4px);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.28),
+    inset 0 -2px 2px rgba(0,0,0,.25),
+    0 3px 0 #071430,
+    0 7px 12px rgba(11,29,58,.28);
+}
+body.home #play .pw-btn b{font-size:21px;line-height:1;color:#F1D79C;transform:translateY(-1px)}
+@media(max-width:1024px){
+  body.home #play .play-wed{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:16px 28px 16px 16px}
+  body.home #play .pw-art{grid-row:span 2}
+  body.home #play .pw-btn{justify-self:start}
+  body.home #play .pw-text strong{font-size:26px}
+}
+@media(max-width:640px){
+  body.home #play .play-wed{grid-template-columns:1fr;gap:0;padding:12px 12px 22px;text-align:center}
+  body.home #play .pw-art{grid-row:auto;margin-bottom:14px}
+  body.home #play .pw-art img{max-width:270px}
+  body.home #play .pw-text{padding:0 8px;font-size:17px}
+  body.home #play .pw-new{justify-content:center}
+  body.home #play .pw-text strong{font-size:25px}
+  body.home #play .pw-btn{justify-self:stretch;justify-content:center;margin:18px 8px 0;font-size:18px}
 }
