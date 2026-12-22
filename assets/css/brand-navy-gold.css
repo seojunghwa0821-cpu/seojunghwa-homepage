@@ -3144,3 +3144,26 @@ body.home #play .pw-btn b{font-size:21px;line-height:1;color:#F1D79C;transform:t
   body.home #play .pw-text strong{font-size:25px}
   body.home #play .pw-btn{justify-self:stretch;justify-content:center;margin:18px 8px 0;font-size:18px}
 }
+
+/* =====================================================================
+   34. 저서 섹션 두 번째 책 (2026-12-22)
+   『추억의 노래가 인생을 꽃피우다』 (미소해 시니어 인문학 01)
+   · 첫 번째 에세이 그리드 아래에 얇은 금선으로 이어 붙이고,
+     표지 목업은 투명 webp라 자체 그림자만 남기고 프레임·그림자를 덜어 냅니다.
+   ===================================================================== */
+body.home .book-next{margin-top:74px;padding-top:54px;border-top:1px solid #EFE7D7;position:relative}
+body.home .book-next::before{content:"";position:absolute;left:0;top:-1px;width:92px;height:2px;border-radius:2px;background:linear-gradient(90deg,#C8A464,#E4CB9A)}
+body.home .book-next-kicker{display:flex;align-items:center;gap:12px;margin:0 0 28px;font-size:13.5px;font-weight:800;letter-spacing:.12em;color:#A9843F}
+body.home .book-next-kicker b{font-weight:800;color:#C8A464;letter-spacing:.18em}
+body.home .book-next-kicker b::after{content:"";display:inline-block;vertical-align:middle;width:20px;height:1px;margin-left:12px;background:#DCC79A}
+body.home .book-cover--mock{display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.home .book-cover--mock img{width:100%;max-width:332px;height:auto;border-radius:0;box-shadow:none}
+@media(max-width:1024px){
+  body.home .book-next{margin-top:58px;padding-top:44px}
+}
+@media(max-width:760px){
+  body.home .book-next{margin-top:46px;padding-top:36px}
+  body.home .book-next-kicker{flex-wrap:wrap;gap:6px 10px;font-size:13px;letter-spacing:.08em;margin-bottom:20px}
+  body.home .book-cover--mock{max-width:262px}
+  body.home .book-cover--mock img{max-width:100%}
+}

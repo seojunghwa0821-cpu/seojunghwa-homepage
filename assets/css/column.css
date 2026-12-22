@@ -433,3 +433,19 @@ body.column-page footer{margin-top:76px}
   background:linear-gradient(160deg,#FFFFFF 0%,#FFFCF4 60%,#FBF4E4 100%);
   border-color:#E3D2AF;
 }
+
+/* ---------- 10. 본문 삽화 · 책 표지 (2026-12-22) ---------- */
+.col-inline-fig{margin:34px 0 38px}
+.col-inline-fig .col-inline-inner{
+  overflow:hidden;border-radius:16px;
+  border:1px solid rgba(200,164,100,.38);
+  background:linear-gradient(180deg,#FBF5E8,#F7F0DF);
+  box-shadow:0 14px 34px rgba(120,96,52,.12);
+}
+.col-inline-fig img{display:block;width:100%;height:auto}
+.col-inline-fig figcaption{margin-top:12px;text-align:center;font-size:14.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
+@media(max-width:760px){
+  .col-inline-fig{margin:28px 0 32px}
+  .col-inline-fig .col-inline-inner{border-radius:12px}
+  .col-inline-fig figcaption{font-size:14px;margin-top:10px}
+}
