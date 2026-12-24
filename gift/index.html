@@ -552,6 +552,15 @@ body{
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* 모바일: 스크롤하면 상단 소리 버튼 뒤로 내용이 비치지 않게 부드러운 크림빛 막을 덮습니다 */
+@media (max-width:699px){
+  .topbar{transition:background .25s ease,padding-bottom .25s ease}
+  body.is-open.scrolled .topbar{
+    padding-bottom:26px;
+    background:linear-gradient(180deg, rgba(250,246,238,.98) 0%, rgba(250,246,238,.92) 50%, rgba(250,246,238,0) 100%);
+  }
+}
+
 /* ---------- 데스크톱 · 태블릿 (호텔 초대장 카드) ---------- */
 @media (min-width:700px){
   .topbar{max-width:1120px;margin:0 auto;padding:18px 28px 14px}
@@ -1198,7 +1207,9 @@ body{
     const hasSound = soundOn;
     screenClosed.hidden = true;
     screenOpen.hidden = false;
+    document.body.classList.add('is-open');
     window.scrollTo(0, 0);
+    syncTopbarFade();
 
     /* 샴페인 골드 폭죽: 봉인 위치에서 팡 + 양옆 포신에서 발사 */
     burstConfetti(cx, cy, { count: 120, minSpeed: 4, maxSpeed: 14, lift: 1.5 });
@@ -1222,10 +1233,18 @@ body{
     opened = false;
     screenOpen.hidden = true;
     screenClosed.hidden = false;
+    document.body.classList.remove('is-open');
+    document.body.classList.remove('scrolled');
     clearConfetti();
     stopMelody();
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
+
+  function syncTopbarFade() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    document.body.classList.toggle('scrolled', y > 24);
+  }
+  window.addEventListener('scroll', syncTopbarFade, { passive: true });
 
   sealBtn.addEventListener('click', openGift);
   $('againBtn').addEventListener('click', closeGift);
