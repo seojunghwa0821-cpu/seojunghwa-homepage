@@ -105,27 +105,40 @@ button{font-family:inherit}
 }
 
 /* ============================================================
-   닫힌 첫 화면 — 딥 포레스트 그린 밤 + 크리스마스 아트
+   닫힌 첫 화면 — 딥 포레스트 그린 밤 + 크리스마스 아트(풀블리드)
    ============================================================ */
 .screen{position:relative;width:100%}
 .closed{
   height:100vh;height:100dvh;overflow:hidden;
-  background:#0B201C;
-}
-.scene{
-  position:absolute;inset:0;z-index:1;overflow:hidden;
   background:
     radial-gradient(60% 22% at 22% 6%, rgba(255,214,120,.20), rgba(255,214,120,0) 70%),
     radial-gradient(55% 20% at 80% 4%, rgba(255,224,150,.16), rgba(255,224,150,0) 70%),
     linear-gradient(180deg,#0A1E1A 0%, #0E2722 62%, #0E2722 100%);
 }
-.art{
-  position:absolute;left:0;right:0;bottom:0;height:86%;
-  background:url('bg-night-v4.jpg') center bottom / cover no-repeat;
-  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 7%, #000 100%);
-          mask-image:linear-gradient(180deg, transparent 0%, #000 7%, #000 100%);
+.bg-ambient{display:none}
+.stage{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
 }
-.twinkle-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
+/* 배경 이미지·트리 전구·빨간 실링·금빛 버튼이 모두 같은 756×1344 좌표계(art-frame) 안에 놓인다 */
+.art-frame{
+  position:relative;flex:none;
+  width:100%;aspect-ratio:756 / 1344;
+  max-width:100vw;
+}
+.art-clip{position:absolute;inset:0}
+.art-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;
+  user-select:none;-webkit-user-drag:none;pointer-events:none;
+}
+.scrim{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(5,20,16,.80) 0%, rgba(5,20,16,.58) 15%, rgba(5,20,16,.24) 29%, rgba(5,20,16,0) 42%, rgba(5,20,16,0) 80%, rgba(8,22,17,.30) 100%),
+    radial-gradient(70% 100% at 50% 45%, rgba(5,20,16,0) 55%, rgba(5,20,16,.26) 100%);
+}
+.twinkle-svg{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
 .tw{transform-box:fill-box;transform-origin:center;animation:twTwinkle var(--t,2.8s) ease-in-out infinite;animation-delay:var(--d,0s);will-change:opacity,transform}
 .tw-star{transform-box:fill-box;transform-origin:center;animation:twGlint var(--t,2.8s) ease-in-out infinite;animation-delay:var(--d,0s);will-change:opacity,transform}
 @keyframes twTwinkle{
@@ -142,27 +155,21 @@ button{font-family:inherit}
   70%{opacity:.95;transform:scale(1.08) rotate(21deg)}
   80%{opacity:.16;transform:scale(.66) rotate(27deg)}
 }
-.scrim{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:
-    linear-gradient(180deg, rgba(5,20,16,.78) 0%, rgba(5,20,16,.56) 20%, rgba(5,20,16,.24) 40%, rgba(5,20,16,0) 54%, rgba(5,20,16,0) 78%, rgba(8,22,17,.34) 100%),
-    radial-gradient(70% 100% at 50% 45%, rgba(5,20,16,0) 55%, rgba(5,20,16,.28) 100%);
-}
 
 .closed-inner{
   position:absolute;z-index:4;left:0;right:0;
-  top:calc(env(safe-area-inset-top, 0px) + 50px);
+  top:calc(env(safe-area-inset-top, 0px) + 42px);
   padding:0 16px;text-align:center;
   display:flex;flex-direction:column;align-items:center;
   pointer-events:none;
 }
 .to-line{
   margin:0 0 2px;font-family:var(--serif);font-weight:700;
-  font-size:15.5px;color:#FFE7B0;letter-spacing:.02em;
+  font-size:17px;color:#FFE7B0;letter-spacing:.02em;
   text-shadow:0 2px 8px rgba(0,0,0,.7);
 }
 .greet{margin:0;font-family:var(--pen);font-weight:400;
-  font-size:clamp(24px,6.6vw,28px);line-height:1.12;color:#FFF4D8;
+  font-size:clamp(24px,6.7vw,29px);line-height:1.12;color:#FFF4D8;
   text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 18px rgba(255,208,110,.18);
   letter-spacing:.01em;
 }
@@ -179,10 +186,10 @@ button{font-family:inherit}
   background:linear-gradient(180deg,#FFFCEC 0%,#F9E3A6 26%,#DDAF58 50%,#FAE9B6 66%,#E0B660 82%,#B6853A 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
 }
-.script-title .l1{position:relative;font-size:clamp(42px,11.6vw,54px);padding:0 4px}
-.script-title .l2{font-size:clamp(46px,12.8vw,60px);margin-top:-.13em;position:relative;padding:0 6px}
+.script-title .l1{position:relative;font-size:clamp(46px,12.2vw,58px);padding:0 4px}
+.script-title .l2{font-size:clamp(50px,13.6vw,64px);margin-top:-.13em;position:relative;padding:0 6px}
 .santa-hat{
-  position:absolute;left:-4%;top:-12%;width:clamp(40px,11vw,50px);height:auto;
+  position:absolute;left:-4%;top:-12%;width:clamp(42px,11.4vw,54px);height:auto;
   transform:rotate(-16deg);transform-origin:80% 90%;
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));
   animation:hatBob 3.4s ease-in-out infinite;
@@ -192,7 +199,7 @@ button{font-family:inherit}
 .sub-title{
   margin:4px 0 0;display:flex;align-items:baseline;justify-content:center;gap:7px;
   font-family:var(--serif);font-weight:900;letter-spacing:.005em;
-  font-size:clamp(21px,5.6vw,26px);line-height:1.25;color:#FFF8E6;
+  font-size:clamp(22px,5.9vw,28px);line-height:1.25;color:#FFF8E6;
   text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 22px rgba(20,60,48,.6);
 }
 .sub-title .amp{
@@ -203,15 +210,19 @@ button{font-family:inherit}
 }
 .closed-msg{
   margin:7px 0 0;font-family:var(--serif);font-weight:500;
-  font-size:clamp(14.5px,4vw,16.5px);line-height:1.62;letter-spacing:-.005em;
+  font-size:clamp(16.5px,4.45vw,18px);line-height:1.58;letter-spacing:-.005em;
   color:var(--cream-2);text-shadow:0 1px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);
 }
+.br-narrow{display:inline}
+.sp-wide{display:none}
 
-/* ---------- 빨간 왁스 실링 누름 영역 (아트 실링 위에 정확히 겹침) ---------- */
+/* ---------- 빨간 왁스 실링 누름 영역 — 아트 실링 좌표(51.12%, 70.68%)에 1px 오차 없이 겹침 ---------- */
 .seal-spot{
-  position:absolute;z-index:6;left:0;right:0;margin:0 auto;
-  bottom:25.15%;transform:translateY(50%);
-  width:118px;height:118px;
+  position:absolute;z-index:6;
+  left:51.12%;top:70.68%;
+  width:25%;aspect-ratio:1 / 1;
+  transform:translate(-50%,-50%);
+  margin:0;
 }
 .seal-btn{
   position:relative;display:block;width:100%;height:100%;padding:0;
@@ -244,20 +255,24 @@ button{font-family:inherit}
 @keyframes sealRing{0%{transform:scale(.9);opacity:.95}70%{opacity:.35}100%{transform:scale(1.36);opacity:0}}
 @keyframes sparkTwinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
 
-/* ---------- 빛나는 금빛 버튼 ---------- */
+/* ---------- 빛나는 금빛 버튼 (실링 바로 아래, 실링을 가리지 않음) ---------- */
+.gold-wrap{
+  position:absolute;z-index:7;left:0;right:0;top:79.2%;
+  display:flex;justify-content:center;pointer-events:none;
+}
 .gold-btn{
-  position:absolute;z-index:7;left:0;right:0;bottom:12%;margin:0 auto;
-  width:min(86vw,342px);height:56px;padding:0 12px;
-  display:flex;align-items:center;justify-content:center;gap:7px;
+  position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+  width:min(88%,372px);height:60px;padding:0 10px;
   border-radius:999px;border:1.5px solid #7A5520;cursor:pointer;overflow:visible;
   font-family:var(--serif);font-weight:900;letter-spacing:-.02em;
-  font-size:clamp(15.5px,4.15vw,17px);line-height:1;color:#38230A;white-space:nowrap;
+  font-size:clamp(17.4px,4.75vw,19px);line-height:1;color:#38230A;white-space:nowrap;
   background:linear-gradient(180deg,#FFF7DC 0%,#F6DC96 20%,#DDAF58 50%,#B98836 78%,#E5C374 100%);
   box-shadow:0 12px 24px rgba(12,8,0,.5),0 2px 0 rgba(255,246,214,.75) inset,0 -4px 8px rgba(110,72,20,.42) inset,0 0 22px rgba(255,200,96,.42);
   animation:btnPulse 2.2s ease-in-out infinite;
   transition:filter .2s ease;
   will-change:transform;
   touch-action:manipulation;
+  pointer-events:auto;
 }
 .gold-btn:hover{filter:brightness(1.05)}
 .gold-btn:active{animation:none;transform:scale(.97)}
@@ -273,7 +288,7 @@ button{font-family:inherit}
   transform:rotate(14deg) skewX(-16deg);filter:blur(1px);
   animation:btnShine 2.6s cubic-bezier(.45,.05,.35,1) infinite;
 }
-.gb-gift{width:22px;height:22px;flex:none;display:block;filter:drop-shadow(0 1px 0 rgba(255,248,220,.5))}
+.gb-gift{width:23px;height:23px;flex:none;display:block;filter:drop-shadow(0 1px 0 rgba(255,248,220,.5))}
 .gb-label{display:block}
 .gb-arrow{width:13px;height:13px;flex:none;display:block;animation:arrowNudge 1.1s ease-in-out infinite}
 .gb-star{
@@ -291,9 +306,8 @@ button{font-family:inherit}
 
 .sender{
   position:absolute;z-index:7;left:0;right:0;
-  bottom:calc(env(safe-area-inset-bottom, 0px) + 24px);
-  margin:0;text-align:center;
-  font-family:var(--pen);font-size:clamp(27px,7.2vw,33px);line-height:1;
+  bottom:3.8%;margin:0;text-align:center;
+  font-family:var(--pen);font-size:clamp(28px,7.7vw,34px);line-height:1;
   color:#3F2A0E;letter-spacing:.01em;
   text-shadow:0 1px 0 rgba(255,246,214,.7);
 }
@@ -304,32 +318,32 @@ button{font-family:inherit}
    ============================================================ */
 .open-inner{
   position:relative;z-index:3;
-  max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  max-width:470px;margin:0 auto;min-height:100vh;min-height:100dvh;
   display:flex;flex-direction:column;justify-content:center;
-  padding:calc(env(safe-area-inset-top, 0px) + 56px) 14px calc(env(safe-area-inset-bottom, 0px) + 12px);
+  padding:calc(env(safe-area-inset-top, 0px) + 52px) 14px calc(env(safe-area-inset-bottom, 0px) + 12px);
 }
 .open-head{text-align:center;margin-bottom:10px;animation:rise .6s cubic-bezier(.2,.75,.25,1) both}
 .open-eyebrow{
-  margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
   color:#E6C684;font-family:'Noto Sans KR',sans-serif;
 }
 .open-title{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
 .open-title .ot-script{
-  font-family:var(--script);font-weight:400;font-size:clamp(34px,9.4vw,42px);line-height:1.05;
+  font-family:var(--script);font-weight:400;font-size:clamp(36px,9.6vw,44px);line-height:1.05;
   background:linear-gradient(180deg,#FFFCEC 0%,#F9E3A6 28%,#DCAD55 54%,#FAE9B6 72%,#C69546 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 2px rgba(10,6,0,.7)) drop-shadow(0 0 14px rgba(255,204,100,.25));
 }
 .open-title .ot-sub{
   display:flex;align-items:baseline;gap:6px;margin-top:2px;
-  font-family:var(--serif);font-weight:900;font-size:clamp(17px,4.6vw,20px);color:#FFF7E3;
+  font-family:var(--serif);font-weight:900;font-size:clamp(18px,4.8vw,21px);color:#FFF7E3;
   text-shadow:0 2px 8px rgba(0,0,0,.55);
 }
 .open-title .amp{font-family:var(--script);font-weight:400;font-size:1.35em;color:#F2CE7E;-webkit-text-fill-color:#F2CE7E;background:none;filter:none}
 #mainTitle:focus{outline:none}
 
 .letter{
-  position:relative;border-radius:20px;padding:15px 17px 12px;margin-bottom:10px;
+  position:relative;border-radius:20px;padding:16px 17px 13px;margin-bottom:10px;
   background:linear-gradient(180deg,#FFFCF4 0%, #FDF5E4 100%);
   border:1.5px solid rgba(217,174,88,.9);
   box-shadow:0 14px 30px rgba(0,0,0,.35), inset 0 0 0 4px rgba(255,255,255,.6), inset 0 0 0 5px rgba(217,174,88,.30);
@@ -337,39 +351,39 @@ button{font-family:inherit}
   animation:rise .64s cubic-bezier(.2,.75,.25,1) both;animation-delay:.05s;
 }
 .letter .to-line{
-  margin:0 0 6px;text-align:left;font-size:16px;color:var(--burgundy);
+  margin:0 0 6px;text-align:left;font-size:17px;color:var(--burgundy);
   text-shadow:none;
 }
 .letter-msg{
   margin:0;white-space:pre-line;text-align:center;text-wrap:balance;max-width:22em;margin-left:auto;margin-right:auto;
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(17px,4.7vw,18.5px);line-height:1.74;letter-spacing:-.012em;color:#2B241E;
+  font-size:clamp(19px,5vw,20px);line-height:1.66;letter-spacing:-.014em;color:#2B241E;
 }
 .sign{
-  margin:8px 0 0;text-align:right;font-family:var(--pen);font-weight:400;
-  font-size:25px;line-height:1.1;color:#3F2A0E;
+  margin:6px 0 0;text-align:right;font-family:var(--pen);font-weight:400;
+  font-size:28px;line-height:1.1;color:#3F2A0E;
 }
 .sign .heart{color:#A3232C;margin-left:2px}
 
 .fortune{
-  border-radius:18px;padding:10px 12px 11px;margin-bottom:10px;
+  border-radius:18px;padding:10px 12px 12px;margin-bottom:10px;
   background:linear-gradient(160deg,#FFF8E6 0%, #F7E6BF 100%);
   border:1.5px solid rgba(217,174,88,.9);color:var(--ink);
   box-shadow:0 12px 26px rgba(0,0,0,.3), inset 0 0 0 3px rgba(255,255,255,.55);
   animation:rise .68s cubic-bezier(.2,.75,.25,1) both;animation-delay:.1s;
 }
 .fortune-text{
-  margin:0;min-height:2.8em;display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:0;min-height:2.7em;display:flex;align-items:center;justify-content:center;gap:6px;
   text-align:center;font-family:var(--serif);font-weight:700;
-  font-size:clamp(15.5px,4.3vw,17px);line-height:1.45;color:#2B241E;
+  font-size:clamp(17px,4.5vw,18.5px);line-height:1.45;color:#2B241E;
   transition:opacity .18s ease, transform .18s ease;
 }
 .fortune-text.swap{opacity:0;transform:translateY(4px)}
 .letter-btn{
   display:flex;align-items:center;justify-content:center;gap:6px;
-  width:100%;min-height:44px;height:44px;margin-top:6px;padding:0 12px;
-  border-radius:12px;cursor:pointer;border:1px solid rgba(124,93,40,.6);
-  font-family:var(--sans);font-weight:800;font-size:15.5px;letter-spacing:-.01em;color:#3A2507;
+  width:100%;min-height:52px;height:52px;margin-top:8px;padding:0 12px;
+  border-radius:14px;cursor:pointer;border:1px solid rgba(124,93,40,.6);
+  font-family:var(--sans);font-weight:800;font-size:17px;letter-spacing:-.01em;color:#3A2507;
   background:linear-gradient(180deg,#F7DE9E 0%, #DDB25E 55%, #C5963F 100%);
   box-shadow:0 6px 14px rgba(120,88,30,.25), inset 0 1px 0 rgba(255,250,235,.75);
   transition:transform .15s ease, filter .2s ease;
@@ -387,13 +401,13 @@ button{font-family:inherit}
   animation:rise .72s cubic-bezier(.2,.75,.25,1) both;animation-delay:.15s;
 }
 .share-label{
-  display:block;margin:0 2px 6px;font-family:var(--serif);font-weight:700;
-  font-size:15px;color:#FFEFC9;
+  display:block;margin:0 2px 7px;font-family:var(--serif);font-weight:700;
+  font-size:16.5px;color:#FFEFC9;
 }
 .share-input{
-  display:block;width:100%;height:48px;padding:0 13px;border-radius:12px;
+  display:block;width:100%;height:52px;padding:0 14px;border-radius:13px;
   border:1.5px solid rgba(246,220,150,.7);background:#FFFCF3;color:var(--ink);
-  font-family:var(--sans);font-size:17px;font-weight:500;letter-spacing:-.01em;
+  font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:-.01em;
   -webkit-appearance:none;appearance:none;
 }
 .share-input::placeholder{color:#93826C;opacity:1}
@@ -401,8 +415,8 @@ button{font-family:inherit}
 .share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .sbtn{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  width:100%;height:50px;padding:0 8px;border-radius:12px;border:1px solid transparent;cursor:pointer;
-  font-family:var(--sans);font-weight:800;font-size:16.5px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;
+  width:100%;height:52px;padding:0 8px;border-radius:13px;border:1px solid transparent;cursor:pointer;
+  font-family:var(--sans);font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;
   transition:transform .15s ease, filter .2s ease;
   touch-action:manipulation;
 }
@@ -421,7 +435,7 @@ button{font-family:inherit}
 
 .foot{margin:4px 0 0;text-align:center}
 .foot a{
-  display:inline-block;padding:5px 8px;font-size:12.5px;font-weight:500;letter-spacing:.02em;
+  display:inline-block;padding:5px 8px;font-size:13px;font-weight:500;letter-spacing:.02em;
   color:rgba(255,239,201,.72);text-decoration:none;border-bottom:1px solid rgba(255,239,201,.25);
 }
 .foot a:hover{color:#FFF3D6}
@@ -431,68 +445,148 @@ button{font-family:inherit}
 /* ---------- toast ---------- */
 .toast{
   position:fixed;z-index:90;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);
-  transform:translate(-50%, 20px);width:max-content;max-width:min(88vw,430px);
+  transform:translate(-50%, 20px);width:max-content;max-width:min(88vw,460px);
   padding:12px 18px;border-radius:14px;border:1px solid rgba(246,220,150,.65);
   background:rgba(14,34,28,.96);color:#FFF6E0;
-  font-size:15.5px;font-weight:600;line-height:1.5;text-align:center;
+  font-size:16px;font-weight:600;line-height:1.5;text-align:center;
   box-shadow:0 16px 40px rgba(0,0,0,.45), 0 0 20px rgba(246,220,150,.15);
   opacity:0;pointer-events:none;
   transition:opacity .26s ease, transform .26s cubic-bezier(.2,.8,.3,1);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- 데스크톱 · 태블릿: 밤 풍경 카드 한 장으로 ---------- */
+/* ---------- 폴드 · 태블릿 · 데스크톱: 풀블리드 블러 배경 + 중앙 아트 스테이지 ---------- */
 @media (min-width:700px){
+  :root{--fh:min(100dvh, calc((100dvh - 350px) / 0.654))}
   .topbar{max-width:1120px;margin:0 auto;padding:16px 28px 0}
-  .closed{display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 70% at 50% 50%, #123229 0%, #0A1D19 75%)}
-  .closed-inner{
-    position:absolute;left:0;right:0;margin:0 auto;
-    top:calc(50% - var(--card-h, 740px) / 2);
-    width:var(--card-w, 390px);
-    padding-top:46px;
+  .bg-ambient{
+    display:block;position:absolute;inset:-8%;z-index:0;
+    background:url('bg-night-v4.jpg') center 50% / cover no-repeat;
+    filter:blur(46px) brightness(.55) saturate(1.1);
+    transform:scale(1.08);
   }
-  .scene{
-    left:50%;right:auto;top:50%;bottom:auto;
-    width:var(--card-w, 390px);height:var(--card-h, 740px);
-    transform:translate(-50%,-50%);
-    border-radius:30px;
-    border:1.5px solid rgba(246,220,150,.55);
-    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 6px rgba(246,220,150,.08);
+  .stage{align-items:flex-end}
+  /* 중앙 아트 좌우로 같은 아트를 이어 붙여 흐리게 — 화면 전체가 하나의 밤 풍경처럼 이어진다 */
+  .stage::before,.stage::after{
+    content:"";position:absolute;bottom:0;z-index:0;pointer-events:none;
+    width:calc(var(--fh) * 0.5625 + 2px);height:var(--fh);
+    background:url('bg-night-v4.jpg') center / 100% 100% no-repeat;
+    filter:blur(24px) brightness(.68) saturate(1.08);
+    transform:scale(1.06);transform-origin:50% 100%;
+  }
+  .stage::before{right:calc(50% + var(--fh) * 0.5625 / 2 - 1px)}
+  .stage::after{left:calc(50% + var(--fh) * 0.5625 / 2 - 1px)}
+  .art-frame{
+    width:auto;max-width:none;z-index:1;
+    height:var(--fh);
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 100%);
+            mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 100%);
+  }
+  .art-clip{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   }
   .scrim{
-    left:50%;right:auto;top:50%;bottom:auto;
-    width:var(--card-w, 390px);height:var(--card-h, 740px);
-    transform:translate(-50%,-50%);
-    border-radius:30px;
+    background:
+      linear-gradient(180deg, rgba(5,20,16,.62) 0%, rgba(5,20,16,.42) 12%, rgba(5,20,16,.14) 26%, rgba(5,20,16,0) 38%, rgba(5,20,16,0) 84%, rgba(8,22,17,.26) 100%),
+      radial-gradient(70% 100% at 50% 45%, rgba(5,20,16,0) 58%, rgba(5,20,16,.24) 100%);
   }
-  .seal-spot{bottom:calc(50% - var(--card-h, 740px) / 2 + 29.6%);}
-  .gold-btn{
-    bottom:calc(50% - var(--card-h, 740px) / 2 + 12%);
-    width:min(342px, calc(var(--card-w, 390px) - 40px));
-  }
-  .sender{bottom:calc(50% - var(--card-h, 740px) / 2 + 24px);}
-  .closed-inner{padding-top:44px}
-  .closed-inner .greet{font-size:25px}
-  .script-title .l1{font-size:45px}
-  .script-title .l2{font-size:50px}
-  .santa-hat{width:42px}
-  .sub-title{font-size:23px}
-  .closed-msg{font-size:15px}
-  .open-inner{max-width:430px;padding-top:70px}
+  .closed-inner{top:calc(env(safe-area-inset-top, 0px) + 24px);padding:0 20px}
+  .to-line{font-size:18.5px}
+  .greet{font-size:28px}
+  .script-title .l1{font-size:52px}
+  .script-title .l2{font-size:58px}
+  .santa-hat{width:48px}
+  .sub-title{font-size:25px;margin-top:2px}
+  .closed-msg{font-size:17.8px;line-height:1.54;margin-top:4px}
+  .br-narrow{display:none}
+  .sp-wide{display:inline}
+  .seal-spot{width:24%}
+  .gold-wrap{top:79.4%}
+  .gold-btn{width:min(84%,440px);height:62px;font-size:19px}
+  .sender{font-size:34px;bottom:3.4%}
+
+  /* 열린 화면 — 폴드·태블릿 */
+  .open-inner{max-width:560px;padding-top:calc(env(safe-area-inset-top, 0px) + 66px)}
+  .open-eyebrow{font-size:12.5px}
+  .open-title .ot-script{font-size:46px}
+  .open-title .ot-sub{font-size:22px}
+  .letter{padding:20px 24px 16px}
+  .letter .to-line{font-size:19px}
+  .letter-msg{font-size:21px;line-height:1.68}
+  .sign{font-size:31px}
+  .fortune{padding:12px 16px 14px}
+  .fortune-text{font-size:19.5px}
+  .letter-btn{height:56px;min-height:56px;font-size:18.5px;border-radius:15px}
+  .share{padding:14px 16px 15px}
+  .share-label{font-size:18px;margin-bottom:8px}
+  .share-input{height:56px;font-size:19px;border-radius:14px}
+  .sbtn{height:56px;font-size:18.5px;border-radius:14px}
+  .foot a{font-size:14px}
 }
-@media (min-width:700px){
-  :root{--card-h:min(92vh, 900px);--card-w:calc(var(--card-h) * 0.462)}
-}
-@media (min-width:700px) and (max-height:640px){
-  :root{--card-h:96vh}
+@media (min-width:1025px){
+  :root{--fh:min(95dvh, calc((100dvh - 350px) / 0.654))}
+  .topbar{max-width:1200px}
+  .closed-inner{top:calc(env(safe-area-inset-top, 0px) + 14px)}
+  .greet{font-size:29px}
+  .script-title .l1{font-size:54px}
+  .script-title .l2{font-size:60px}
+  .santa-hat{width:50px}
+  .sub-title{font-size:26px}
+  .closed-msg{font-size:18.4px}
+  .gold-btn{width:min(82%,420px);height:64px;font-size:20px}
+  .sender{font-size:36px}
+  .open-inner{max-width:640px;padding-top:calc(env(safe-area-inset-top, 0px) + 76px)}
 }
 
 @media (max-height:700px) and (max-width:699px){
-  .closed-msg{font-size:13.5px;line-height:1.55;margin-top:5px}
-  .script-title .l1{font-size:38px}
-  .script-title .l2{font-size:42px}
+  .closed-inner{top:calc(env(safe-area-inset-top, 0px) + 30px)}
+  .closed-msg{font-size:15px;line-height:1.5;margin-top:5px}
+  .script-title .l1{font-size:40px}
+  .script-title .l2{font-size:44px}
   .sub-title{font-size:20px}
   .greet{font-size:22px}
+  .gold-btn{height:54px}
+  .sender{font-size:26px}
+}
+
+@media (max-width:359px){
+  .gold-btn{font-size:16px;gap:4px;padding:0 8px}
+  .gb-gift{width:19px;height:19px}
+  .gb-arrow{display:none}
+}
+
+/* 가로로 눕힌 짧은 화면(휴대폰 가로) */
+@media (max-height:520px) and (orientation:landscape){
+  .art-frame{width:auto;max-width:none;height:100dvh}
+  .closed-inner{top:calc(env(safe-area-inset-top, 0px) + 8px);padding:0 12px}
+  .greet{font-size:17px}
+  .script-title{margin-top:0}
+  .script-title .l1{font-size:30px}
+  .script-title .l2{font-size:34px}
+  .santa-hat{width:28px}
+  .sub-title{font-size:16px;margin-top:2px}
+  .closed-msg{display:none}
+  .gold-wrap{top:80.4%}
+  .gold-btn{width:max-content;max-width:calc(100vw - 16px);height:42px;padding:0 12px;gap:4px;font-size:14.5px}
+  .gb-gift{width:17px;height:17px}
+  .gb-arrow{width:10px;height:10px}
+  .sender{font-size:21px;bottom:2.4%}
+  .topbar{padding-top:6px}
+}
+
+/* 아주 작은 구형 휴대폰(높이 640 이하) */
+@media (max-height:640px) and (max-width:699px){
+  .closed-inner{top:calc(env(safe-area-inset-top, 0px) + 18px)}
+  .greet{display:none}
+  .art-frame{width:94vw}
+  .script-title .l1{font-size:36px}
+  .script-title .l2{font-size:40px}
+  .santa-hat{width:34px}
+  .sub-title{font-size:19px;margin-top:2px}
+  .closed-msg{font-size:14.5px;line-height:1.48;margin-top:5px}
+  .gold-btn{height:52px}
+  .sender{font-size:25px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -525,113 +619,118 @@ button{font-family:inherit}
 
 <!-- ============ 닫힌 첫 화면 ============ -->
 <section id="screen-closed" class="screen closed" aria-labelledby="closedTitle">
-  <div class="scene" aria-hidden="true">
-    <div class="art"></div>
-    <svg class="twinkle-svg" viewBox="0 0 756 1344" preserveAspectRatio="xMidYMax slice" focusable="false">
-      <defs>
-        <radialGradient id="twHalo">
-          <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".98"/>
-          <stop offset="26%" stop-color="#FFE9A8" stop-opacity=".92"/>
-          <stop offset="60%" stop-color="#FFD46E" stop-opacity=".42"/>
-          <stop offset="100%" stop-color="#FFC94A" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="twGlint">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-          <stop offset="38%" stop-color="#FFF3C7" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#FFDD80" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <g class="tw-lights">
-        <g transform="translate(127 290)"><g class="tw" style="--t:2.9s;--d:-0.3s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
-        <g transform="translate(95 338)"><g class="tw" style="--t:2.6s;--d:-1.1s"><circle r="22" fill="url(#twHalo)"/><circle r="2.6" fill="#FFF8D9"/></g></g>
-        <g transform="translate(122 356)"><g class="tw" style="--t:3.2s;--d:-0.7s"><circle r="22" fill="url(#twHalo)"/><circle r="2.6" fill="#FFF8D9"/></g></g>
-        <g transform="translate(133 381)"><g class="tw" style="--t:2.8s;--d:-1.9s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
-        <g transform="translate(131 418)"><g class="tw" style="--t:3.4s;--d:-0.5s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
-        <g transform="translate(85 370)"><g class="tw" style="--t:3.0s;--d:-1.4s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(48 423)"><g class="tw" style="--t:2.7s;--d:-2.2s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(183 423)"><g class="tw" style="--t:3.1s;--d:-0.9s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(169 437)"><g class="tw" style="--t:2.5s;--d:-1.7s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
-        <g transform="translate(28 479)"><g class="tw" style="--t:3.3s;--d:-0.2s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
-        <g transform="translate(68 498)"><g class="tw" style="--t:2.9s;--d:-2.4s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(15 504)"><g class="tw" style="--t:3.5s;--d:-1.2s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(34 547)"><g class="tw" style="--t:2.8s;--d:-0.6s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(143 616)"><g class="tw" style="--t:3.2s;--d:-1.5s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
-        <g transform="translate(250 656)"><g class="tw" style="--t:2.6s;--d:-0.4s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
-        <g transform="translate(260 610)"><g class="tw" style="--t:3.0s;--d:-2.0s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
-        <g transform="translate(228 605)"><g class="tw" style="--t:2.7s;--d:-1.0s"><circle r="16" fill="url(#twHalo)"/><circle r="2.0" fill="#FFF8D9"/></g></g>
-        <g transform="translate(20 635)"><g class="tw" style="--t:3.4s;--d:-2.6s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
-        <g transform="translate(277 764)"><g class="tw" style="--t:2.9s;--d:-0.8s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
-      </g>
-      <g class="tw-glints">
-        <g transform="translate(420 128)"><g class="tw-star" style="--t:2.4s;--d:-0.3s"><circle r="22" fill="url(#twGlint)"/><path d="M0 -14 C2.2 -3.8 3.8 -2.2 14 0 C3.8 2.2 2.2 3.8 0 14 C-2.2 3.8 -3.8 2.2 -14 0 C-3.8 -2.2 -2.2 -3.8 0 -14Z" fill="#FFFDF0"/></g></g>
-        <g transform="translate(640 226)"><g class="tw-star" style="--t:2.9s;--d:-1.1s"><circle r="20" fill="url(#twGlint)"/><path d="M0 -12 C1.9 -3.3 3.3 -1.9 12 0 C3.3 1.9 1.9 3.3 0 12 C-1.9 3.3 -3.3 1.9 -12 0 C-3.3 -1.9 -1.9 -3.3 0 -12Z" fill="#FFFDF0"/></g></g>
-        <g transform="translate(548 78)"><g class="tw-star" style="--t:3.3s;--d:-1.8s"><circle r="18" fill="url(#twGlint)"/><path d="M0 -11 C1.8 -3.1 3.1 -1.8 11 0 C3.1 1.8 1.8 3.1 0 11 C-1.8 3.1 -3.1 1.8 -11 0 C-3.1 -1.8 -1.8 -3.1 0 -11Z" fill="#FFFDF0"/></g></g>
-        <g transform="translate(322 92)"><g class="tw-star" style="--t:2.6s;--d:-0.7s"><circle r="18" fill="url(#twGlint)"/><path d="M0 -11 C1.8 -3.1 3.1 -1.8 11 0 C3.1 1.8 1.8 3.1 0 11 C-1.8 3.1 -3.1 1.8 -11 0 C-3.1 -1.8 -1.8 -3.1 0 -11Z" fill="#FFFDF0"/></g></g>
-        <g transform="translate(690 340)"><g class="tw-star" style="--t:3.1s;--d:-2.4s"><circle r="16" fill="url(#twGlint)"/><path d="M0 -10 C1.6 -2.8 2.8 -1.6 10 0 C2.8 1.6 1.6 2.8 0 10 C-1.6 2.8 -2.8 1.6 -10 0 C-2.8 -1.6 -1.6 -2.8 0 -10Z" fill="#FFFDF0"/></g></g>
-        <g transform="translate(470 44)"><g class="tw-star" style="--t:2.8s;--d:-1.5s"><circle r="16" fill="url(#twGlint)"/><path d="M0 -10 C1.6 -2.8 2.8 -1.6 10 0 C2.8 1.6 1.6 2.8 0 10 C-1.6 2.8 -2.8 1.6 -10 0 C-2.8 -1.6 -1.6 -2.8 0 -10Z" fill="#FFFDF0"/></g></g>
-      </g>
-    </svg>
-  </div>
-  <div class="scrim" aria-hidden="true"></div>
+  <div class="bg-ambient" aria-hidden="true"></div>
 
-  <div class="closed-inner">
-    <p id="toLineClosed" class="to-line" hidden></p>
-    <div class="greet">
-      <p>사랑과 행복이 가득한</p>
-      <p class="greet-l2">연말연시 되세요</p>
+  <div class="stage">
+    <div class="art-frame">
+      <div class="art-clip">
+        <img class="art-img" src="bg-night-v4.jpg" alt="" width="756" height="1344" decoding="async" draggable="false">
+        <div class="scrim" aria-hidden="true"></div>
+        <svg class="twinkle-svg" viewBox="0 0 756 1344" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+              <defs>
+                <radialGradient id="twHalo">
+                  <stop offset="0%" stop-color="#FFFDF2" stop-opacity=".98"/>
+                  <stop offset="26%" stop-color="#FFE9A8" stop-opacity=".92"/>
+                  <stop offset="60%" stop-color="#FFD46E" stop-opacity=".42"/>
+                  <stop offset="100%" stop-color="#FFC94A" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="twGlint">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                  <stop offset="38%" stop-color="#FFF3C7" stop-opacity=".85"/>
+                  <stop offset="100%" stop-color="#FFDD80" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="tw-lights">
+                <g transform="translate(127 290)"><g class="tw" style="--t:2.9s;--d:-0.3s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
+                <g transform="translate(95 338)"><g class="tw" style="--t:2.6s;--d:-1.1s"><circle r="22" fill="url(#twHalo)"/><circle r="2.6" fill="#FFF8D9"/></g></g>
+                <g transform="translate(122 356)"><g class="tw" style="--t:3.2s;--d:-0.7s"><circle r="22" fill="url(#twHalo)"/><circle r="2.6" fill="#FFF8D9"/></g></g>
+                <g transform="translate(133 381)"><g class="tw" style="--t:2.8s;--d:-1.9s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
+                <g transform="translate(131 418)"><g class="tw" style="--t:3.4s;--d:-0.5s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
+                <g transform="translate(85 370)"><g class="tw" style="--t:3.0s;--d:-1.4s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(48 423)"><g class="tw" style="--t:2.7s;--d:-2.2s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(183 423)"><g class="tw" style="--t:3.1s;--d:-0.9s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(169 437)"><g class="tw" style="--t:2.5s;--d:-1.7s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
+                <g transform="translate(28 479)"><g class="tw" style="--t:3.3s;--d:-0.2s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
+                <g transform="translate(68 498)"><g class="tw" style="--t:2.9s;--d:-2.4s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(15 504)"><g class="tw" style="--t:3.5s;--d:-1.2s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(34 547)"><g class="tw" style="--t:2.8s;--d:-0.6s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(143 616)"><g class="tw" style="--t:3.2s;--d:-1.5s"><circle r="24" fill="url(#twHalo)"/><circle r="2.8" fill="#FFF8D9"/></g></g>
+                <g transform="translate(250 656)"><g class="tw" style="--t:2.6s;--d:-0.4s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
+                <g transform="translate(260 610)"><g class="tw" style="--t:3.0s;--d:-2.0s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
+                <g transform="translate(228 605)"><g class="tw" style="--t:2.7s;--d:-1.0s"><circle r="16" fill="url(#twHalo)"/><circle r="2.0" fill="#FFF8D9"/></g></g>
+                <g transform="translate(20 635)"><g class="tw" style="--t:3.4s;--d:-2.6s"><circle r="20" fill="url(#twHalo)"/><circle r="2.4" fill="#FFF8D9"/></g></g>
+                <g transform="translate(277 764)"><g class="tw" style="--t:2.9s;--d:-0.8s"><circle r="18" fill="url(#twHalo)"/><circle r="2.2" fill="#FFF8D9"/></g></g>
+              </g>
+              <g class="tw-glints">
+                <g transform="translate(420 128)"><g class="tw-star" style="--t:2.4s;--d:-0.3s"><circle r="22" fill="url(#twGlint)"/><path d="M0 -14 C2.2 -3.8 3.8 -2.2 14 0 C3.8 2.2 2.2 3.8 0 14 C-2.2 3.8 -3.8 2.2 -14 0 C-3.8 -2.2 -2.2 -3.8 0 -14Z" fill="#FFFDF0"/></g></g>
+                <g transform="translate(640 226)"><g class="tw-star" style="--t:2.9s;--d:-1.1s"><circle r="20" fill="url(#twGlint)"/><path d="M0 -12 C1.9 -3.3 3.3 -1.9 12 0 C3.3 1.9 1.9 3.3 0 12 C-1.9 3.3 -3.3 1.9 -12 0 C-3.3 -1.9 -1.9 -3.3 0 -12Z" fill="#FFFDF0"/></g></g>
+                <g transform="translate(548 78)"><g class="tw-star" style="--t:3.3s;--d:-1.8s"><circle r="18" fill="url(#twGlint)"/><path d="M0 -11 C1.8 -3.1 3.1 -1.8 11 0 C3.1 1.8 1.8 3.1 0 11 C-1.8 3.1 -3.1 1.8 -11 0 C-3.1 -1.8 -1.8 -3.1 0 -11Z" fill="#FFFDF0"/></g></g>
+                <g transform="translate(322 92)"><g class="tw-star" style="--t:2.6s;--d:-0.7s"><circle r="18" fill="url(#twGlint)"/><path d="M0 -11 C1.8 -3.1 3.1 -1.8 11 0 C3.1 1.8 1.8 3.1 0 11 C-1.8 3.1 -3.1 1.8 -11 0 C-3.1 -1.8 -1.8 -3.1 0 -11Z" fill="#FFFDF0"/></g></g>
+                <g transform="translate(690 340)"><g class="tw-star" style="--t:3.1s;--d:-2.4s"><circle r="16" fill="url(#twGlint)"/><path d="M0 -10 C1.6 -2.8 2.8 -1.6 10 0 C2.8 1.6 1.6 2.8 0 10 C-1.6 2.8 -2.8 1.6 -10 0 C-2.8 -1.6 -1.6 -2.8 0 -10Z" fill="#FFFDF0"/></g></g>
+                <g transform="translate(470 44)"><g class="tw-star" style="--t:2.8s;--d:-1.5s"><circle r="16" fill="url(#twGlint)"/><path d="M0 -10 C1.6 -2.8 2.8 -1.6 10 0 C2.8 1.6 1.6 2.8 0 10 C-1.6 2.8 -2.8 1.6 -10 0 C-2.8 -1.6 -1.6 -2.8 0 -10Z" fill="#FFFDF0"/></g></g>
+              </g>
+            </svg>
+        <div class="seal-spot">
+            <button id="sealBtn" class="seal-btn" type="button" aria-label="빨간 왁스 실링을 눌러 선물 열기">
+              <span class="seal-glow" aria-hidden="true"></span>
+              <span class="seal-ring" aria-hidden="true"></span>
+              <span class="seal-ring r2" aria-hidden="true"></span>
+              <svg class="seal-spark sp1" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
+              <svg class="seal-spark sp2" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
+              <svg class="seal-spark sp3" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        <div class="gold-wrap">
+          <button id="goldBtn" class="gold-btn" type="button" aria-label="금빛 봉인을 눌러 선물 열기">
+              <span class="gb-shine" aria-hidden="true"></span>
+              <svg class="gb-gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3.2" y="10" width="17.6" height="10.3" rx="1.6" fill="#7A5218"/>
+                <rect x="2" y="6.9" width="20" height="4" rx="1.2" fill="#9A6C24"/>
+                <rect x="10.6" y="6.9" width="2.8" height="13.4" fill="#FFE9B4"/>
+                <path d="M12 6.6 C9.5 1.6 4.6 2.2 5.4 5.1 C6 6.8 9.6 6.9 12 6.6 Z" fill="#FFE9B4" stroke="#7A5218" stroke-width="1.1"/>
+                <path d="M12 6.6 C14.5 1.6 19.4 2.2 18.6 5.1 C18 6.8 14.4 6.9 12 6.6 Z" fill="#FFE9B4" stroke="#7A5218" stroke-width="1.1"/>
+                <rect x="3.2" y="10" width="17.6" height="10.3" rx="1.6" fill="none" stroke="#5E3E10" stroke-width="1.2"/>
+              </svg>
+              <span class="gb-label">금빛 봉인을 눌러 열어 보세요!</span>
+              <svg class="gb-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5 L16 12 L8 19.5" fill="none" stroke="#4A2E0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <i class="gb-star s1" aria-hidden="true">✦</i>
+              <i class="gb-star s2" aria-hidden="true">✦</i>
+              <i class="gb-star s3" aria-hidden="true">✦</i>
+            </button>
+        </div>
+        <p class="sender"><span id="senderFrom">서정화</span> 드림 <span class="heart" aria-hidden="true">♡</span></p>
+      </div>
     </div>
-    <h1 id="closedTitle" class="script-title" aria-label="Merry Christmas &amp; 2027 새해 인사">
-      <span class="sl l1" aria-hidden="true">Merry
-        <svg class="santa-hat" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#E4454C"/><stop offset=".55" stop-color="#C21F28"/><stop offset="1" stop-color="#8E121A"/>
-            </linearGradient>
-            <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E2D6"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 40 C10 24 22 10 46 6 C40 14 36 22 40 30 C44 38 54 36 56 28 C60 40 52 46 44 46 L14 46 Z" fill="url(#hatRed)"/>
-          <path d="M10 40 C22 34 40 34 52 40 C54 46 48 50 40 50 L18 50 C12 49 9 45 10 40 Z" fill="url(#hatFur)"/>
-          <circle cx="55" cy="26" r="7" fill="url(#hatFur)"/>
-          <path d="M15 41 C26 36 39 36 48 41" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="sl l2" aria-hidden="true">Christmas</span>
-    </h1>
-    <p class="sub-title"><span class="amp" aria-hidden="true">&amp;</span><span>2027 새해 인사</span></p>
-    <p class="closed-msg">한 해 동안 수고 많으셨어요.<br>따뜻한 불빛처럼 평안한<br>크리스마스 보내시고,<br>2027년에도 건강과 웃음 가득하시길 ♡</p>
+
+    <div class="closed-inner">
+        <p id="toLineClosed" class="to-line" hidden></p>
+        <div class="greet">
+          <p>사랑과 행복이 가득한</p>
+          <p class="greet-l2">연말연시 되세요</p>
+        </div>
+        <h1 id="closedTitle" class="script-title" aria-label="Merry Christmas &amp; 2027 새해 인사">
+          <span class="sl l1" aria-hidden="true">Merry
+            <svg class="santa-hat" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#E4454C"/><stop offset=".55" stop-color="#C21F28"/><stop offset="1" stop-color="#8E121A"/>
+                </linearGradient>
+                <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E2D6"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 40 C10 24 22 10 46 6 C40 14 36 22 40 30 C44 38 54 36 56 28 C60 40 52 46 44 46 L14 46 Z" fill="url(#hatRed)"/>
+              <path d="M10 40 C22 34 40 34 52 40 C54 46 48 50 40 50 L18 50 C12 49 9 45 10 40 Z" fill="url(#hatFur)"/>
+              <circle cx="55" cy="26" r="7" fill="url(#hatFur)"/>
+              <path d="M15 41 C26 36 39 36 48 41" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="sl l2" aria-hidden="true">Christmas</span>
+        </h1>
+        <p class="sub-title"><span class="amp" aria-hidden="true">&amp;</span><span>2027 새해 인사</span></p>
+        <p class="closed-msg">한 해 동안 수고 많으셨어요.<br>따뜻한 불빛처럼 평안한<br class="br-narrow"><span class="sp-wide"> </span>크리스마스 보내시고,<br>2027년에도 건강과 웃음 가득하시길 ♡</p>
+      </div>
   </div>
-
-  <div class="seal-spot">
-    <button id="sealBtn" class="seal-btn" type="button" aria-label="빨간 왁스 실링을 눌러 선물 열기">
-      <span class="seal-glow" aria-hidden="true"></span>
-      <span class="seal-ring" aria-hidden="true"></span>
-      <span class="seal-ring r2" aria-hidden="true"></span>
-      <svg class="seal-spark sp1" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
-      <svg class="seal-spark sp2" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
-      <svg class="seal-spark sp3" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -18 C1.9 -5.5 5.5 -1.9 18 0 C5.5 1.9 1.9 5.5 0 18 C-1.9 5.5 -5.5 1.9 -18 0 C-5.5 -1.9 -1.9 -5.5 0 -18Z" fill="currentColor"/></svg>
-    </button>
-  </div>
-
-  <button id="goldBtn" class="gold-btn" type="button" aria-label="금빛 봉인을 눌러 선물 열기">
-    <span class="gb-shine" aria-hidden="true"></span>
-    <svg class="gb-gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <rect x="3.2" y="10" width="17.6" height="10.3" rx="1.6" fill="#7A5218"/>
-      <rect x="2" y="6.9" width="20" height="4" rx="1.2" fill="#9A6C24"/>
-      <rect x="10.6" y="6.9" width="2.8" height="13.4" fill="#FFE9B4"/>
-      <path d="M12 6.6 C9.5 1.6 4.6 2.2 5.4 5.1 C6 6.8 9.6 6.9 12 6.6 Z" fill="#FFE9B4" stroke="#7A5218" stroke-width="1.1"/>
-      <path d="M12 6.6 C14.5 1.6 19.4 2.2 18.6 5.1 C18 6.8 14.4 6.9 12 6.6 Z" fill="#FFE9B4" stroke="#7A5218" stroke-width="1.1"/>
-      <rect x="3.2" y="10" width="17.6" height="10.3" rx="1.6" fill="none" stroke="#5E3E10" stroke-width="1.2"/>
-    </svg>
-    <span class="gb-label">금빛 봉인을 눌러 열어 보세요!</span>
-    <svg class="gb-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4.5 L16 12 L8 19.5" fill="none" stroke="#4A2E0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <i class="gb-star s1" aria-hidden="true">✦</i>
-    <i class="gb-star s2" aria-hidden="true">✦</i>
-    <i class="gb-star s3" aria-hidden="true">✦</i>
-  </button>
-
-  <p class="sender"><span id="senderFrom">서정화</span> 드림 <span class="heart" aria-hidden="true">♡</span></p>
 </section>
 
 <!-- ============ 열린 화면 (콤팩트 엽서) ============ -->
