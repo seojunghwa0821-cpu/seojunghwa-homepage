@@ -692,7 +692,7 @@ body{
     </div>
 
     <p class="seal-hint"><span class="dm" aria-hidden="true">✦</span>금빛 봉인을 눌러 보세요<span class="dm" aria-hidden="true">✦</span></p>
-    <p class="seal-note">소리를 켜고 누르시면 잔잔한 오르골이 울려요</p>
+    <p class="seal-note">소리를 켜고 누르시면 따뜻한 피아노 선율이 울려요</p>
     <p class="seal-badge">✦ 초대장 열어 보기 ✦</p>
   </section>
 
@@ -764,6 +764,7 @@ body{
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<audio id="bgmAudio" src="holiday-bgm.mp3" loop preload="auto" playsinline aria-hidden="true"></audio>
 
 <script>
 (function () {
@@ -1072,102 +1073,81 @@ body{
   }
 
   /* ============================================================
-     4. Web Audio 오르골 멜로디
+     4. 배경 음악 (그랜드 피아노 · 첼로 인스트루멘탈 MP3)
   ============================================================ */
-  const NOTE_IDX = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
-  function noteFreq(name) {
-    const m = /^([A-G]#?)(\d)$/.exec(name);
-    if (!m) return 440;
-    const midi = 12 * (parseInt(m[2], 10) + 1) + NOTE_IDX[m[1]];
-    return 440 * Math.pow(2, (midi - 69) / 12);
-  }
-
-  /* We Wish You a Merry Christmas — 오르골 편곡 (퍼블릭 도메인 캐럴) */
-  const MELODY = [
-    ['G4', 1], ['C5', .5], ['C5', .5], ['D5', 1], ['C5', .5], ['B4', .5], ['A4', 1],
-    ['G4', 1], ['G4', .5], ['A4', .5], ['G4', .5], ['C5', .5], ['B4', 1.5],
-    ['G4', 1], ['C5', .5], ['C5', .5], ['D5', 1], ['C5', .5], ['B4', .5], ['A4', 1],
-    ['G4', 1], ['G4', .5], ['A4', .5], ['G4', .5], ['D5', .5], ['C5', 1.5],
-    ['E5', 1], ['E5', .5], ['E5', .5], ['G5', 1], ['F5', .5], ['E5', .5], ['D5', 1],
-    ['C5', 1], ['C5', .5], ['D5', .5], ['C5', .5], ['B4', .5], ['A4', 1.5],
-    ['G4', 1], ['C5', .5], ['C5', .5], ['D5', 1], ['C5', .5], ['B4', .5], ['A4', 1],
-    ['G4', 1], ['G4', .5], ['A4', .5], ['G4', .5], ['D5', .5], ['C5', 2]
-  ];
-  const BEAT = 0.255;
-
-  let audioCtx = null, masterGain = null;
+  const bgmAudio = $('bgmAudio');
+  const BGM_VOLUME = 0.85;
   let soundOn = true;
-  let activeNodes = [];
-  let melodyTimeout = null;
+  let bgmFadeTimer = null;
 
-  function ensureAudio() {
-    if (audioCtx) return audioCtx;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    try {
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0.85;
-      masterGain.connect(audioCtx.destination);
-    } catch (e) {
-      audioCtx = null;
-      masterGain = null;
+  if (bgmAudio) {
+    try { bgmAudio.volume = 0; } catch (e) {}
+    bgmAudio.loop = true;
+  }
+
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  function fadeBgmTo(target, ms, onDone) {
+    if (!bgmAudio) { if (onDone) onDone(); return; }
+    clearInterval(bgmFadeTimer);
+    bgmFadeTimer = null;
+    target = Math.max(0, Math.min(1, target));
+    let from = 0;
+    try { from = bgmAudio.volume; } catch (e) {}
+    if (ms <= 0 || Math.abs(from - target) < 0.005) {
+      try { bgmAudio.volume = target; } catch (e) {}
+      if (onDone) onDone();
+      return;
     }
-    return audioCtx;
+    const t0 = nowMs();
+    bgmFadeTimer = setInterval(function () {
+      if (!bgmAudio) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; return; }
+      const k = Math.min(1, (nowMs() - t0) / ms);
+      /* 사인 이징으로 부드럽게 음량을 올리고 내린다 */
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * k);
+      try { bgmAudio.volume = Math.max(0, Math.min(1, from + (target - from) * eased)); } catch (e) {}
+      if (k >= 1) {
+        clearInterval(bgmFadeTimer);
+        bgmFadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, 40);
   }
 
-  function stopMelody() {
-    clearTimeout(melodyTimeout);
-    for (let i = 0; i < activeNodes.length; i++) {
-      try { activeNodes[i].stop(); } catch (e) {}
-      try { activeNodes[i].disconnect(); } catch (e) {}
-    }
-    activeNodes = [];
-  }
-
-  function playTone(ctx, t0, freq, dur, gainVal, type) {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type || 'triangle';
-    osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(gainVal, t0 + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g);
-    g.connect(masterGain);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.04);
-    activeNodes.push(osc);
-    osc.onended = function () {
-      try { g.disconnect(); } catch (e) {}
-      try { osc.disconnect(); } catch (e) {}
-    };
-  }
-
-  function playMelody() {
-    if (!soundOn) return;
-    const ctx = ensureAudio();
-    if (!ctx) return;
+  /* 사용자 클릭 제스처 안에서 바로 호출 — iOS Safari·카톡 인앱 브라우저 호환 */
+  function playBgm() {
+    if (!bgmAudio) return;
     try {
-      if (ctx.state === 'suspended') ctx.resume();
+      if (bgmAudio.paused) {
+        try { bgmAudio.volume = 0; } catch (e) {}
+        const pr = bgmAudio.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+        fadeBgmTo(BGM_VOLUME, 1200);
+      } else {
+        fadeBgmTo(BGM_VOLUME, 500);
+      }
     } catch (e) {}
-    stopMelody();
-    if (masterGain) masterGain.gain.setValueAtTime(0.85, ctx.currentTime);
+  }
 
-    let t = ctx.currentTime + 0.06;
-    let total = 0;
-    for (let i = 0; i < MELODY.length; i++) {
-      const name = MELODY[i][0];
-      const beats = MELODY[i][1];
-      const f = noteFreq(name);
-      const dur = Math.max(0.42, beats * BEAT * 1.7);
-      playTone(ctx, t, f, dur, 0.16, 'triangle');
-      playTone(ctx, t, f * 2, dur * 0.55, 0.045, 'sine');
-      playTone(ctx, t, f * 3.01, dur * 0.3, 0.016, 'sine');
-      t += beats * BEAT;
-      total += beats * BEAT;
+  function pauseBgmNow() {
+    if (!bgmAudio) return;
+    clearInterval(bgmFadeTimer);
+    bgmFadeTimer = null;
+    try { bgmAudio.pause(); } catch (e) {}
+  }
+
+  function fadeOutBgmAndStop(ms, reset) {
+    if (!bgmAudio) return;
+    if (bgmAudio.paused) {
+      if (reset) { try { bgmAudio.currentTime = 0; } catch (e) {} }
+      return;
     }
-    melodyTimeout = setTimeout(function () { activeNodes = []; }, (total + 1.4) * 1000);
+    fadeBgmTo(0, ms, function () {
+      try { bgmAudio.pause(); } catch (e) {}
+      if (reset) { try { bgmAudio.currentTime = 0; } catch (e) {} }
+    });
   }
 
   const soundBtn = $('soundBtn');
@@ -1181,10 +1161,10 @@ body{
     soundOn = !soundOn;
     renderSoundBtn();
     if (soundOn) {
-      playMelody();
-      toast('잔잔한 오르골 소리를 켰어요');
+      playBgm();
+      toast('따뜻한 피아노 선율을 켰어요');
     } else {
-      stopMelody();
+      pauseBgmNow();
       toast('소리를 껐어요');
     }
   });
@@ -1221,7 +1201,7 @@ body{
       burstConfetti(SW * 0.5, SH * 0.2, { count: 44, minSpeed: 2, maxSpeed: 8, lift: 0 });
     }, 430);
 
-    if (hasSound) playMelody();
+    if (hasSound) playBgm();
 
     setTimeout(function () {
       const t = $('mainTitle');
@@ -1236,7 +1216,7 @@ body{
     document.body.classList.remove('is-open');
     document.body.classList.remove('scrolled');
     clearConfetti();
-    stopMelody();
+    fadeOutBgmAndStop(500, true);
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
@@ -1288,17 +1268,6 @@ body{
       fortuneCard.classList.add('popped');
     }, 230);
 
-    if (soundOn) {
-      const ctx = ensureAudio();
-      if (ctx) {
-        try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
-        const t0 = ctx.currentTime + 0.02;
-        [523.25, 659.25, 783.99].forEach(function (f, k) {
-          playTone(ctx, t0 + k * 0.075, f, 0.5, 0.10, 'triangle');
-          playTone(ctx, t0 + k * 0.075, f * 2, 0.28, 0.03, 'sine');
-        });
-      }
-    }
   });
 
   /* ============================================================
