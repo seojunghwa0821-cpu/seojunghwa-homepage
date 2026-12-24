@@ -161,7 +161,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .flr-actions .flr-share-main:active{box-shadow:0 2px 0 var(--green-dark)}
 .flr-actions .flr-copy-sub{min-height:54px;padding:8px 16px;font-size:clamp(20px,5.4vw,23px);font-weight:400;background:rgba(251,243,226,.95);color:var(--ink);outline:2px dashed #b9a07a;outline-offset:-8px;box-shadow:0 4px 0 #cdb98f}
 .flr-actions .flr-copy-sub:active{box-shadow:0 1px 0 #cdb98f}
-/* 긴 인코딩 주소 칸은 평소 숨김 — 복사가 자동으로 안 될 때만 .flr-show로 보임 */
+/* 주소 칸은 평소 숨김 — 복사가 자동으로 안 될 때만 .flr-show로 보임 */
 .flr-link{display:none;width:100%;margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid #cbb48a;background:#fffdf7;color:#3a2f24;font:400 15px/1.4 var(--body)}
 .flr-link.flr-show{display:block}
 .flr-copied{min-height:1.6em;margin:10px 0 0;color:var(--green);font-size:21px;line-height:1.4}
@@ -339,9 +339,57 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   /* 제어문자 제거 + 공백 정리 + 길이 제한 (XSS 방지: 모든 값은 textContent로만 넣습니다) */
   var clean = function (s, n) { return (s || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); };
 
+  /* ---------- 공유 링크 초단축 ----------
+     · 예시 별칭·한 줄을 그대로 고르면 번호만: ?f=3&m=1
+     · 직접 입력한 글은 UTF-8 Base64URL: ?fn=… / ?mn=… (패딩 없음, +→- /→_)
+     · 읽기는 새 형식 → 옛 ?from= / ?msg= 순서로, 실패하면 기본값으로 안전 폴백 */
+  function exampleIndex(list, v) {
+    for (var i = 0; i < list.length; i++) { if (list[i] === v) return i; }
+    return -1;
+  }
+  function b64uEncode(s) {
+    try {
+      var bytes = new TextEncoder().encode(s), bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) { return ""; }
+  }
+  function b64uDecode(s) {
+    try {
+      s = String(s || "");
+      if (!/^[A-Za-z0-9_-]+$/.test(s) || s.length % 4 === 1) return "";
+      var t = s.replace(/-/g, "+").replace(/_/g, "/");
+      while (t.length % 4) t += "=";
+      var bin = atob(t), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      if (typeof TextDecoder === "function") return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      var esc = "";
+      for (var j = 0; j < bytes.length; j++) esc += "%" + ("0" + bytes[j].toString(16)).slice(-2);
+      return decodeURIComponent(esc);
+    } catch (e) { return ""; }
+  }
+  function readFrom(params) {
+    var f = params.get("f");
+    if (f !== null && /^[0-5]$/.test(f)) return NICKS[+f];
+    var v1 = clean(b64uDecode(params.get("fn")), 12);
+    if (v1) return v1;
+    var v2 = clean(params.get("from"), 12);
+    if (v2) return v2;
+    return DEFAULT_FROM;
+  }
+  function readMsg(params) {
+    var m = params.get("m");
+    if (m !== null && /^[0-5]$/.test(m)) return LINES[+m];
+    var v1 = clean(b64uDecode(params.get("mn")), 40);
+    if (v1) return v1;
+    var v2 = clean(params.get("msg"), 40);
+    if (v2) return v2;
+    return DEFAULT_MSG;
+  }
+
   var q = new URLSearchParams(location.search);
-  var from = clean(q.get("from"), 12) || DEFAULT_FROM;
-  var msg = clean(q.get("msg"), 40) || DEFAULT_MSG;
+  var from = readFrom(q);
+  var msg = readMsg(q);
   $("flr-introFrom").textContent = from;
   $("flr-cardFrom").textContent = from;
   $("flr-cardMsg").textContent = msg;
@@ -478,8 +526,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     if (!l) { $("flr-err").textContent = "설렘 한 줄을 적거나 골라 주세요."; $("flr-line").focus(); return; }
     $("flr-err").textContent = "";
     var p = new URLSearchParams();
-    p.set("from", n); p.set("msg", l);
-    link = location.origin + location.pathname + "?" + p.toString();
+    var fi = exampleIndex(NICKS, n), li = exampleIndex(LINES, l);
+    if (n === DEFAULT_FROM) { /* 기본 별칭은 생략 → 읽을 때 DEFAULT_FROM */ }
+    else if (fi >= 0) p.set("f", String(fi));
+    else { var fe = b64uEncode(n); if (fe) p.set("fn", fe); }
+    if (l === DEFAULT_MSG) { /* 기본 한 줄은 생략 → 읽을 때 DEFAULT_MSG */ }
+    else if (li >= 0) p.set("m", String(li));
+    else { var me = b64uEncode(l); if (me) p.set("mn", me); }
+    var qs = p.toString();
+    link = location.origin + location.pathname + (qs ? "?" + qs : "");
     $("flr-link").value = link;
     $("flr-link").classList.remove("flr-show");
     $("flr-prevFrom").textContent = n;
