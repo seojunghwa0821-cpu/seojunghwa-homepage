@@ -30,7 +30,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Brush+Script&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 /* ===== 첫사랑 엽서 릴레이 (seojunghwa.com/firstlove/) ===== */
@@ -38,14 +38,13 @@
   --paper:#f4e8d0; --paper-hi:#fbf3e2; --card:#fce6c8; --ink:#3b2a1e; --soft:#6e5846;
   --red:#b8262f; --wine:#8e1d26; --wine-dark:#5e1118; --blue:#2f5fa7;
   --green:#3f6b4a; --green-dark:#284632; --line:#d9c59c;
-  --hand:'Gaegu','Gowun Dodum',system-ui,sans-serif;
-  --body:'Gowun Dodum','Gaegu',system-ui,sans-serif;
-  --pen:'Nanum Pen Script','Gaegu',cursive;
-  --brush:'Nanum Brush Script','Nanum Pen Script',cursive;
+  --body:'Gowun Dodum','Noto Sans KR',system-ui,sans-serif;
+  --pen:'Nanum Pen Script',cursive;
+  --brush:'Nanum Brush Script',cursive;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden;background:var(--paper)}
-body{margin:0;color:var(--ink);font:700 21px/1.6 var(--hand);word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 21px/1.6 var(--body);word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;background:var(--paper)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -64,7 +63,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .flr-top{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .flr-tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:8px 18px;border-radius:16px;
   border:2px dashed #b9a07a;background:rgba(251,243,226,.92);color:var(--ink);text-decoration:none;
-  font:700 20px/1 var(--hand);box-shadow:0 2px 6px rgba(90,60,30,.15)}
+  font:700 20px/1 var(--body);box-shadow:0 2px 6px rgba(90,60,30,.15)}
 .flr-tag[aria-pressed="true"]{background:var(--red);color:#fff;border-color:rgba(255,255,255,.6);border-style:solid}
 .flr-tag:active{transform:translateY(1px)}
 
@@ -73,7 +72,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 /* ---------- 화면 1 : 처음 화면 ---------- */
 .flr-head{padding-top:10px}
-.flr-sub{display:inline-block;margin:0;padding:0 6px 2px;font-family:var(--pen);font-weight:400;font-size:clamp(26px,7.2vw,34px);line-height:1.25;border-bottom:2px solid rgba(184,38,47,.45)}
+.flr-sub{display:inline-block;margin:0;padding:0 6px 3px;font-family:var(--body);font-weight:400;font-size:clamp(20px,5.2vw,25px);line-height:1.35;border-bottom:2px solid rgba(184,38,47,.45)}
 .flr-sub b{font-weight:400;color:var(--red)}
 .flr-heart{color:var(--red);font-size:1.08em}
 .flr-title{margin:10px 0 4px;font-weight:700;font-size:clamp(39px,11vw,60px);line-height:1.12;letter-spacing:-.01em}
@@ -93,7 +92,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @keyframes flr-fly{0%{opacity:1;transform:translate(0,0) scale(.9)}25%{opacity:1;transform:translate(10%,-35%) rotate(8deg) scale(1.15)}100%{opacity:0;transform:translate(-55%,150%) rotate(-32deg) scale(2.6)}}
 
 .flr-pill{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:64px;margin:-42px auto 0;padding:10px 42px;
-  border:0;border-radius:24px;background:var(--wine);color:#fff;font:700 27px/1.2 var(--hand);
+  border:0;border-radius:24px;background:var(--wine);color:#fff;font:700 27px/1.2 var(--body);
   outline:2px dashed rgba(255,255,255,.6);outline-offset:-8px;box-shadow:0 6px 0 var(--wine-dark),0 12px 20px rgba(0,0,0,.25);
   animation:flr-bob 1.9s ease-in-out infinite}
 .flr-pill:active{transform:translateY(3px) scale(.99);box-shadow:0 3px 0 var(--wine-dark),0 8px 14px rgba(0,0,0,.22)}
@@ -122,7 +121,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 /* ---------- 버튼 공통 ---------- */
 .flr-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:18px;padding:10px 16px;border:0;border-radius:22px;
-  background:var(--wine);color:#fff;font:700 clamp(23px,6.2vw,28px)/1.25 var(--hand);
+  background:var(--wine);color:#fff;font:700 clamp(23px,6vw,28px)/1.3 var(--body);
   outline:2px dashed rgba(255,255,255,.55);outline-offset:-8px;box-shadow:0 6px 0 var(--wine-dark),0 8px 16px rgba(0,0,0,.14)}
 .flr-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--wine-dark)}
 .flr-btn.flr-ghost{background:rgba(251,243,226,.95);color:var(--ink);outline:2px dashed #b9a07a;outline-offset:-8px;box-shadow:0 4px 0 #cdb98f}
@@ -134,17 +133,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .flr-sheet{max-width:640px;margin:20px auto 0;padding:24px 18px 22px;text-align:start;background:var(--card);
   background-image:radial-gradient(ellipse at 50% 0%,rgba(255,250,235,.7),rgba(252,230,200,0) 70%),repeating-linear-gradient(transparent 0 45px,rgba(214,190,146,.35) 45px 46px);
   border:2px solid #dcc79f;border-radius:14px;box-shadow:0 12px 24px rgba(80,50,20,.2)}
-.flr-sheet h2{margin:0 0 12px;text-align:center;font-family:var(--pen);font-weight:400;font-size:clamp(34px,8.6vw,42px);line-height:1.15;color:var(--red)}
+.flr-sheet h2{margin:0 0 12px;text-align:center;font-family:var(--body);font-weight:700;font-size:clamp(28px,7.4vw,36px);line-height:1.2;color:var(--red)}
 .flr-notice{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;padding:12px 14px;border-radius:14px;background:#fff8e8;border:2px dashed #c9a56f;font:400 19px/1.55 var(--body);color:#4a3423;text-align:start}
 .flr-notice .flr-i{flex:0 0 26px;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 16px/1 var(--body)}
 .flr-lab{display:block;margin:22px 0 8px;font-size:clamp(23px,6vw,26px);line-height:1.35}
-.flr-field{display:block;width:100%;min-height:60px;padding:12px 14px;border-radius:14px;border:2px solid #cbb48a;background:#fffdf7;color:#2b2118;font:700 clamp(22px,5.8vw,25px)/1.35 var(--hand)}
-.flr-field::placeholder{color:#9a8672;font-weight:400;opacity:1}
+.flr-field{display:block;width:100%;min-height:60px;padding:12px 14px;border-radius:14px;border:2px solid #cbb48a;background:#fffdf7;color:#2b2118;font:400 clamp(22px,5.8vw,25px)/1.35 var(--body)}
+.flr-field::placeholder{color:#7d6a58;font-weight:400;opacity:1}
 .flr-field:focus{border-color:var(--red);outline:3px solid rgba(184,38,47,.25);outline-offset:1px}
 .flr-small{display:flex;justify-content:space-between;gap:8px;margin:7px 0 0;font:400 18px/1.45 var(--body);color:var(--soft)}
 .flr-small .flr-count{white-space:nowrap;font-weight:700}
 .flr-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
-.flr-chip{min-height:52px;padding:8px 15px;border:2px dashed #c4ab80;border-radius:15px;background:#fffaf0;color:var(--ink);font:700 clamp(19px,5.3vw,21px)/1.35 var(--hand);text-align:start;flex:1 1 auto}
+.flr-chip{min-height:52px;padding:8px 15px;border:2px dashed #c4ab80;border-radius:15px;background:#fffaf0;color:var(--ink);font:400 clamp(19px,5.3vw,21px)/1.4 var(--body);text-align:start;flex:1 1 auto}
 .flr-chip:active{transform:translateY(1px)}
 .flr-chip.flr-on{background:var(--red);border-color:var(--red);border-style:solid;color:#fff}
 .flr-lines{display:grid;gap:9px;margin-top:10px}
@@ -152,19 +151,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .flr-err{min-height:1.5em;margin:12px 0 0;color:var(--red);font-size:20px;line-height:1.4}
 
 /* ---------- 화면 4 : 완성 ---------- */
-.flr-doneT{margin:18px 0 0;font-family:var(--pen);font-weight:400;font-size:clamp(38px,9.6vw,48px);line-height:1.15;color:var(--red)}
+.flr-doneT{margin:18px 0 0;font-family:var(--body);font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.2;letter-spacing:-.01em;color:var(--red)}
 .flr-lead{margin:4px 0 0;font-size:clamp(21px,5.6vw,24px);line-height:1.5}
 #flr-done .flr-card{margin-top:22px}
-.flr-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-top:26px}
-.flr-actions .flr-btn{margin-top:0;height:100%;padding:10px 8px;font-size:clamp(22px,5.9vw,26px)}
-.flr-link{display:block;width:100%;margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid #cbb48a;background:#fffdf7;color:#3a2f24;font:400 14px/1.4 system-ui,sans-serif}
+/* 세로 배치: 위=바로 공유하기(메인·크게), 아래=링크 복사(보조·담백하게) */
+.flr-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:26px}
+.flr-actions .flr-btn{margin-top:0;width:100%}
+.flr-actions .flr-share-main{min-height:68px;padding:12px 16px;font-size:clamp(25px,6.8vw,30px);font-weight:700;background:var(--green);box-shadow:0 6px 0 var(--green-dark),0 8px 16px rgba(0,0,0,.16)}
+.flr-actions .flr-share-main:active{box-shadow:0 2px 0 var(--green-dark)}
+.flr-actions .flr-copy-sub{min-height:54px;padding:8px 16px;font-size:clamp(20px,5.4vw,23px);font-weight:400;background:rgba(251,243,226,.95);color:var(--ink);outline:2px dashed #b9a07a;outline-offset:-8px;box-shadow:0 4px 0 #cdb98f}
+.flr-actions .flr-copy-sub:active{box-shadow:0 1px 0 #cdb98f}
+/* 긴 인코딩 주소 칸은 평소 숨김 — 복사가 자동으로 안 될 때만 .flr-show로 보임 */
+.flr-link{display:none;width:100%;margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid #cbb48a;background:#fffdf7;color:#3a2f24;font:400 15px/1.4 var(--body)}
+.flr-link.flr-show{display:block}
 .flr-copied{min-height:1.6em;margin:10px 0 0;color:var(--green);font-size:21px;line-height:1.4}
 .flr-relay{margin:14px 0 0;font:400 20px/1.6 var(--body);color:var(--soft)}
 
 /* ---------- 하단 안내·푸터 ---------- */
 .flr-note{display:block;margin:32px auto 0;max-width:640px;padding:13px 8px;border-top:1px solid #cdb98f;border-bottom:1px solid #cdb98f;font:400 clamp(18px,4.8vw,19.5px)/1.55 var(--body);color:#4a3423;text-wrap:balance}
 .flr-note .flr-i{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:6px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 15px/1 var(--body);vertical-align:-3px}
-.flr-foot{position:relative;margin:22px auto 0;max-width:640px;padding:6px 84px 14px;font:700 clamp(17px,4.7vw,20px)/1.6 var(--hand);color:#41301f}
+.flr-foot{position:relative;margin:22px auto 0;max-width:640px;padding:6px 84px 14px;font:400 clamp(17px,4.7vw,20px)/1.6 var(--body);color:#41301f}
 .flr-foot img{position:absolute;bottom:-14px;width:86px;height:auto;pointer-events:none}
 .flr-nw{white-space:nowrap}
 .flr-foot .l{left:-16px}
@@ -203,7 +209,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 }
 @media (max-width:340px){
   .flr-pill{padding:10px 28px;font-size:23px;min-height:56px}
-  .flr-actions{grid-template-columns:1fr}
+  .flr-field{padding:10px 10px;font-size:20px}
   .flr-foot{padding:6px 44px 12px;font-size:15px}
   .flr-foot img{width:50px}
   .flr-foot .l{left:-16px}
@@ -273,7 +279,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <div class="flr-chips" id="flr-nickChips"></div>
 
         <label class="flr-lab" for="flr-line">② 그 시절 나의 설렘 한 줄</label>
-        <input class="flr-field" id="flr-line" type="text" maxlength="40" placeholder="예) 답장을 기다리며 우체부 아저씨만 기다렸지요." autocomplete="off" enterkeyhint="done">
+        <input class="flr-field" id="flr-line" type="text" maxlength="40" placeholder="예) 답장만 기다렸지요." autocomplete="off" enterkeyhint="done">
         <p class="flr-small"><span>한 줄이어도, 단어 몇 개여도 괜찮아요.</span><span class="flr-count" id="flr-lineCount">0/40</span></p>
         <p class="flr-small" style="margin-top:12px"><span>쓰기 어려우면 아래에서 골라도 돼요.</span></p>
         <div class="flr-lines" id="flr-lineChips"></div>
@@ -296,8 +302,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <p class="flr-from">— <span id="flr-prevFrom"></span> 보냄</p>
       </div>
       <div class="flr-actions">
-        <button class="flr-btn flr-ghost" id="flr-copy" type="button">링크 복사</button>
-        <button class="flr-btn flr-green" id="flr-share" type="button">바로 공유하기</button>
+        <button class="flr-btn flr-green flr-share-main" id="flr-share" type="button">바로 공유하기</button>
+        <button class="flr-btn flr-ghost flr-copy-sub" id="flr-copy" type="button">링크 복사</button>
       </div>
       <input class="flr-link" id="flr-link" type="text" readonly aria-label="만들어진 엽서 링크">
       <p class="flr-copied" id="flr-copied" aria-live="polite"></p>
@@ -475,6 +481,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     p.set("from", n); p.set("msg", l);
     link = location.origin + location.pathname + "?" + p.toString();
     $("flr-link").value = link;
+    $("flr-link").classList.remove("flr-show");
     $("flr-prevFrom").textContent = n;
     $("flr-prevMsg").textContent = l;
     $("flr-copied").textContent = "";
@@ -485,12 +492,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   });
 
   function copyLink() {
-    var done = function () { $("flr-copied").textContent = "복사됐어요! 카카오톡에 붙여넣기 하세요."; };
+    var done = function () { $("flr-link").classList.remove("flr-show"); $("flr-copied").textContent = "복사됐어요! 카카오톡에 붙여넣기 하세요."; };
     var fail = function () {
+      /* 자동 복사가 안 될 때만 긴 주소 칸을 보여 주고 직접 복사하게 안내합니다 */
       var inp = $("flr-link");
+      inp.classList.add("flr-show");
       inp.focus(); inp.select();
       var ok = false;
       try { ok = document.execCommand("copy"); } catch (e) {}
+      if (ok) { inp.classList.remove("flr-show"); }
       $("flr-copied").textContent = ok ? "복사됐어요! 카카오톡에 붙여넣기 하세요." : "위 주소를 길게 눌러 복사해 주세요.";
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, fail);
