@@ -7,7 +7,7 @@ if (formButton && /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(GO
   formButton.href = GOOGLE_FORM_URL;
   formButton.target = "_blank";
   formButton.rel = "noopener noreferrer";
-  formButton.textContent = "폼으로 직접 작성하기 ↗";
+  formButton.textContent = "구글 폼으로 직접 작성하기 ↗";
   formButton.classList.remove("is-pending");
   formButton.removeAttribute("aria-disabled");
   formButton.removeAttribute("tabindex");

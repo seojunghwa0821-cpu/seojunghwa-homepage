@@ -3167,3 +3167,170 @@ body.home .book-cover--mock img{width:100%;max-width:332px;height:auto;border-ra
   body.home .book-cover--mock{max-width:262px}
   body.home .book-cover--mock img{max-width:100%}
 }
+
+/* =====================================================================
+   35. 2026-12-25 · 알짜 기능 4가지
+   (강사 칼럼 5편 그리드 · 1회 특강 시간 막대 · 의뢰 자동 선택 · 보낼 내용 준비 화면)
+   ===================================================================== */
+
+/* ---------- 35-a. 강사 칼럼 5편 그리드 ---------- */
+.ctz-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.ctz-item{position:relative;grid-column:span 2;display:flex;flex-direction:column;min-width:0;background:#FCF8F0;border:1px solid #E7DECC;border-radius:18px;box-shadow:0 14px 34px rgba(11,29,58,.06);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ctz-item:nth-child(1),.ctz-item:nth-child(2){grid-column:span 3}
+.ctz-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#E4CB9A,#C8A464);pointer-events:none;z-index:1}
+.ctz-item:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(11,29,58,.11);border-color:#D8C29A}
+.ctz-thumb{position:relative;display:block;aspect-ratio:40/21;background:#F5EBD6;overflow:hidden}
+.ctz-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.ctz-item:hover .ctz-thumb img{transform:scale(1.04)}
+.ctz-cbody{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;padding:22px 24px 22px 26px}
+.ctz-cmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:12px}
+.ctz-cmeta .ctz-tag{padding:5px 11px;font-size:13.5px}
+.ctz-cmeta .ctz-date{font-size:13.5px}
+.ctz-item .ctz-title{margin:0;font-size:21.5px;line-height:1.42;letter-spacing:-.8px}
+.ctz-item .ctz-sub{margin:8px 0 0;font-size:15.5px;line-height:1.6;letter-spacing:-.2px}
+.ctz-item .ctz-excerpt{margin:12px 0 0;font-size:16px;line-height:1.78;color:#44506A}
+.ctz-clinks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:auto;padding-top:18px}
+.ctz-item .ctz-read{flex:none;padding:10px 22px;min-height:46px;font-size:15.5px;box-shadow:0 10px 22px rgba(11,29,58,.14)}
+.ctz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:24px}
+.ctz-foot-count{margin:0;font-size:15px;font-weight:700;color:#5C6678}
+.ctz-foot-count strong{color:#A9843F}
+.ctz-all-btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:11px 24px;border-radius:999px;border:1.5px solid #D8C29A;background:#FFFDF8;color:#0B1D3A;font-size:16.5px;font-weight:800;letter-spacing:-.2px;box-shadow:0 8px 20px rgba(11,29,58,.06);transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.ctz-all-btn:hover,.ctz-all-btn:focus-visible{background:#0B1D3A;border-color:#0B1D3A;color:#F4E9D3;transform:translateY(-2px)}
+.ctz-all-btn span{color:#B08F52}
+.ctz-all-btn:hover span,.ctz-all-btn:focus-visible span{color:#E4CB9A}
+@media(min-width:1025px){
+  .ctz-item:nth-child(1) .ctz-title,.ctz-item:nth-child(2) .ctz-title{font-size:24px}
+  .ctz-item:nth-child(1) .ctz-excerpt,.ctz-item:nth-child(2) .ctz-excerpt{font-size:16.5px}
+}
+@media(min-width:761px) and (max-width:1024px){
+  .ctz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .ctz-item,.ctz-item:nth-child(1),.ctz-item:nth-child(2){grid-column:auto}
+  .ctz-item:last-child{grid-column:1/-1;flex-direction:row}
+  .ctz-item:last-child .ctz-thumb{flex:0 0 46%;aspect-ratio:auto;min-height:230px}
+  .ctz-item:last-child .ctz-thumb img{position:absolute;inset:0;object-fit:contain}
+  .ctz-item .ctz-title{font-size:21px}
+  .ctz-item .ctz-excerpt{font-size:16.5px}
+}
+@media(max-width:760px){
+  .ctz-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ctz-item,.ctz-item:nth-child(1),.ctz-item:nth-child(2),.ctz-item:last-child{grid-column:auto;flex-direction:column}
+  .ctz-item:last-child .ctz-thumb{flex:none;aspect-ratio:40/21;min-height:0}
+  .ctz-item:last-child .ctz-thumb img{position:static}
+  .ctz-cbody{padding:18px 20px 22px}
+  .ctz-cmeta .ctz-tag{font-size:13.5px;padding:5px 11px}
+  .ctz-cmeta .ctz-date{font-size:13.5px}
+  .ctz-item .ctz-title{font-size:22px;line-height:1.42}
+  .ctz-item .ctz-sub{font-size:16.5px;line-height:1.65}
+  .ctz-item .ctz-excerpt{margin-top:12px;font-size:18px;line-height:1.78}
+  .ctz-clinks{padding-top:16px}
+  .ctz-item .ctz-read{flex:none;min-height:50px;padding:12px 22px;font-size:16.5px}
+  .ctz-foot{align-items:stretch;gap:12px;margin-top:20px}
+  .ctz-foot-count{font-size:15px;text-align:center}
+  .ctz-all-btn{justify-content:center;width:100%;min-height:54px;font-size:17px}
+}
+
+/* ---------- 35-b. 프로그램 카드 · 이 프로그램 의뢰하기 ---------- */
+body.home .cards>.pcard-wrap{display:flex;flex-direction:column;min-width:0;background:#FFFDF8;border:1px solid #E7DECC;border-radius:16px;box-shadow:0 10px 30px rgba(11,29,58,.045);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+body.home .cards>.pcard-wrap:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(11,29,58,.11);border-color:#D8C29A}
+body.home .cards>.pcard-wrap>.program-card,
+body.home .cards>.pcard-wrap>article{flex:1 1 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+body.home .cards>.pcard-wrap>.program-card:hover,
+body.home .cards>.pcard-wrap>article:hover{transform:none;box-shadow:none;border-color:transparent}
+body.home .pcard-foot{border-top:1px solid #EFE7D7;background:linear-gradient(180deg,#FBF7EF 0%,#FBF3E2 100%);padding:6px 26px}
+body.home .pcard-inq{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:15.5px;font-weight:800;letter-spacing:-.2px;color:#0B1D3A}
+body.home .pcard-inq-arrow{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#0B1D3A;color:#E4CB9A;font-size:14px;transition:transform .25s ease,background .2s ease,color .2s ease}
+body.home .pcard-inq:hover,body.home .pcard-inq:focus-visible{color:#A9843F}
+body.home .pcard-inq:hover .pcard-inq-arrow,body.home .pcard-inq:focus-visible .pcard-inq-arrow{transform:translateX(3px);background:#C8A464;color:#0B1D3A}
+@media(min-width:1025px){
+  body.home .pcard-inq{font-size:16.5px}
+}
+@media(max-width:600px){
+  body.home .cards>.pcard-wrap{border-radius:14px}
+  body.home .pcard-foot{padding:4px 20px}
+  body.home .pcard-inq{font-size:16px;min-height:50px}
+  body.home .pcard-inq-arrow{width:30px;height:30px;font-size:15px}
+}
+
+/* ---------- 35-c. 1회 특강 시간 막대(간트) ---------- */
+body.home .curr-gantt{margin:14px 0 16px;padding:16px 18px 14px;background:#FBF7EF;border:1px solid #EADFC8;border-radius:14px}
+.cg-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.cg-label{font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:#0B1D3A}
+.cg-total{font-size:14.5px;font-weight:700;color:#6B7587}
+.cg-total b{font-size:16.5px;font-weight:900;color:#A9843F}
+.cg-bar{display:flex;width:100%;height:46px;border-radius:12px;overflow:hidden;background:#EFE7D7;box-shadow:inset 0 0 0 1px rgba(11,29,58,.06)}
+.cg-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;width:var(--w);min-width:0;padding:0 4px;line-height:1.2;border-right:1px solid rgba(255,253,248,.9);overflow:hidden;white-space:nowrap}
+.cg-seg:last-child{border-right:0}
+.cg-seg b{display:block;max-width:100%;font-size:14px;font-weight:800;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis}
+.cg-seg i{display:block;margin-top:2px;font-style:normal;font-size:14px;font-weight:800;opacity:.92}
+.cg-s1{background:#0B1D3A;color:#F4E9D3}
+.cg-s2{background:#C8A464;color:#0B1D3A}
+.cg-s3{background:#17335E;color:#FBF6EA}
+.cg-s4{background:#E4CB9A;color:#0B1D3A}
+.cg-s5{background:#A9843F;color:#FFFDF8}
+.cg-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;font-weight:700;color:#8A94A6}
+.cg-hint{margin:8px 0 0;font-size:14px;line-height:1.6;color:#6B7587;word-break:keep-all}
+.cg-rows{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.cg-rows li{display:grid;grid-template-columns:136px minmax(0,1fr);gap:10px;align-items:center}
+.cg-rname{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:-.2px;color:#0B1D3A;white-space:nowrap}
+.cg-rname b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#F5EAD4;color:#8A6A2E;font-size:13.5px;font-weight:900}
+.cg-rtrack{display:block;height:32px;border-radius:8px;background:#EFE7D7;overflow:hidden}
+.cg-rfill{display:flex;align-items:center;width:var(--w);min-width:64px;height:100%;border-radius:8px;padding:0 10px;white-space:nowrap}
+.cg-rfill em{font-style:normal;font-size:14px;font-weight:800}
+.cg-f1{background:#0B1D3A;color:#F4E9D3}
+.cg-f2{background:#C8A464;color:#0B1D3A}
+.cg-f3{background:#17335E;color:#FBF6EA}
+.cg-f4{background:#A9843F;color:#FFFDF8}
+@media(max-width:760px){
+  body.home .curr-gantt{padding:14px 12px 12px;margin:12px 0 14px}
+  .cg-bar{height:40px}
+  .cg-seg b,.cg-seg i{display:none}
+  .cg-seg::before{content:attr(data-no);display:block;font-size:14px;font-weight:900}
+  .cg-rows li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .cg-rname{font-size:15.5px}
+  .cg-rtrack{height:30px}
+}
+
+/* ---------- 35-d. 강의안 탭 「이 프로그램 의뢰하기」 ---------- */
+body.home .curr-pcta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding-top:18px;border-top:1px solid #EFE7D7}
+body.home .curr-inquire{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:999px;background:#0B1D3A;border:1px solid #0B1D3A;color:#F4E9D3!important;font-size:16.5px;font-weight:800;letter-spacing:-.2px;box-shadow:0 12px 26px rgba(11,29,58,.16);transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+body.home .curr-inquire span{color:#E4CB9A}
+body.home .curr-inquire:hover,body.home .curr-inquire:focus-visible{background:#C8A464;border-color:#C8A464;color:#0B1D3A!important;transform:translateY(-2px)}
+body.home .curr-inquire:hover span,body.home .curr-inquire:focus-visible span{color:#0B1D3A}
+body.home .curr-detail{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:800;color:#0B1D3A;letter-spacing:-.2px;border-bottom:1.5px solid #D8C29A}
+body.home .curr-detail:hover,body.home .curr-detail:focus-visible{color:#A9843F;border-bottom-color:#A9843F}
+body.home .curr-detail span{color:#B08F52}
+@media(max-width:760px){
+  body.home .curr-pcta{gap:10px}
+  body.home .curr-inquire{flex:1 1 100%;min-height:56px;font-size:17.5px;padding:14px 20px}
+  body.home .curr-detail{min-height:46px;font-size:16px}
+}
+
+/* ---------- 35-e. 의뢰서 제출 후 「보내실 내용이 준비됐습니다」 ---------- */
+body.home .inq[hidden]{display:none!important}
+body.home .inq-done{display:flex;flex-direction:column;gap:12px;scroll-margin-top:110px}
+body.home .inq-done[hidden]{display:none!important}
+body.home .inq-done-title{display:flex;align-items:center;gap:10px;margin:0;font-size:22px;line-height:1.35;font-weight:900;letter-spacing:-.6px;color:#0B1D3A;word-break:keep-all}
+body.home .inq-done-check{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#0B1D3A;color:#E4CB9A;font-size:17px;font-weight:900}
+body.home .inq-done-desc{margin:0;font-size:15.5px;line-height:1.7;color:#414B60;word-break:keep-all}
+body.home .inq-done-pre{margin:2px 0 0;padding:16px 18px;max-height:none;overflow:visible;background:#FBF7EF;border:1px solid #E7DCC4;border-radius:12px;font-family:inherit;font-size:16.5px;line-height:1.78;color:#17233A;white-space:pre-wrap;word-break:break-word}
+body.home .inq-done-btns{display:grid;gap:10px}
+body.home .inq-done-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:12px 18px;border-radius:14px;border:1.5px solid #DED3BA;background:#fff;color:#0B1D3A;font-family:inherit;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;text-align:center;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+body.home .inq-done-btn.is-sms{border:1px solid rgba(255,245,220,.75);background-image:linear-gradient(180deg,#F5E3BB 0%,#DFBD7A 48%,#B99047 100%);color:#0B1A33;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 4px rgba(130,92,28,.25),0 5px 0 #8A682D,0 10px 22px rgba(7,21,42,.25)}
+body.home .inq-done-btn.is-sms:hover{transform:translateY(-2px);background-image:linear-gradient(180deg,#FDF1D6 0%,#EBCB90 48%,#C69E55 100%)}
+body.home .inq-done-btn.is-mail{background:#0B1D3A;border-color:#0B1D3A;color:#F4E9D3;box-shadow:0 10px 22px rgba(7,21,42,.22)}
+body.home .inq-done-btn.is-mail:hover{background:#16305A;border-color:#16305A;transform:translateY(-2px)}
+body.home .inq-done-btn.is-mail span{color:#E4CB9A}
+body.home .inq-done-btn.is-copy:hover,body.home .inq-done-btn.is-copy:focus-visible{background:#FBF3E2;border-color:#C8A464}
+body.home .inq-done-btn.is-copy.is-copied{background:#EAF4EC;border-color:#8FBF9C;color:#1B6B3A}
+body.home .inq-done-btn:focus-visible{outline:3px solid #0B1D3A;outline-offset:3px}
+body.home .inq-done-again{align-self:center;min-height:46px;padding:10px 16px;border:0;background:none;color:#5C6678;font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.2px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body.home .inq-done-again:hover,body.home .inq-done-again:focus-visible{color:#0B1D3A}
+body.home .inq-done-alt{margin:0;text-align:center;font-size:14px;line-height:1.6;color:#6B7587}
+body.home .inq-done-alt a{color:#8A6A2E;font-weight:800;text-decoration:underline}
+@media(max-width:600px){
+  body.home .inq-done-title{font-size:21px}
+  body.home .inq-done-desc{font-size:15px}
+  body.home .inq-done-pre{font-size:16.5px;padding:14px 14px}
+  body.home .inq-done-btn{min-height:56px;font-size:17.5px}
+  body.home .inq-done-alt{font-size:14px}
+}

@@ -78,6 +78,7 @@ run()})();
     }
     if(closeBtn) closeBtn.setAttribute('aria-label',(photo?'현장 사진':'인포그래픽')+' 팝업 닫기');
     if(planLink) planLink.dataset.planProgram=no;
+    if(cta){const K={'01':'웃음힐링','02':'실버인지','03':'디지털 금융,AI','04':'인문학,손자녀 소통','05':'슬로우조깅','06':'맞춤 특강'};cta.dataset.k=K[no]||'';}
     if(body){body.scrollTop=0;}
     opener=card;
     modal.hidden=false;
@@ -126,7 +127,9 @@ run()})();
 
   cta?.addEventListener('click',e=>{
     e.preventDefault();
+    const key=cta.dataset.k||'';
     closeProgram(()=>{
+      if(typeof window.__inqPick==='function'&&key) window.__inqPick(key);
       const target=document.getElementById('contact');
       if(!target) return;
       target.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
